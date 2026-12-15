@@ -1,4 +1,4 @@
-# Student Placement Prediction System
+# GradPath AI — An Explainable Placement Prediction and Personalized Career Readiness Platform
 
 A full-stack application for students to estimate placement readiness and for administrators to manage student predictions and train the model.
 
@@ -19,12 +19,12 @@ GradPath collects a student profile, estimates placement likelihood from a train
 
 ## Overview
 
-- **Student workspace:** Create an account, submit SGPA, 12th marks, aptitude, communication, technical skills, projects, internships, and backlogs. View an estimate and personalized recommendations in **Career plan**.
+- **Student workspace:** Create an account, submit SGPA, 10th and 12th marks, aptitude, communication, technical skills, projects, internships, and backlogs. View an estimate and personalized recommendations in **Career plan**.
 - **Admin workspace:** Review saved predictions and live outcome summaries, inspect model metrics, and upload a labeled CSV to retrain the model.
 - **Machine learning:** Flask and scikit-learn compare Logistic Regression and Decision Tree models, evaluate them with accuracy, precision, recall, and F1, and calibrate prediction probabilities.
 - **Storage and access:** MongoDB stores users and predictions when configured; local JSON is available for development. Passwords are hashed, and expiring JWTs and role-based authorization protect API routes.
 
-The included `sample_synthetic_student_placement.csv` contains generated examples to try the upload flow. It is not real student history; predictions from it are illustrative and should not be used for placement decisions.
+The included `sample_synthetic_student_placement.csv` contains generated examples and is used to train the default model when no model has been saved. It is not real student history; predictions from it are illustrative and should not be used for placement decisions. Administrators can replace it by uploading a labeled CSV.
 
 ## Technology stack
 
@@ -39,7 +39,7 @@ The included `sample_synthetic_student_placement.csv` contains generated example
 
 ## Model workflow
 
-The API validates and cleans CSV data, imputes missing numeric and categorical features, scales numeric values, and one-hot encodes categories. It compares Logistic Regression and Decision Tree classifiers on a stratified holdout split, selects by F1 score, and calibrates the chosen model’s probabilities. Reported metrics include accuracy, precision, recall, and F1. Data quality and representative real outcomes matter more than model choice alone.
+On first use, the API trains from `sample_synthetic_student_placement.csv`. It validates and cleans CSV data, imputes missing numeric and categorical features, scales numeric values, and one-hot encodes categories. It compares Logistic Regression and Decision Tree classifiers on a stratified holdout split, selects by F1 score, and calibrates the chosen model’s probabilities. Reported metrics include accuracy, precision, recall, and F1. Administrators can replace the default model by uploading a labeled CSV. Data quality and representative real outcomes matter more than model choice alone.
 
 ## Backend structure
 
@@ -88,3 +88,4 @@ Required target column: `placed` (accepted values: `1/0`, `true/false`, `yes/no`
 ## Author
 
 **Mahesh Bhatt**
+The feature platform, setup, API workflows, model methodology and deployment limitations are documented in [Platform guide](docs/platform.md). Author Mahesh Bhatt.

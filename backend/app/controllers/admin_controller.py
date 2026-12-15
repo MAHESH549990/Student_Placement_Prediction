@@ -54,7 +54,10 @@ def upload_dataset():
             return jsonify({"error": "CSV files are limited to 10,000 rows."}), 413
         if "placed" not in frame.columns:
             return jsonify({"error": "CSV needs a 'placed' target column."}), 400
-        model = models.train(frame, f"Uploaded dataset ({filename[:80]})")
+        source_type = request.form.get("source_type", "unverified")
+        if source_type not in ("synthetic", "unverified", "verified historical"):
+            return jsonify({"error": "Choose a valid data source type."}), 400
+        model = models.train(frame, f"{source_type} dataset ({filename[:80]})")
         return jsonify({"message": "Model retrained successfully.", "name": model["name"], "metrics": model["metrics"], "rows": model["rows"], "source": model["source"]})
     except ValidationError as exc:
         return jsonify({"error": str(exc)}), exc.status_code

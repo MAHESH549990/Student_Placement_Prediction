@@ -1,0 +1,84 @@
+"""Ownership scoped storage for career workflows."""
+from datetime import datetime, timezone
+from threading import RLock
+import uuid
+
+from flask import current_app
+from pymongo.errors import DuplicateKeyError, PyMongoError
+
+from ..extensions import mongo_configured, mongo_database
+from ..services.errors import StorageUnavailable
+from ..services.errors import ValidationError
+from .json_store import read_list, write_list
+
+_lock = RLock()
+COLLECTIONS = {"career_plans", "interview_sessions", "assessment_attempts", "resume_reports",
+               "portfolio_reports", "companies", "placement_drives", "applications", "notifications",
+               "training_tasks", "audit_logs", "question_bank"}
+
+
+class WorkspaceRepository:
+    def _collection(self, name):
+        if name not in COLLECTIONS:
+            raise ValueError("Unknown collection")
+        return mongo_database()[name] if mongo_configured() else None
+
+    def _path(self, name):
+        return current_app.config["DATA_DIR"] / (name + ".json")
+
+    def list(self, name, owner=None):
+        try:
+            coll = self._collection(name)
+            query = {"user_id": owner} if owner else {}
+            if coll is not None:
+                coll.create_index([("user_id", 1), ("created_at", -1)])
+                return [{k: v for k, v in d.items() if k != "_id"} for d in coll.find(query, {"_id": 0}).sort("created_at", -1).limit(5000)]
+            rows = read_list(self._path(name))
+            return [r for r in rows if not owner or r.get("user_id") == owner]
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+
+    def get(self, name, key, owner=None):
+        try:
+            coll = self._collection(name)
+            if coll is not None:
+                return coll.find_one({"id": key, **({"user_id": owner} if owner else {})}, {"_id": 0})
+            return next((r for r in self.list(name, owner) if r["id"] == key), None)
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+
+    def create(self, name, data, key=None):
+        row = dict(data, id=key or str(uuid.uuid4()), created_at=datetime.now(timezone.utc).isoformat())
+        try:
+            coll = self._collection(name)
+            if coll is not None:
+                coll.insert_one(dict(row, _id=row["id"]))
+            else:
+                with _lock:
+                    rows = read_list(self._path(name))
+                    if any(r["id"] == row["id"] for r in rows):
+                        raise ValidationError("Record already exists.", 409)
+                    write_list(self._path(name), [row, *rows])
+        except DuplicateKeyError as exc:
+            raise ValidationError("Record already exists.", 409) from exc
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+        return row
+
+    def update(self, name, key, changes, owner=None, expected=None):
+        query = {"id": key, **({"user_id": owner} if owner else {}), **(expected or {})}
+        try:
+            coll = self._collection(name)
+            if coll is not None:
+                result = coll.find_one_and_update(query, {"$set": changes}, return_document=True, projection={"_id": 0})
+                return result
+            with _lock:
+                rows = read_list(self._path(name))
+                for row in rows:
+                    if all(row.get(k) == v for k, v in query.items()):
+                        row.update(changes)
+                        write_list(self._path(name), rows)
+                        return row
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+        return None

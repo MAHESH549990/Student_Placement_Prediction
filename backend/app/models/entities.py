@@ -27,3 +27,5 @@ class Prediction:
     confidence: float
     model_name: str
     demo_model: bool
+    version: str = "legacy"
+    source: str = "Unknown"
