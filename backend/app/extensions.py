@@ -13,7 +13,7 @@ _mongo_lock = None
 def init_extensions(app):
     global _mongo_uri, _mongo_lock
     app.config["DATA_DIR"].mkdir(parents=True, exist_ok=True)
-    CORS(app, resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGINS"], "allow_headers": ["Content-Type", "Authorization"], "methods": ["GET", "POST", "OPTIONS"]}})
+    CORS(app, resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGINS"], "allow_headers": ["Content-Type", "Authorization"], "methods": ["GET", "POST", "PATCH", "OPTIONS"]}})
     limiter.init_app(app)
     _mongo_uri = app.config["MONGO_URI"]
     if _mongo_lock is None:

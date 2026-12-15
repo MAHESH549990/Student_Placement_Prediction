@@ -1,0 +1,12 @@
+.workspace-panel{margin-bottom:16px;padding:22px;overflow-wrap:anywhere}
+.workspace-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin:0 0 18px}
+.workspace-panel label,.workspace-grid label{display:grid;gap:6px;font-size:12px;color:#506259}
+.workspace-panel input,.workspace-panel select,.workspace-panel textarea{max-width:100%;padding:10px;border:1px solid #dbe5df;border-radius:8px;background:#fff;color:#263a31;font:inherit}
+.workspace-panel textarea{min-height:90px;width:100%}
+.workspace-record,.workspace-result{padding:14px;margin:12px 0;border:1px solid #e2ebe5;border-radius:10px;background:#f8faf8}
+.workspace-record p,.workspace-result p{font-size:13px;line-height:1.6}
+.workspace-result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.workspace-panel fieldset{border:1px solid #e2ebe5;border-radius:8px;margin:14px 0;padding:12px}
+.workspace-panel fieldset label{display:flex;align-items:center;gap:8px}
+.workspace-panel a,.estimate-panel summary{color:#247c5c;cursor:pointer}
+.sidebar{overflow-y:auto}

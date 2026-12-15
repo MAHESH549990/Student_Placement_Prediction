@@ -1,10 +1,77 @@
-import React,{useEffect,useState} from 'react';
-import {api,clearSession,token} from './api';
-import AppLayout from './components/AppLayout';
-import AuthPage from './pages/AuthPage';
-import AdminDashboard from './pages/AdminDashboard';
-import {StudentDashboard} from './pages/StudentDashboard';
-import PlacementCheck from './pages/PlacementCheck';
-import CareerPlan from './pages/CareerPlan';
+import React, { useEffect, useState } from "react";
+import { api, clearSession, token } from "./api";
+import AppLayout from "./components/AppLayout";
+import AuthPage from "./pages/AuthPage";
+const AdminDashboard = React.lazy(() => import("./pages/AdminDashboard"));
+import { StudentDashboard } from "./pages/StudentDashboard";
+import PlacementCheck from "./pages/PlacementCheck";
+import CareerPlan from "./pages/CareerPlan";
+import WorkspacePage, { Simulator } from "./pages/WorkspacePage";
 
-export default function App(){const [user,setUser]=useState(null),[checking,setChecking]=useState(true),[page,setPage]=useState(''),[refresh,setRefresh]=useState(0);useEffect(()=>{if(!token()){setChecking(false);return}api('/auth/me').then(d=>setUser(d.user)).catch(()=>clearSession()).finally(()=>setChecking(false))},[]);useEffect(()=>{if(user)setPage(user.role==='admin'?'Overview':'My dashboard')},[user]);function logout(){clearSession();setUser(null);setPage('')}if(checking)return <div className="loading-screen"><div className="loading-mark">G</div><span>Preparing your workspace…</span></div>;if(!user)return <AuthPage onAuth={setUser}/>;const admin=user.role==='admin';return <AppLayout user={user} page={page} setPage={setPage} onLogout={logout}>{admin?<AdminDashboard page={page} setPage={setPage}/>:page==='Placement check'?<PlacementCheck setPage={setPage} onSaved={()=>setRefresh(n=>n+1)}/>:page==='Career plan'?<CareerPlan setPage={setPage}/>:<StudentDashboard key={refresh} user={user} setPage={setPage}/>}</AppLayout>}
+export default function App() {
+  const [user, setUser] = useState(null),
+    [checking, setChecking] = useState(true),
+    [page, setPage] = useState(""),
+    [refresh, setRefresh] = useState(0);
+  useEffect(() => {
+    if (!token()) {
+      setChecking(false);
+      return;
+    }
+    api("/auth/me")
+      .then((d) => setUser(d.user))
+      .catch(() => clearSession())
+      .finally(() => setChecking(false));
+  }, []);
+  useEffect(() => {
+    if (user) setPage(user.role === "admin" ? "Overview" : "My dashboard");
+  }, [user]);
+  function logout() {
+    clearSession();
+    setUser(null);
+    setPage("");
+  }
+  useEffect(() => {
+    window.addEventListener("session-expired", logout);
+    return () => window.removeEventListener("session-expired", logout);
+  }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
+  if (checking)
+    return (
+      <div className="loading-screen">
+        <div className="loading-mark">G</div>
+        <span>Preparing your workspace…</span>
+      </div>
+    );
+  if (!user) return <AuthPage onAuth={setUser} />;
+  const admin = user.role === "admin";
+  return (
+    <AppLayout user={user} page={page} setPage={setPage} onLogout={logout}>
+      {admin ? (
+        !page || ["Overview", "Students", "Data & models"].includes(page) ? (
+          <React.Suspense fallback={<p>Loading dashboard…</p>}>
+            <AdminDashboard page={page || "Overview"} setPage={setPage} />
+          </React.Suspense>
+        ) : (
+          <WorkspacePage key={page} page={page} />
+        )
+      ) : page === "Career simulator" ? (
+        <Simulator />
+      ) : !["My dashboard", "Placement check", "Career plan"].includes(page) &&
+        page ? (
+        <WorkspacePage key={page} page={page} />
+      ) : page === "Placement check" ? (
+        <PlacementCheck
+          setPage={setPage}
+          onSaved={() => setRefresh((n) => n + 1)}
+        />
+      ) : page === "Career plan" ? (
+        <CareerPlan setPage={setPage} />
+      ) : (
+        <StudentDashboard key={refresh} user={user} setPage={setPage} />
+      )}
+    </AppLayout>
+  );
+}

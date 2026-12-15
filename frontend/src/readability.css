@@ -1,0 +1,56 @@
+/* Shared readable type and responsive spacing across the workspace. */
+:root{--ink:#182c25;--muted:#465b52;--line:#dce7df;--paper:#f3f7f3;--green:#176746;font-size:16px;color:var(--ink)}
+body{min-width:320px;color:var(--ink);background:var(--paper)}
+button,input,select,textarea{font:inherit}
+.page-content{padding:34px clamp(18px,3vw,44px);max-width:1500px}
+.sidebar{width:258px;background:#fff;padding:22px 15px;overflow-y:auto}
+.main{margin-left:258px}
+.brand{font-size:23px}
+.nav-title,.eyebrow,.auth-overline,.career-kicker{font-size:11px!important;letter-spacing:1px;color:#496257!important}
+.nav-link{min-height:43px;height:auto;font-size:15px;color:#34483e;gap:12px}
+.nav-link.selected{background:#e1f0e6;color:#135c3e}
+.workspace b,.account-label b,.private-note b,.top-role,.crumb,.workspace small,.account-label small,.private-note small{font-size:13px;color:#34483e}
+.workspace{margin-bottom:20px}
+.welcome-row{margin-bottom:24px}
+.welcome-row h1{font-size:clamp(28px,3vw,40px);color:#182c25;line-height:1.15}
+.welcome-row p,.panel p,.estimate-panel p,.form-title p,.student-footnote,.model-caption,.footer{font-size:15px;color:#40564b;line-height:1.55}
+.panel,.stat-card{background:#fff;border-color:#dce7df;border-radius:15px;box-shadow:0 3px 14px #163d2310}
+.panel h2,.form-title h2,.estimate-panel h2{font-size:22px;color:#182c25}
+.panel h3{font-size:18px;color:#243c30}
+.input-field>span,.workspace-grid label,.workspace-panel label,.auth-field>span{font-size:15px!important;font-weight:600;color:#243c30}
+.input-field small{font-size:12px!important;color:#52695c}
+.input-field input,.input-field select,.workspace-panel input:not([type=checkbox]):not([type=radio]),.workspace-panel select,.workspace-panel textarea,.auth-field input{font-size:16px;color:#182c25;background:#fff}
+.input-field select,.input-field input{width:100%;min-height:46px;border:1px solid #cbdad0;border-radius:9px;padding:10px 12px}
+.input-field select:focus,.input-field input:focus,.workspace-panel input:focus,.workspace-panel textarea:focus,.workspace-panel select:focus{outline:2px solid #248258;outline-offset:2px}
+.form-grid,.workspace-grid{gap:16px}
+.button-primary,.button-secondary,.hero-action,.career-cta,.auth-submit{font-size:15px;min-height:40px;padding:9px 16px;border-radius:9px;width:auto}
+.full-button{width:auto}
+.workspace-actions,.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.form-actions span,.link-button,.estimate-line,.estimate-score,.result-tip small,.result-tip b,.model-caption,.stat-label,.stat-card>small,.table-scroll td,.table-scroll th{font-size:14px!important;color:#34483e}
+.section-label{display:flex;align-items:center;gap:9px;margin:24px 0 14px}
+.workspace-panel{padding:clamp(16px,2vw,28px)}
+.workspace-grid label{align-content:start}
+.workspace-panel input[type=checkbox],.workspace-panel input[type=radio]{accent-color:#176746}
+.workspace-record,.workspace-result{background:#f5f9f5;border:1px solid #d5e4d8;border-radius:12px;padding:16px}
+.workspace-record button,.workspace-panel button:not(.button-primary):not(.button-secondary){border:1px solid #c9dacf;border-radius:8px;background:white;padding:8px 12px;font-size:14px;color:#185d40}
+.workspace-panel form{margin-bottom:18px}
+.workspace-panel fieldset{background:#fff;padding:16px}
+.workspace-panel fieldset label{display:flex;align-items:center;gap:8px;padding:7px}
+.result-entry{display:grid;gap:4px;border-bottom:1px solid #dce7df;padding:10px 0;font-size:15px}
+.result-entry pre{margin:0;font-size:14px}
+.progress-history>div{display:grid;grid-template-columns:minmax(110px,1fr) minmax(60px,2fr) auto;gap:10px;align-items:center;margin:12px 0;font-size:14px}
+.history-bar{height:9px;border-radius:10px;background:#dce9df;overflow:hidden}
+.history-bar i{display:block;height:100%;background:#247c5c}
+.auth-box p,.auth-sub,.auth-switch,.auth-privacy{font-size:14px!important;color:#40564b}
+.auth-field>div{min-height:44px}
+.estimate-panel summary{font-size:15px;font-weight:600;margin:14px 0}
+@media(max-width:1100px){.sidebar{width:225px}.main{margin-left:225px}.nav-link{font-size:14px}.page-content{padding:25px 20px}}
+@media(max-width:800px){.main{margin-left:0}.sidebar{width:min(290px,85vw)}.page-content{padding:22px 16px}.check-layout{grid-template-columns:1fr}.estimate-panel{min-height:0}.form-grid,.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 16px}}
+@media(max-width:520px){.form-grid,.workspace-grid{grid-template-columns:1fr}.page-content{padding:18px 12px}.panel{padding:16px}.welcome-row h1{font-size:28px}.form-actions{align-items:stretch}.form-actions .button-primary{align-self:flex-start}.workspace-actions{gap:8px}.top-role{display:none}.progress-history>div{grid-template-columns:1fr}.stat-card{min-width:0}}
+.resume-meter{padding:18px;border-radius:12px;background:#e7f3e9;margin:12px 0}
+.resume-meter>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#24543b;font-weight:700;font-size:12px}
+.resume-meter strong{font-size:28px}
+.resume-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.resume-skills article{display:grid;gap:5px;padding:14px;border:1px solid #d3e5d7;border-radius:10px;background:#f0f8f1}
+.resume-skills article.missing{background:#fff6e8;border-color:#ead8b8}
+.resume-skills span,.resume-skills small{font-size:14px;color:#40564b;line-height:1.5}

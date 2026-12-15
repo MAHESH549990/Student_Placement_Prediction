@@ -24,10 +24,17 @@ class Settings:
     if not 300 <= JWT_TTL_SECONDS <= 86400:
         raise RuntimeError("JWT_TTL_SECONDS must be between 300 and 86400")
     MONGO_URI = os.getenv("MONGO_URI", "").strip()
+    if ENVIRONMENT == "production" and not MONGO_URI:
+        raise RuntimeError("Configure MONGO_URI for production storage.")
     MONGO_DB = os.getenv("MONGO_DB", "placement_prediction")
     MONGO_SERVER_SELECTION_TIMEOUT_MS = int(os.getenv("MONGO_SERVER_SELECTION_TIMEOUT_MS", "2500"))
     DATA_DIR = BACKEND_ROOT / "data"
     MODEL_PATH = DATA_DIR / "model.joblib"
+    MODEL_STORAGE = os.getenv("MODEL_STORAGE", "mongo" if MONGO_URI else "local")
+    if ENVIRONMENT == "production" and MODEL_STORAGE != "mongo":
+        raise RuntimeError("Production model storage must use MongoDB.")
+    MODEL_VERSIONS_PATH = DATA_DIR / "model_versions"
+    SAMPLE_DATASET_PATH = BACKEND_ROOT / "data_seed" / "sample_synthetic_student_placement.csv"
     STUDENTS_PATH = DATA_DIR / "students.json"
     USERS_PATH = DATA_DIR / "users.json"
     ADMIN_BOOTSTRAP_KEY = os.getenv("ADMIN_BOOTSTRAP_KEY", "").strip()

@@ -28,7 +28,7 @@ def health():
 def overview():
     model, summary = models.get_model(), students.dashboard_summary()
     total, placed = summary["total"], summary["placed"]
-    return jsonify({"total_students": total, "placed_count": placed, "not_placed_count": total - placed, "placed_rate": round(placed / total, 3) if total else 0, "model_accuracy": model["metrics"]["accuracy"], "students_scored": total, "recent": summary["recent"], "monthly": summary["monthly"], "source": model["source"], "training_rows": model["rows"]})
+    return jsonify({"total_students": total, "placed_count": placed, "not_placed_count": summary["not_placed"], "inconclusive_count": total - placed - summary["not_placed"], "placed_rate": round(placed / total, 3) if total else 0, "model_accuracy": model["metrics"]["accuracy"], "students_scored": total, "recent": summary["recent"], "monthly": summary["monthly"], "source": model["source"], "training_rows": model["rows"]})
 
 
 @admin.get("/model/metrics")
@@ -54,7 +54,10 @@ def upload_dataset():
             return jsonify({"error": "CSV files are limited to 10,000 rows."}), 413
         if "placed" not in frame.columns:
             return jsonify({"error": "CSV needs a 'placed' target column."}), 400
-        model = models.train(frame, f"Uploaded dataset ({filename[:80]})")
+        source_type = request.form.get("source_type", "unverified")
+        if source_type not in ("synthetic", "unverified", "verified historical"):
+            return jsonify({"error": "Choose a valid data source type."}), 400
+        model = models.train(frame, f"{source_type} dataset ({filename[:80]})")
         return jsonify({"message": "Model retrained successfully.", "name": model["name"], "metrics": model["metrics"], "rows": model["rows"], "source": model["source"]})
     except ValidationError as exc:
         return jsonify({"error": str(exc)}), exc.status_code
