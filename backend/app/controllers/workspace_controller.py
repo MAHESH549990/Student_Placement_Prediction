@@ -4,10 +4,12 @@ from flask import Blueprint, g, jsonify, request
 
 from ..extensions import limiter
 from ..security import require_user
+from ..services.analytics_service import training_summary
 from ..services.career_service import CareerService
 from ..services.practice_service import PracticeService
 from ..services.preparation_service import PreparationService
-from ..services.placement_service import PlacementService
+from ..services.portfolio_service import analyze
+from ..services.placement_service import PlacementService, TRANSITIONS
 from ..services.errors import ValidationError
 
 workspace = Blueprint("workspace", __name__, url_prefix="/api")
@@ -109,7 +111,9 @@ def answer(key):
 @require_user("student")
 @limiter.limit("15 per hour")
 def portfolio():
-    return jsonify(prep.portfolio(g.user, payload().get("url"))), 201
+    data = payload()
+    result = analyze(g.user, data.get("url"), data.get("contribution", ""))
+    return jsonify(result), 200 if "repositories" in result else 201
 
 
 @workspace.route("/drives", methods=["GET", "POST"])
@@ -153,7 +157,19 @@ def apply(key):
 @workspace.get("/applications")
 @require_user()
 def applications():
-    return jsonify({"applications": repo.list("applications", None if g.user["role"] == "admin" else g.user["id"])})
+    admin = g.user["role"] == "admin"
+    rows = repo.list("applications", None if admin else g.user["id"])
+    drives = {d["id"]: d for d in repo.list("placement_drives")}
+    names = {}
+    if admin:
+        for row in career.students.list_for_user(g.user, 5000):
+            names.setdefault(row.get("user_id"), row.get("name"))
+    for row in rows:
+        drive = drives.get(row["drive_id"], {})
+        row.update(title=drive.get("title", "Placement drive"), company=drive.get("company", ""))
+        if admin:
+            row.update(student=names.get(row["user_id"]), next_stages=sorted(TRANSITIONS.get(row["stage"], [])))
+    return jsonify({"applications": rows})
 
 
 @workspace.patch("/admin/applications/<key>")
@@ -203,17 +219,8 @@ def analytics():
         rows = [r for r in rows if r.get("created_at", "")[:10] >= start]
     if end:
         rows = [r for r in rows if r.get("created_at", "")[:10] <= end]
-    students = {r.get("user_id") for r in rows if r.get("user_id")}
-    outcomes = {r["user_id"] for r in apps if r["stage"] == "Placed"}
-    decided = {r["user_id"] for r in apps if r["stage"] in ("Placed", "Rejected", "Offer Received")}
-    gaps = {key: sum(1 for r in rows if r.get(key) is not None and r[key] < 70)
-            for key in ("aptitude_score", "communication_score")}
-    return jsonify({"unique_students": len(students), "predictions": len(rows), "applications": len(apps),
-        "verified_placed": len(outcomes), "verified_decided_students": len(decided),
-        "verified_rate": len(outcomes)/len(decided) if decided else None, "skill_gaps": gaps,
-        "funnel": {stage: sum(a["stage"] == stage for a in apps) for stage in
-            ("Applied", "Shortlisted", "Interviewed", "Offer Received", "Placed", "Rejected", "Withdrawn")},
-        "training_tasks": len(repo.list("training_tasks")), "record_limit": 5000})
+    return jsonify(training_summary(rows, apps, repo.list("training_tasks"), repo.list("assessment_attempts"),
+                                    filtered=bool(degree or start or end)))
 
 
 @workspace.route("/admin/training", methods=["GET", "POST"])

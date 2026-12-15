@@ -48,6 +48,8 @@ class PracticeService:
             raise ValidationError("Provide a question and explanation.")
         if not isinstance(options, list) or len(options) != 4 or any(not isinstance(o, str) or not 1 <= len(o) <= 200 for o in options) or type(answer) is not int or not 0 <= answer < 4:
             raise ValidationError("Provide four options and a correct option index from 0 to 3.")
+        if len({option.strip().casefold() for option in options if option.strip()}) != 4:
+            raise ValidationError("Provide four distinct non-empty options.")
         return self.repo.create("question_bank", dict(category=category, difficulty=difficulty, question=question,
             options=options, answer=answer, explanation=explanation))
 
@@ -59,16 +61,26 @@ class PracticeService:
         if len(pool) < count:
             raise ValidationError(f"This category has {len(pool)} questions at that difficulty.")
         ids = secrets.SystemRandom().sample(pool, count)
+        # Randomize the options too. Stable bank positions would let students
+        # guess most of the medium questions by always choosing option two.
+        snapshot = {}
+        for key in ids:
+            question = list(bank[key])
+            order = list(range(len(question[3])))
+            secrets.SystemRandom().shuffle(order)
+            question[3] = [question[3][index] for index in order]
+            question[4] = order.index(question[4])
+            snapshot[key] = question
         # Snapshot questions so later bank changes cannot alter an active attempt.
         attempt = self.repo.create("assessment_attempts", {"user_id": user["id"], "question_ids": ids,
-            "question_snapshot": {i: list(bank[i]) for i in ids},
+            "question_snapshot": snapshot,
             "category": category, "difficulty": difficulty, "status": "active", "profile_confirmed": False,
             "expires_at": (datetime.now(timezone.utc) + timedelta(minutes=2*count)).isoformat()})
         return self.public(attempt)
 
     def public(self, attempt):
         bank = attempt.get("question_snapshot") or self.bank()
-        return {"id": attempt["id"], "expires_at": attempt["expires_at"], "status": attempt["status"],
+        return {"id": attempt["id"], "category": attempt["category"], "difficulty": attempt["difficulty"], "expires_at": attempt["expires_at"], "status": attempt["status"],
                 "questions": [{"id": str(i), "question": bank[str(i)][2], "options": bank[str(i)][3]} for i in attempt["question_ids"]]}
 
     @staticmethod
@@ -91,7 +103,7 @@ class PracticeService:
             q = (attempt.get("question_snapshot") or self.bank())[str(i)]
             if type(answer) is not int or not 0 <= answer < len(q[3]):
                 raise ValidationError("Invalid answer.")
-            feedback.append({"question": q[2], "correct": answer == q[4], "answer": q[3][q[4]], "explanation": q[5]})
+            feedback.append({"question": q[2], "correct": answer == q[4], "selected": q[3][answer], "answer": q[3][q[4]], "explanation": q[5]})
         score = sum(f["correct"] for f in feedback)
         result = self.repo.update("assessment_attempts", key, {"status": "complete", "score": score,
             "total": len(feedback), "feedback": feedback, "answers": answers,

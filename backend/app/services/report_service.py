@@ -26,6 +26,8 @@ def readiness_pdf(data):
         line(f"Model {row.get('model_version', 'legacy')} | {row.get('data_source', 'Unknown source')}")
         if row.get("demo_model") or "synthetic" in str(row.get("data_source", "")).lower():
             line("Synthetic demo estimate")
+        for warning in row.get("warnings", []):
+            line(warning)
     if not data["assessments"]:
         line("No saved assessments.")
     line("Career roadmaps", 13)

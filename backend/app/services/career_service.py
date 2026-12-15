@@ -59,14 +59,16 @@ class CareerService:
         scenario = self.student.validate_features({**baseline, **changes}).values
         before = self.models.predict(original, artifact).probability
         after = self.models.predict(scenario, artifact).probability
-        warnings = []
+        warnings = self.models.warnings(scenario, artifact)
         for key in changes:
+            if key in artifact.get("ranges", {}):
+                continue
             reference = [r[key] for r in artifact.get("reference", []) if isinstance(r.get(key), (float, int))]
             if reference and not min(reference) <= scenario[key] <= max(reference):
                 warnings.append(f"{key} is outside the sampled training reference range.")
         return {"baseline": before, "scenario": after, "difference_pp": round((after-before)*100, 2),
                 "changed": {k: {"before": None if isinstance(original[k], float) and math.isnan(original[k]) else original[k],
-                                "after": scenario[k]} for k in changes},
+                                "after": scenario[k]} for k in changes if scenario[k] != original[k]},
                 "model_version": artifact["version"], "data_source": artifact["source"],
                 "demo_model": artifact.get("demo_model", False), "warnings": warnings,
                 "baseline_id": baseline["id"], "hypothetical": True}

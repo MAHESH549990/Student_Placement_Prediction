@@ -10,21 +10,21 @@ GradPath helps students review placement estimates, explore hypothetical changes
 
 - Placement checks save CGPA, marks, selected skills and experience with model version, source and date. SGPA is a separate measure and is no longer substituted for CGPA.
 - New models use structured academic and experience fields. Manual aptitude and communication scores are excluded. Skill tests remain available for practice and retain their own results.
-- Older uploaded models that require manual scores must be retrained by an officer. The bundled demo model is retrained automatically when its older version is encountered. Existing saved records remain available.
+- Older uploaded models that require manual scores must be retrained by an officer. The original bundled demo artifact without a feature list is upgraded on use. Other active versions remain in place until an officer trains or activates a model. Existing saved records remain available.
 - Explanations estimate original feature contributions by averaging marginal changes over permutations and a sample of training records. The contributions sum to the difference from the reference estimate, subject to rounding. They describe model associations, not causal effects. Legacy models without a reference sample require retraining for explanations.
-- The simulator uses the baseline's saved model version. Changes are hypothetical and do not create assessments. Range warnings use the sampled reference and cannot detect every unusual profile.
+- The simulator uses the baseline's saved model version. Changes are hypothetical and do not create assessments. Range warnings use fitted numeric ranges where available and otherwise the sampled reference and cannot detect every unusual profile.
 - Roadmaps use a versioned role catalog and weekly exercises. Students can mark tasks complete and attach HTTPS evidence. Completion is self-reported. Generate a new plan to refresh after a new assessment. Earlier plans remain available.
 - Skill tests use a server-side question bank, randomized selection, expiry and one submission per attempt. Confirmed results retain their assessment provenance in history. Interviews use keyword coverage for practice feedback, with role questions for technical sessions.
 - Resume analysis processes a consenting student's PDF in memory, compares catalog terms with a role or pasted description and stores short evidence excerpts. Students can correct extracted profile sections. Scanned PDFs require OCR before upload. Raw files are not retained.
-- Portfolio analysis reads public GitHub repository metadata and root files through the GitHub API. It never executes code. Public API rate limits can prevent analysis.
+- Portfolio analysis reads public GitHub profiles, repository metadata, recursive file paths and root README keywords through the GitHub API. It never executes code. Public API rate limits can prevent analysis.
 - Officers create drives with academic eligibility limits. Students see individual checks and can register eligible applications. Officers record permitted stage transitions. A placed stage is an officer recorded outcome. Training assignments and in-app notifications are available.
-- Progress uses saved records and offers a personal PDF. Admin analytics distinguish saved predictions, unique assessed students and application stages. The verified rate uses distinct students with a placed, offer or rejected stage as its denominator. Lists and analytics currently cap retrieval at 5,000 records.
+- Progress uses saved records and offers a personal PDF. Admin analytics distinguish saved predictions, unique assessed students and application stages. The verified rate uses distinct students with a Placed or Rejected stage as its denominator. Lists and analytics currently cap retrieval at 5,000 records.
 
 ## Model training
 
 The bundled CSV is synthetic. Its metrics and predictions are illustrative. An officer may upload a CSV and label its source. A source label is an administrative declaration and does not establish data validity. Obtain consented, anonymized historical data with a defined placement observation window before using estimates in practice.
 
-The training service compares Logistic Regression and Decision Tree using stratified cross-validation on a training partition. It calibrates the selected estimator on that partition and reports metrics on a held-out partition. Metrics include accuracy, precision, recall, F1, Brier score, ROC AUC, a confusion matrix and calibration bins. Student or cohort group splits and fairness evaluation require a suitable dataset and are not implemented. Never use the estimate to exclude students.
+The training service compares regularized logistic probabilities with sigmoid-calibrated logistic and decision tree probabilities using stratified cross-validation on a training partition. Candidate selection minimizes Brier score. See [verification](verification.md) for methodology and limitations. Metrics include accuracy, precision, recall, F1, Brier score, ROC AUC, a confusion matrix and calibration bins. Student or cohort group splits and fairness evaluation require a suitable dataset and are not implemented. Never use the estimate to exclude students.
 
 ## Storage and security
 
@@ -39,7 +39,7 @@ cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 python app.py
 ```
 
@@ -60,9 +60,10 @@ cd backend
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 cd ..\frontend
 npm run build
+npm run test:e2e
 ```
 
-Tests use temporary local storage and synthetic accounts. MongoDB, Redis, browser interaction, GitHub API availability and Render deployment require separate environment checks.
+Tests use temporary local storage and synthetic accounts. MongoDB, Redis, GitHub API availability and Render deployment require separate environment checks.
 
 ## Deployment and rollback
 
@@ -74,4 +75,4 @@ Administrators can reactivate a stored model version. For application rollback, 
 
 ## Limitations
 
-The question bank is small and interview feedback measures keyword coverage. Role catalogs and resources are maintained in code. Email notifications, live job feeds, voice transcription, cohort validation, independent verification of roadmap evidence and production load testing remain future work. The admin question editor adds questions. Editing existing questions, full pagination, drive editing and richer reporting filters remain to be implemented. GitHub profile analysis currently accepts repository URLs. No deployment has been performed by this implementation.
+The question bank is small and interview feedback measures keyword coverage. Role catalogs and resources are maintained in code. Email notifications, live job feeds, voice transcription, cohort validation, independent verification of roadmap evidence and production load testing remain future work. The admin question editor adds questions. Editing existing questions, full pagination, drive editing and richer reporting filters remain to be implemented. GitHub profile selection is limited to 30 recently updated public repositories. No deployment has been performed by this implementation.

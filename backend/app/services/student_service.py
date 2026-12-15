@@ -13,8 +13,8 @@ from .model_service import FEATURES, NUMERIC, ModelService
 
 BOUNDS = {"cgpa": (0, 10), "tenth_percentage": (0, 100), "twelfth_percentage": (0, 100), "aptitude_score": (0, 100), "communication_score": (0, 100), "projects": (0, 100), "internships": (0, 100), "backlogs": (0, 100)}
 TEXT_LIMITS = {"technical_skills": 120, "degree": 120}
-SKILLS = ("Python", "Java", "JavaScript", "SQL", "C++", "Data Science", "HTML", "CSS", "React")
-DEGREES = ("Computer Science", "Information Technology", "Electronics", "Mechanical", "Business", "Other")
+SKILLS = ("Python", "Java", "JavaScript", "SQL", "C++", "Data Science", "Cybersecurity", "HTML", "CSS", "React")
+DEGREES = ("Computer Science", "Information Technology", "Electronics", "Mechanical", "Business", "Business Analytics", "Other")
 
 
 class StudentService:
@@ -31,9 +31,11 @@ class StudentService:
             if raw in (None, ""):
                 values[key] = np.nan
             elif key in NUMERIC:
+                if isinstance(raw, bool):
+                    raise ValidationError(f"{key} must be numeric.")
                 try:
                     number = float(raw)
-                except (TypeError, ValueError) as exc:
+                except (TypeError, ValueError, OverflowError) as exc:
                     raise ValidationError(f"{key} must be numeric.") from exc
                 if not math.isfinite(number):
                     raise ValidationError(f"{key} must be a finite number.")
@@ -56,7 +58,8 @@ class StudentService:
             raise ValidationError("Complete all academic and experience fields.")
         if payload.get("technical_skills") not in SKILLS or payload.get("degree") not in DEGREES:
             raise ValidationError("Select a supported skill and degree from the list.")
-        return self.validate_features(payload)
+        clean = self.validate_features({k: payload[k] for k in required})
+        return StudentFeatures({k: clean.values[k] for k in required})
 
     @staticmethod
     def catalog():
@@ -66,7 +69,7 @@ class StudentService:
         features = self.validate_profile(payload)
         artifact = self.models.get_model()
         prediction = self.models.predict(features.values, artifact)
-        return {"prediction": prediction.label, "probability": prediction.probability, "confidence": prediction.confidence, "model": prediction.model_name, "demo_model": prediction.demo_model, "model_version": prediction.version, "data_source": prediction.source, "explanation": self.models.explain(features.values, artifact), "recommendations": self.recommendations(features.values, prediction.probability)}
+        return {"prediction": prediction.label, "probability": prediction.probability, "training_rate": artifact["metrics"].get("train_rate", artifact.get("placed_rate")), "warnings": self.models.warnings(features.values, artifact), "model": prediction.model_name, "demo_model": prediction.demo_model, "model_version": prediction.version, "data_source": prediction.source, "explanation": self.models.explain(features.values, artifact), "recommendations": self.recommendations(features.values, prediction.probability)}
 
     @staticmethod
     def recommendations(values, probability=None):
@@ -107,7 +110,7 @@ class StudentService:
             "id": str(uuid.uuid4()), "user_id": user["id"], "email": user["email"], "name": user["name"],
             **{key: None if (isinstance(value, float) and math.isnan(value)) else value for key, value in features.values.items()},
             "prediction": prediction.label, "probability": prediction.probability,
-            "confidence": prediction.confidence, "model": prediction.model_name,
+            "training_rate": artifact["metrics"].get("train_rate", artifact.get("placed_rate")), "warnings": self.models.warnings(features.values, artifact), "model": prediction.model_name,
             "model_version": prediction.version, "data_source": prediction.source,
             "demo_model": prediction.demo_model,
             "explanation": self.models.explain(features.values, artifact),

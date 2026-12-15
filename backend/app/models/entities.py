@@ -24,7 +24,6 @@ class StudentFeatures:
 class Prediction:
     label: str
     probability: float
-    confidence: float
     model_name: str
     demo_model: bool
     version: str = "legacy"

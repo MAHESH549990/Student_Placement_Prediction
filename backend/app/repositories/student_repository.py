@@ -1,10 +1,14 @@
 """Student prediction persistence and live dashboard queries."""
+from threading import RLock
 from pymongo.errors import PyMongoError
 from flask import current_app
 
 from ..extensions import mongo_database, mongo_configured
 from ..services.errors import StorageUnavailable
 from .json_store import read_list, write_list
+
+
+_lock = RLock()
 
 
 def _public(doc):
@@ -42,9 +46,10 @@ class StudentRepository:
                 raise StorageUnavailable() from exc
             return
         path = current_app.config["STUDENTS_PATH"]
-        rows = read_list(path)
-        rows.insert(0, student)
-        write_list(path, rows[:10000])
+        with _lock:
+            rows = read_list(path)
+            rows.insert(0, student)
+            write_list(path, rows)
 
     def list_for_user(self, user, limit=500):
         db = self._db()
@@ -65,6 +70,7 @@ class StudentRepository:
             try:
                 total = db.students.count_documents({})
                 placed = db.students.count_documents({"prediction": "Placed"})
+                not_placed = db.students.count_documents({"prediction": "Not Placed"})
                 monthly = list(db.students.aggregate([
                     {"$group": {"_id": {"year": {"$year": {"$toDate": "$created_at"}}, "month": {"$month": {"$toDate": "$created_at"}}}, "total": {"$sum": 1}, "placed": {"$sum": {"$cond": [{"$eq": ["$prediction", "Placed"]}, 1, 0]}}}},
                     {"$sort": {"_id.year": 1, "_id.month": 1}},
@@ -73,7 +79,7 @@ class StudentRepository:
                 recent = [_public(row) for row in db.students.find().sort("created_at", -1).limit(5)]
                 names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
                 monthly = [{"month": names[row["_id"]["month"] - 1], "total": row["total"], "placed": row["placed"]} for row in monthly]
-                return {"total": total, "placed": placed, "monthly": monthly, "recent": recent}
+                return {"total": total, "placed": placed, "not_placed": not_placed, "monthly": monthly, "recent": recent}
             except PyMongoError as exc:
                 raise StorageUnavailable() from exc
         rows = read_list(current_app.config["STUDENTS_PATH"])
@@ -89,4 +95,4 @@ class StudentRepository:
                 buckets[key]["placed"] += row.get("prediction") == "Placed"
             except (KeyError, TypeError, ValueError):
                 continue
-        return {"total": len(rows), "placed": sum(row.get("prediction") == "Placed" for row in rows), "monthly": [buckets[key] for key in sorted(buckets)[-12:]], "recent": rows[:5]}
+        return {"total": len(rows), "not_placed": sum(row.get("prediction") == "Not Placed" for row in rows), "placed": sum(row.get("prediction") == "Placed" for row in rows), "monthly": [buckets[key] for key in sorted(buckets)[-12:]], "recent": rows[:5]}

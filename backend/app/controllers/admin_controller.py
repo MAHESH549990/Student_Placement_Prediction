@@ -28,7 +28,7 @@ def health():
 def overview():
     model, summary = models.get_model(), students.dashboard_summary()
     total, placed = summary["total"], summary["placed"]
-    return jsonify({"total_students": total, "placed_count": placed, "not_placed_count": total - placed, "placed_rate": round(placed / total, 3) if total else 0, "model_accuracy": model["metrics"]["accuracy"], "students_scored": total, "recent": summary["recent"], "monthly": summary["monthly"], "source": model["source"], "training_rows": model["rows"]})
+    return jsonify({"total_students": total, "placed_count": placed, "not_placed_count": summary["not_placed"], "inconclusive_count": total - placed - summary["not_placed"], "placed_rate": round(placed / total, 3) if total else 0, "model_accuracy": model["metrics"]["accuracy"], "students_scored": total, "recent": summary["recent"], "monthly": summary["monthly"], "source": model["source"], "training_rows": model["rows"]})
 
 
 @admin.get("/model/metrics")

@@ -1,10 +1,6 @@
-"""Local resume matching, interview practice and public portfolio analysis."""
-import ipaddress
+"""Local resume matching, interview practice and keyword feedback."""
 import re
 import secrets
-from urllib.parse import urlparse
-from urllib.request import Request, urlopen
-import json
 
 from .career_service import ROLES
 from .errors import ValidationError
@@ -61,6 +57,9 @@ class PreparationService:
             raise ValidationError("PDF could not be read.") from exc
         if len(text.strip()) < 30:
             raise ValidationError("No readable text found. Scanned PDFs need OCR first.")
+        description = description.strip()
+        if description:
+            role = "Job description"
         if role not in ROLES and not description:
             raise ValidationError("Select a role or provide a job description.")
         if len(description) > 10000:
@@ -73,18 +72,25 @@ class PreparationService:
         matches = [{"skill": s, "matched": self.contains(text, s)} for s in requirements]
         # Store only matched terms and short evidence excerpts, never the raw PDF.
         for item in matches:
-            match = re.search(re.escape(item["skill"]), text, re.I)
-            item["evidence"] = text[max(0, match.start()-35):match.end()+55].replace("\n", " ") if match else ""
-        profile = {"skills": [m["skill"] for m in matches if m["matched"]],
+            match = re.search(r"(?<!\w)" + re.escape(item["skill"]) + r"(?!\w)", text, re.I)
+            if match:
+                start = max(text.rfind("\n", 0, match.start()) + 1, match.start() - 65)
+                end = text.find("\n", match.end())
+                item["evidence"] = text[start:min(end if end >= 0 else len(text), match.end()+80)].strip()
+            else:
+                item["evidence"] = ""
+        profile = {"skills": sorted({s for skills in ROLES.values() for s in skills if self.contains(text, s)}),
                    "education": [], "projects": [], "experience": []}
         for line in text.splitlines():
             clean = line.strip()[:160]
             if not clean:
                 continue
             for key, pattern in (("education", r"\b(degree|bachelor|master|university|college)\b"),
-                                 ("projects", r"\bproject\b"), ("experience", r"\b(intern|internship|experience)\b")):
+                                 ("projects", r"\bprojects?\b"), ("experience", r"\b(intern|internship|experience)\b")):
                 if re.search(pattern, clean, re.I) and len(profile[key]) < 5:
                     profile[key].append(clean)
+        if not any(profile.values()):
+            raise ValidationError("No recognizable skills, education, projects or experience found. Check the text in your PDF.")
         return self.repo.create("resume_reports", {"user_id": user["id"], "role": role, "profile": profile,
             "requirements": matches, "match_percent": round(100*sum(m["matched"] for m in matches)/len(matches)),
             "method": "Catalog keyword coverage", "raw_retained": False})
@@ -97,10 +103,13 @@ class PreparationService:
         original = self.repo.get("resume_reports", key, user["id"])
         if not original:
             raise ValidationError("Report not found.", 404)
-        skills = profile.get("skills", [])
-        requirements = [{**r, "matched": any(s.casefold() == r["skill"].casefold() for s in skills),
-                         "evidence": "Student confirmed" if any(s.casefold() == r["skill"].casefold() for s in skills) else ""}
-                        for r in original["requirements"]]
+        profile = {**original["profile"], **profile}
+        skills = {s.strip().casefold() for s in profile.get("skills", [])}
+        requirements = []
+        for item in original["requirements"]:
+            matched = item["skill"].casefold() in skills
+            evidence = (item.get("evidence") if item["matched"] else None) or "Student confirmed"
+            requirements.append({**item, "matched": matched, "evidence": evidence if matched else ""})
         row = self.repo.update("resume_reports", key, {"profile": profile, "profile_self_corrected": True,
             "requirements": requirements, "match_percent": round(100*sum(r["matched"] for r in requirements)/len(requirements)),
             "method": "Catalog coverage using student confirmed skills"}, user["id"])
@@ -150,27 +159,3 @@ class PreparationService:
         if not result:
             raise ValidationError("Session changed. Refresh and retry.", 409)
         return self.public_interview(result)
-
-    def portfolio(self, user, url):
-        if not isinstance(url, str):
-            raise ValidationError("Enter a public GitHub repository URL.")
-        parsed = urlparse(url)
-        parts = parsed.path.strip("/").split("/")
-        if parsed.scheme != "https" or parsed.netloc.lower() != "github.com" or len(parts) != 2 or not all(re.fullmatch(r"[A-Za-z0-9_.-]+", p) and p not in (".", "..") for p in parts):
-            raise ValidationError("Use https://github.com/owner/repository.")
-        base = "https://api.github.com/repos/" + "/".join(parts)
-        def fetch(endpoint):
-            try:
-                req = Request(base + endpoint, headers={"Accept": "application/vnd.github+json", "User-Agent": "GradPath"})
-                with urlopen(req, timeout=8) as response:
-                    return json.loads(response.read(2_000_000))
-            except Exception as exc:
-                raise ValidationError("GitHub repository unavailable or API rate limit reached.", 503) from exc
-        info, files = fetch(""), fetch("/contents")
-        if info.get("private") or not isinstance(files, list):
-            raise ValidationError("A public repository is required.")
-        names = [f["name"] for f in files]
-        feedback = ["Add a README with setup and usage." if not any(n.lower().startswith("readme") for n in names) else "README present. Include setup, usage and your contribution.",
-                    "Add automated tests." if not any("test" in n.lower() for n in names) else "Test files or directory found. Explain how to run tests."]
-        return self.repo.create("portfolio_reports", {"user_id": user["id"], "url": url, "language": info.get("language"),
-            "root_files": names[:100], "feedback": feedback})

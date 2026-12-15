@@ -1,9 +1,23 @@
 """Integration checks using isolated local storage and synthetic accounts."""
+import base64
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
+import os
+import secrets
+from unittest.mock import patch
+
+os.environ.update(PYTHON_DOTENV_DISABLED="1", APP_ENV="development", MONGO_URI="",
+                  JWT_SECRET=secrets.token_hex(32), RATELIMIT_STORAGE_URI="memory://")
+
+import jwt
+import pymupdf
 import tempfile
 import unittest
 from pathlib import Path
 
 from app import create_app
+from app.services.analytics_service import training_summary
+from app.services.errors import StorageUnavailable
 
 
 class PlatformTests(unittest.TestCase):
@@ -33,6 +47,120 @@ class PlatformTests(unittest.TestCase):
         for path in root.glob("*.json"):
             if path.name != "users.json":
                 path.unlink()
+
+    def test_profile_validation_and_audit(self):
+        headers = self.headers[0]
+        profile = dict(cgpa=4.67, tenth_percentage=45, twelfth_percentage=45, projects=0,
+                       internships=0, backlogs=0, degree="Computer Science", technical_skills="Python")
+        def predict(**updates):
+            return self.client.post("/api/predict", headers=headers, json={**profile, **updates})
+        for invalid in (dict(cgpa=True), dict(backlogs=0.1), dict(cgpa="nan"),
+                        dict(internships=101), dict(technical_skills="random text"), dict(degree="")):
+            self.assertEqual(predict(**invalid).status_code, 400)
+        result = predict().json
+        self.assertEqual(result["prediction"], "Inconclusive")
+        self.assertTrue(result["warnings"])
+        self.assertEqual(result["probability"], predict(aptitude_score=62, communication_score=99).json["probability"])
+        self.assertNotIn("confidence", result)
+        self.assertTrue(any("training range" in w for w in predict(projects=90).json["warnings"]))
+        self.assertGreater(predict(cgpa=9, projects=5, internships=3).json["probability"], result["probability"])
+
+    def test_resume_matching_corrections_and_privacy(self):
+        first, second = self.headers
+        def upload(text, description="Python and SQL", consent="true"):
+            with pymupdf.open() as doc:
+                page = doc.new_page()
+                page.insert_text((30, 30), text)
+                return self.client.post("/api/resumes/analyze", headers=first, data={
+                    "consent": consent, "description": description, "file": (BytesIO(doc.tobytes()), "test.pdf")})
+        resume = "Education: Demo University\nSkills: Python, SQLite\nProjects: Data import"
+        for response in (upload(""), upload(resume, consent="false"), upload("arbitrary " * 5),
+                         upload(resume, "no recognizable requirements here")):
+            self.assertEqual(response.status_code, 400)
+        report = upload(resume).json
+        self.assertEqual(report["match_percent"], 50)
+        self.assertFalse(report["raw_retained"])
+        self.assertEqual(report["requirements"][1]["evidence"], "")
+        self.assertEqual(upload(resume, "CSS, React").json["match_percent"], 0)
+        path = "/api/resume-reports/" + report["id"]
+        change = {"profile": {"skills": ["Python", "SQL"]}}
+        self.assertEqual(self.client.patch(path, headers=second, json=change).status_code, 404)
+        edited = self.client.patch(path, headers=first, json=change).json
+        self.assertEqual(edited["match_percent"], 100)
+        self.assertEqual(edited["requirements"][1]["evidence"], "Student confirmed")
+        self.assertTrue(edited["profile"]["education"])
+        self.assertEqual(self.client.get("/api/resume-reports", headers=second).json["reports"], [])
+
+    @patch("app.services.portfolio_service.github")
+    def test_portfolio(self, github):
+        def analyze(url):
+            return self.client.post("/api/portfolio/analyze", headers=self.headers[0], json={"url": url})
+        for invalid in ("https://example.org/sample", "http://github.com/example", "https://github.com/demo/../file"):
+            self.assertEqual(analyze(invalid).status_code, 400)
+        github.assert_not_called()
+        github.side_effect = [[{"full_name": "example/demo", "private": False}],
+            {"size": 1, "language": "Python", "default_branch": "main"},
+            {"tree": [{"path": p, "type": "blob"} for p in ["README.md", "tests/check.py", "requirements.txt"]]},
+            {"content": base64.b64encode(b"Installation, usage and testing").decode()}]
+        url = analyze("https://github.com/example").json["repositories"][0]
+        report = analyze(url).json
+        self.assertEqual([len(c["paths"]) for c in report["checks"]], [1, 1, 1])
+        self.assertEqual(self.client.get("/api/portfolio-reports", headers=self.headers[1]).json["reports"], [])
+
+    def test_portfolio_provider_errors(self):
+        from urllib.error import HTTPError
+        with patch("app.services.portfolio_service.build_opener") as opener:
+            for exc, status in ((TimeoutError(), 503), (HTTPError("", 404, "", {}, None), 404),
+                                (HTTPError("", 403, "", {}, None), 429)):
+                opener.return_value.open.side_effect = exc
+                response = self.client.post("/api/portfolio/analyze", headers=self.headers[0],
+                                            json={"url": "https://github.com/example/demo"})
+                self.assertEqual(response.status_code, status)
+
+    def test_timeout_and_concurrent_grading(self):
+        first = self.headers[0]
+        def start():
+            return self.client.post("/api/assessments/start", headers=first,
+                json={"category": "Quantitative", "difficulty": "Medium", "count": 1}).json
+        def submit(attempt):
+            q = attempt["questions"][0]
+            with self.app.test_client() as client:
+                return client.post("/api/assessments/"+attempt["id"]+"/submit", headers=first,
+                    json={"score": 0, "answers": {q["id"]: q["options"].index("40")}})
+        attempt = start()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            responses = list(pool.map(submit, [attempt, attempt]))
+        self.assertEqual(sorted(r.status_code for r in responses), [200, 409])
+        self.assertEqual(next(r.json["score"] for r in responses if r.status_code == 200), 1)
+        from app.repositories.workspace_repository import WorkspaceRepository
+        expired = start()
+        with self.app.app_context():
+            WorkspaceRepository().update("assessment_attempts", expired["id"],
+                                         {"expires_at": "2000-01-01T00:00:00+00:00"})
+        self.assertEqual(submit(expired).status_code, 409)
+        self.assertEqual(len(self.client.get("/api/assessments/history", headers=first).json["attempts"]), 1)
+
+    def test_expired_token_and_storage_failure(self):
+        token = self.headers[0]["Authorization"].split()[1]
+        claims = jwt.decode(token, options={"verify_signature": False})
+        claims["exp"] = 1
+        expired = jwt.encode(claims, self.app.config["SECRET_KEY"], algorithm="HS256")
+        response = self.client.get("/api/progress", headers={"Authorization": "Bearer "+expired})
+        self.assertEqual(response.status_code, 401)
+        with patch("app.repositories.student_repository.StudentRepository.list_for_user",
+                   side_effect=StorageUnavailable()), patch.object(self.app.logger, "exception"):
+            self.assertEqual(self.client.get("/api/students", headers=self.headers[0]).status_code, 503)
+
+    def test_unique_gaps_and_decisions(self):
+        rows = [{"user_id": "a", "aptitude_score": 75}, {"user_id": "a", "aptitude_score": 20},
+                {"user_id": "b", "aptitude_score": 65}, {"user_id": "c"}]
+        apps = [{"stage": "Offer Received", "user_id": "a"}, {"stage": "Placed", "user_id": "b"},
+                {"stage": "Rejected", "user_id": "b"}, {"stage": "Rejected", "user_id": "c"}]
+        result = training_summary(rows, apps, [], [])
+        self.assertEqual((result["predictions"], result["unique_students"]), (4, 3))
+        self.assertEqual(result["skill_gaps"]["Legacy aptitude below 70"], 1)
+        self.assertEqual(result["assessed"]["Legacy aptitude below 70"], 2)
+        self.assertEqual(result["verified_rate"], .5)
 
     def test_workflows(self):
         first, second = self.headers
@@ -79,6 +207,28 @@ class PlatformTests(unittest.TestCase):
         answer = self.client.post(f"/api/interviews/{interview['id']}/answers", headers=first,
             json={"answer": "The HTTP server returns a response to the client."})
         self.assertEqual(answer.json["status"], "complete")
+
+    def test_invalid_training_data_and_retraining(self):
+        import pandas as pd
+        from app.services.model_service import ModelService
+        from app.services.errors import ValidationError
+        with self.app.app_context():
+            frame = pd.read_csv(self.app.config["SAMPLE_DATASET_PATH"])
+            service = ModelService()
+            original = service.get_model()
+            repeated = pd.concat([frame, frame.iloc[:1]])
+            for bad in (repeated, frame.assign(projects=1.5), frame.assign(cgpa=11), frame.assign(placed=1)):
+                with self.assertRaises(ValidationError):
+                    service.train(bad, "synthetic test")
+            self.assertEqual(service.get_model()["version"], original["version"])
+            frame.loc[0, "cgpa"] = float("nan")
+            frame.loc[1, "degree"] = None
+            updated = service.train(frame, "synthetic missing inputs")
+            self.assertNotEqual(updated["version"], original["version"])
+            self.assertEqual(len(updated["metrics"]["cv_brier"]), 3)
+            self.assertEqual(sum(b["count"] for b in updated["metrics"]["calibration"]), 66)
+            self.assertTrue(service.repository.activate(original["version"]))
+            self.assertEqual(service.get_model()["version"], original["version"])
 
     def test_admin_drive(self):
         response = self.client.post("/api/auth/signup", json={"name": "Officer", "email": "officer@example.test",
