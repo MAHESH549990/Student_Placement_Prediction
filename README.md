@@ -97,24 +97,16 @@ Student_Placement_Prediction/
 │   ├── platform.md
 │   └── verification.md
 └── README.md
-<<<<<<< HEAD
 ```
 
 ## Installation and Setup
 
 ### Prerequisites
 
-=======
-Installation and Setup
-Prerequisites
-
-> > > > > > > 310044ed4d951382f78bc31eb77659f931cd5f35
-
 - Python 3.10 or later
 - Node.js 18 or later and npm
 - Git
 - MongoDB (optional for local development; required in production)
-  <<<<<<< HEAD
 
 ### 1. Clone the Repository
 
@@ -126,18 +118,11 @@ cd Student_Placement_Prediction
 ### 2. Configure the Backend
 
 ```powershell
-=======
-1. Clone the Repository
-git clone -b gradpath-career-platform https://github.com/MAHESH549990/Student_Placement_Prediction.git
-cd Student_Placement_Prediction
-2. Configure the Backend
->>>>>>> 310044ed4d951382f78bc31eb77659f931cd5f35
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-<<<<<<< HEAD
 ```
 
 Edit `backend/.env` before starting the server. Configure `JWT_SECRET`, `ADMIN_BOOTSTRAP_KEY` and, if using MongoDB, `MONGO_URI` and `MONGO_DB`. Keep secrets private and never commit `.env`.
@@ -166,58 +151,30 @@ Students can register normally. The first administrator can register using the p
 Run from the project root after setup:
 
 ```powershell
-=======
-Edit backend/.env before starting the server. Configure JWT_SECRET, ADMIN_BOOTSTRAP_KEY and, if using MongoDB, MONGO_URI and MONGO_DB. Keep secrets private and never commit .env.
-python app.py
-3. Start the Frontend
-Open a second terminal from the project root:
-cd frontend
-npm ci
-npm run dev
-- Frontend: http://localhost:5173
-- Backend: http://localhost:5000
-Students can register normally. The first administrator can register using the private administrator bootstrap key. Local JSON storage is available when no MongoDB URI is configured in development.
-Testing
-Run from the project root after setup:
->>>>>>> 310044ed4d951382f78bc31eb77659f931cd5f35
 cd backend
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 cd ..\frontend
 npm run build
 npm run test:e2e
-<<<<<<< HEAD
 ```
 
 The repository includes backend regression tests, browser workflow tests and a model audit script. See [Verification Report](docs/verification.md) for documented results and limitations.
 
 ## Data and Model Limitations
 
-=======
-The repository includes backend regression tests, browser workflow tests and a model audit script. See [Verification Report](docs/verification.md) for documented results and limitations.
-Data and Model Limitations
-
-> > > > > > > 310044ed4d951382f78bc31eb77659f931cd5f35
-
 - The bundled training dataset is synthetic and intended for demonstration only.
 - Placement estimates are not guarantees of employment and must not determine access to recruitment opportunities.
 - Real-world validation requires representative, anonymized historical placement records and independent evaluation.
 - Interview feedback is keyword-based; resume and portfolio analysis use structured evidence rather than a generative AI service.
 - Scanned resumes require OCR before upload. GitHub API rate limits may affect portfolio analysis.
-  <<<<<<< HEAD
 
 ## Future Scope
-
-=======
-Future Scope
-
-> > > > > > > 310044ed4d951382f78bc31eb77659f931cd5f35
 
 - Validate models on real placement cohorts and evaluate fairness and calibration.
 - Expand assessment question banks and interview feedback methods.
 - Integrate live job feeds, email notifications and voice transcription.
 - Improve administrative editing, pagination and reporting filters.
 - Conduct production deployment, load testing and live database verification.
-  <<<<<<< HEAD
 
 ## Documentation
 
@@ -229,14 +186,4 @@ Future Scope
 1. Mahesh Bhatt
 2. Subham Bisht
 3. Rohit Singh Rawat
-4. # Bhawesh Panda
-   Documentation
-
-- [Platform Guide](docs/platform.md) — workflows, architecture, storage and deployment configuration.
-- [Verification Report](docs/verification.md) — testing methodology, model audit and known limitations.
-  Authors
-
-1. Mahesh Bhatt
-2. Subham Bisht
-3. Rohit Singrawat
-4. Bhavish Panda
+4. Bhawesh Panda
