@@ -353,3 +353,126 @@ test("other viewport sizes and request failures", async ({ page }, info) => {
   await button(page, "Retry").click();
   await expect(button(page, "Start test")).toBeVisible();
 });
+test("mock interview resume and results", async ({ page }, info) => {
+  await account(page, info, "interview");
+  await capture(page, info, "dashboard");
+  await button(page, "Practice a mock interview").click();
+  await expect(
+    page.getByRole("heading", { name: "Mock interviews" }),
+  ).toBeVisible();
+  await expect(button(page, "Start interview")).toBeVisible();
+  await capture(page, info, "settings");
+  await page.locator('select[name="kind"]').selectOption("HR");
+  await page.locator('select[name="role"]').selectOption("Data analyst");
+  await page.locator('select[name="difficulty"]').selectOption("Medium");
+  await page.locator('select[name="count"]').selectOption("3");
+  await button(page, "Start interview").click();
+  await expect(
+    page.getByText("Question 1 of 3", { exact: true }),
+  ).toBeVisible();
+  const answer = page.locator("textarea");
+  await answer.fill(
+    "I discussed the tradeoff with the stakeholder and measured the result.",
+  );
+  await button(page, "Submit answer").click();
+  await expect(
+    page.getByText("Question 2 of 3", { exact: true }),
+  ).toBeVisible();
+  await expect(answer).toHaveValue("");
+  await go(page, "My dashboard");
+  await go(page, "Mock interviews");
+  await page
+    .getByRole("button", { name: /Continue/ })
+    .first()
+    .click();
+  await expect(
+    page.getByText("Question 2 of 3", { exact: true }),
+  ).toBeVisible();
+  await capture(page, info, "resumed");
+  await answer.fill(
+    "I used feedback to improve a weekly dashboard, starting from a concrete example.",
+  );
+  await button(page, "Submit answer").click();
+  await expect(
+    page.getByText("Question 3 of 3", { exact: true }),
+  ).toBeVisible();
+  await page.route("**/api/interviews", (route) =>
+    route.request().method() === "GET"
+      ? route.fulfill({ status: 503, json: { error: "History unavailable." } })
+      : route.continue(),
+  );
+  await answer.fill(
+    "My team reviewed my contribution to the dashboard and verified the final result.",
+  );
+  await button(page, "Submit answer").click();
+  await expect(page.getByText("Question 3 of 3", { exact: true })).toHaveCount(
+    0,
+  );
+  await capture(page, info, "finished");
+  await expect(page.getByText(/Reference topics/)).toHaveCount(3);
+  await page.unroute("**/api/interviews");
+  await button(page, "Retry").click();
+  await button(page, "New interview").click();
+  await page.getByRole("button", { name: /Review · Data analyst/ }).click();
+  await expect(page.getByText(/Reference topics/)).toHaveCount(3);
+});
+test("mock interview opens despite incomplete older history", async ({
+  page,
+}, info) => {
+  await account(page, info, "archived");
+  await page.route("**/api/interviews", (route) =>
+    route.fulfill({
+      json: {
+        sessions: [
+          {
+            id: "older",
+            status: "complete",
+            role: "Data analyst",
+            kind: "technical",
+            questions: ["Old question"],
+            answers: [{ text: "Old answer" }],
+          },
+          {
+            id: "partial",
+            status: "active",
+            role: "Backend developer",
+            kind: "HR",
+            questions: [],
+            answers: [],
+          },
+        ],
+      },
+    }),
+  );
+  await go(page, "Mock interviews");
+  await expect(button(page, "Start interview")).toBeVisible();
+  await expect(page.getByText(/Incomplete session/)).toBeVisible();
+  await page.getByRole("button", { name: /Review · Data analyst/ }).click();
+  await expect(page.getByText("Old answer")).toBeVisible();
+  await expect(
+    page.getByText(/Detailed feedback is unavailable/),
+  ).toBeVisible();
+  await button(page, "New interview").click();
+  await expect(button(page, "Start interview")).toBeVisible();
+});
+test("mock interview starts from dashboard during history outage", async ({
+  page,
+}, info) => {
+  await account(page, info, "outage");
+  await page.route("**/api/interviews", (route) =>
+    route.request().method() === "GET"
+      ? route.fulfill({ status: 503, json: { error: "History unavailable." } })
+      : route.continue(),
+  );
+  await button(page, "Practice a mock interview").click();
+  await expect(page.getByRole("alert")).toContainText("History unavailable");
+  await page.locator('select[name="kind"]').selectOption("project");
+  await button(page, "Start interview").click();
+  await expect(
+    page.getByText("Question 1 of 1", { exact: true }),
+  ).toBeVisible();
+  await page.locator("textarea").fill("short");
+  await button(page, "Submit answer").click();
+  await expect(page.getByRole("alert")).toContainText("10 characters");
+  await expect(page.locator("textarea")).toHaveValue("short");
+});

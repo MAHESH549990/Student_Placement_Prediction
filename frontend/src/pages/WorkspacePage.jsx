@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  BookOpen,
-  BriefcaseBusiness,
-  MessageSquare,
-  Settings2,
-} from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Settings2 } from "lucide-react";
+import MockInterviews from "./MockInterviews";
 import ResumeAnalyzer from "./ResumeAnalyzer";
 import Training from "./Training";
 import SkillTests from "./SkillTests";
@@ -38,8 +34,6 @@ const fields = {
     "JavaScript",
   ],
   difficulty: ["Easy", "Medium"],
-  count: [1, 2, 3],
-  kind: ["technical", "HR", "project"],
   deadline: "date",
   min_cgpa: "number",
   max_backlogs: "number",
@@ -49,8 +43,6 @@ const labels = {
   role: "Target role",
   hours: "Hours per week",
   duration: "Duration in days",
-  kind: "Interview type",
-  count: "Questions",
   min_cgpa: "Minimum CGPA",
   max_backlogs: "Maximum backlogs",
   source_url: "Source URL (optional)",
@@ -65,14 +57,6 @@ const configs = {
     ["role", "hours", "duration"],
     "Generate roadmap",
     BookOpen,
-  ],
-  "Mock interviews": [
-    "/interviews",
-    "sessions",
-    "Practice one answer at a time and review keyword feedback.",
-    ["role", "kind", "difficulty", "count"],
-    "Start interview",
-    MessageSquare,
   ],
   "Companies & drives": [
     "/drives",
@@ -267,6 +251,7 @@ function Field({ name }) {
 }
 export default function WorkspacePage({ page }) {
   const Screen = {
+    "Mock interviews": MockInterviews,
     "Resume analyzer": ResumeAnalyzer,
     "Skill tests": SkillTests,
     "Portfolio analyzer": PortfolioAnalyzer,
@@ -280,17 +265,14 @@ function Workspace({ page }) {
   const load = useLoad(path),
     { data } = load,
     { busy, error, run, setError } = useAction();
-  const [active, setActive] = useState(null),
-    [notice, setNotice] = useState(""),
+  const [notice, setNotice] = useState(""),
     [checks, setChecks] = useState({});
   const records = data?.[key] || [];
-  const interview = page === "Mock interviews" && active?.status === "active";
   function action(url, body = {}, method = "POST") {
     setNotice("");
     return run(async () => {
       const result = await post(url, body, method);
-      if (page === "Mock interviews") setActive(result);
-      else if (url.endsWith("/apply")) {
+      if (url.endsWith("/apply")) {
         setChecks((c) => ({ ...c, [result.drive_id]: { applied: true } }));
         setNotice("Application submitted. View it in My applications.");
       } else setNotice(result.message || "Changes saved.");
@@ -302,7 +284,7 @@ function Workspace({ page }) {
     e.preventDefault();
     const form = e.currentTarget;
     const payload = Object.fromEntries(new FormData(form));
-    for (const k of ["hours", "duration", "count", "min_cgpa", "max_backlogs"])
+    for (const k of ["hours", "duration", "min_cgpa", "max_backlogs"])
       if (k in payload) payload[k] = Number(payload[k]);
     action(path, payload).then((result) => {
       if (result && page === "Companies & drives") form.reset();
@@ -313,14 +295,12 @@ function Workspace({ page }) {
       <Heading title={page} section="GradPath AI">
         {description}
       </Heading>
-      {inputs && !interview && (
+      {inputs && (
         <form className="panel workspace-panel" onSubmit={create}>
           <Title icon={Icon}>
             {page === "Career roadmap"
               ? "Plan settings"
-              : page === "Mock interviews"
-                ? "Interview settings"
-                : "New placement drive"}
+              : "New placement drive"}
           </Title>
           <div className="workspace-grid">
             {inputs.map((k) => (
@@ -329,36 +309,6 @@ function Workspace({ page }) {
           </div>
           <button className="button-primary" disabled={busy}>
             {busy ? "Saving…" : submit}
-          </button>
-        </form>
-      )}
-      {interview && (
-        <form
-          className="panel tool-panel"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const field = e.currentTarget.elements.response;
-            action("/interviews/" + active.id + "/answers", {
-              answer: field.value,
-            }).then((out) => {
-              if (out) field.value = "";
-            });
-          }}
-        >
-          <h2>
-            Question {active.answers.length + 1} of {active.questions.length}
-          </h2>
-          <label>
-            {active.questions[active.answers.length]}
-            <textarea
-              name="response"
-              required
-              minLength={10}
-              maxLength={5000}
-            />
-          </label>
-          <button className="button-primary" disabled={busy}>
-            Submit answer
           </button>
         </form>
       )}
@@ -401,8 +351,6 @@ function Workspace({ page }) {
             <p>
               {{
                 plans: "Generate a roadmap to see weekly tasks here.",
-                sessions:
-                  "Your completed interviews and feedback will appear here.",
                 drives: "No drives available.",
                 notifications: "You are up to date.",
                 applications: "No applications yet.",
@@ -581,41 +529,6 @@ function Workspace({ page }) {
                     >
                       Mark read
                     </button>
-                  )}
-                </>
-              )}
-              {key === "sessions" && (
-                <>
-                  <h3>
-                    {r.role} · {r.kind}
-                  </h3>
-                  <p>
-                    {r.difficulty} · {when(r.created_at)}
-                  </p>
-                  {r.status === "active" ? (
-                    active?.id !== r.id && (
-                      <button onClick={() => setActive(r)}>Continue</button>
-                    )
-                  ) : (
-                    <>
-                      <b>{r.summary}% keyword coverage</b>
-                      {r.answers.map((a, n) => (
-                        <div className="assignment" key={n}>
-                          <b>{r.questions[n]}</b>
-                          <p>{a.text}</p>
-                          <p>
-                            Reference topics ·{" "}
-                            {a.feedback.reference_points.join(", ")}
-                          </p>
-                          <p>
-                            Topics to revisit ·{" "}
-                            {a.feedback.missing_topics.join(", ") ||
-                              "All terms mentioned"}
-                          </p>
-                          <p>{a.feedback.tip}</p>
-                        </div>
-                      ))}
-                    </>
                   )}
                 </>
               )}
@@ -803,7 +716,7 @@ function Progress({ data, onError }) {
       )}
       <h3>Learning progress</h3>
       {data.interviews
-        .filter((i) => i.status === "complete")
+        .filter((i) => i?.status === "complete" && Number.isFinite(i.summary))
         .map((i) => (
           <p key={i.id}>
             {when(i.created_at)} · {i.role} interview · {i.summary}% keyword
@@ -824,7 +737,7 @@ function Progress({ data, onError }) {
         </p>
       ))}
       <p>
-        {(data.interviews || []).filter((i) => i.status === "complete").length}{" "}
+        {(data.interviews || []).filter((i) => i?.status === "complete").length}{" "}
         interviews completed
       </p>
       <button

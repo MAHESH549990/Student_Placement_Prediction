@@ -93,7 +93,7 @@ def portfolio_reports():
 
 @workspace.route("/interviews", methods=["GET", "POST"])
 @require_user("student")
-@limiter.limit("60 per hour")
+@limiter.limit("60 per hour", methods=["POST"])
 def interviews():
     if request.method == "GET":
         return jsonify({"sessions": [prep.public_interview(r) for r in repo.list("interview_sessions", g.user["id"])]})
@@ -104,7 +104,8 @@ def interviews():
 @workspace.post("/interviews/<key>/answers")
 @require_user("student")
 def answer(key):
-    return jsonify(prep.answer(g.user, key, payload().get("answer")))
+    data = payload()
+    return jsonify(prep.answer(g.user, key, data.get("answer"), data.get("question_index")))
 
 
 @workspace.post("/portfolio/analyze")

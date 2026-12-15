@@ -122,7 +122,9 @@ class PreparationService:
         return bool(re.search(r"(?<!\w)" + re.escape(skill) + r"(?!\w)", text, re.I))
 
     def interview(self, user, role, kind, difficulty, count):
-        if role not in ROLES or kind not in INTERVIEW or difficulty not in ("Easy", "Medium") or type(count) is not int or not 1 <= count <= 3:
+        if (not isinstance(role, str) or role not in ROLES or not isinstance(kind, str)
+                or kind not in INTERVIEW or difficulty not in ("Easy", "Medium")
+                or type(count) is not int or not 1 <= count <= 3):
             raise ValidationError("Select a role, type, difficulty and 1–3 questions.")
         bank = list(INTERVIEW[kind])
         if kind == "technical":
@@ -139,13 +141,23 @@ class PreparationService:
     def public_interview(row):
         return {k: v for k, v in row.items() if k != "rubric_terms"}
 
-    def answer(self, user, key, answer):
+    def answer(self, user, key, answer, question_index=None):
         row = self.repo.get("interview_sessions", key, user["id"])
         if not row:
             raise ValidationError("Session not found.", 404)
-        if row["status"] != "active" or not isinstance(answer, str) or not 10 <= len(answer.strip()) <= 5000:
-            raise ValidationError("Provide a 10–5000 character answer to an active session.")
+        if row.get("status") != "active":
+            raise ValidationError("This interview has ended. Open its feedback in interview history.", 409)
+        if not isinstance(answer, str) or not 10 <= len(answer.strip()) <= 5000:
+            raise ValidationError("Write between 10 and 5,000 characters.")
+        if (not all(isinstance(row.get(k), list) for k in ("answers", "questions", "rubric_terms"))
+                or len(row["answers"]) >= len(row["questions"])
+                or len(row["questions"]) != len(row["rubric_terms"])):
+            raise ValidationError("This saved interview is incomplete. Return to setup to start a new one.", 409)
         index = len(row["answers"])
+        # Older clients omitted the index. Current clients send it to prevent
+        # a delayed retry from being applied to the next prompt.
+        if question_index is not None and (type(question_index) is not int or question_index != index):
+            raise ValidationError("That question has changed. Return to setup and continue from interview history.", 409)
         terms = row["rubric_terms"][index]
         found = [t for t in terms if t in answer.lower()]
         feedback = {"coverage": round(100*len(found)/len(terms)), "missing_topics": [t for t in terms if t not in found],
@@ -153,7 +165,12 @@ class PreparationService:
                     "tip": "Use a clear example and explain the result. Keyword coverage is a practice aid."}
         answers = [*row["answers"], {"text": answer, "feedback": feedback}]
         status = "complete" if len(answers) == len(row["questions"]) else "active"
-        summary = round(sum(a["feedback"]["coverage"] for a in answers)/len(answers)) if status == "complete" else None
+        summary = None
+        if status == "complete":
+            scores = [a["feedback"].get("coverage") for a in answers
+                      if isinstance(a, dict) and isinstance(a.get("feedback"), dict)]
+            if len(scores) == len(answers) and all(isinstance(n, (int, float)) for n in scores):
+                summary = round(sum(scores) / len(scores))
         result = self.repo.update("interview_sessions", key, {"answers": answers, "status": status, "summary": summary}, user["id"],
                                   {"status": "active", "answers": row["answers"]})
         if not result:

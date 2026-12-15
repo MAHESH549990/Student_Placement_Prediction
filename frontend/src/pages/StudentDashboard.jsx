@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock3,
   GraduationCap,
+  MessageSquare,
   Sparkles,
   TrendingUp,
   Users,
@@ -31,6 +32,13 @@ export function StudentDashboard({ user, setPage }) {
           </h1>
           <p>Your next opportunity starts with knowing your strengths.</p>
         </div>
+        <button
+          type="button"
+          className="button-primary"
+          onClick={() => setPage("Mock interviews")}
+        >
+          <MessageSquare size={18} /> Practice a mock interview
+        </button>
       </div>
       {error && <div className="inline-error">{error}</div>}
       <div className="student-hero">

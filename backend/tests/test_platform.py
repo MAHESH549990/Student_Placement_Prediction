@@ -230,6 +230,29 @@ class PlatformTests(unittest.TestCase):
             self.assertTrue(service.repository.activate(original["version"]))
             self.assertEqual(service.get_model()["version"], original["version"])
 
+    def test_interview_student_history(self):
+        first, other = self.headers
+        url = "/api/interviews"
+        self.assertEqual(self.client.get(url, headers=first).json["sessions"], [])
+        settings = {"role": "Data analyst", "kind": "HR", "difficulty": "Medium", "count": 3}
+        session = self.client.post(url, headers=first, json=settings).json
+        path = f"{url}/{session['id']}/answers"
+        answer = {"answer": "My team reviewed the result.", "question_index": 0}
+        self.assertEqual(self.client.post(path, headers=other, json=answer).status_code, 404)
+        self.assertEqual(self.client.post(path, headers=first, json=answer).status_code, 200)
+        self.assertEqual(self.client.post(path, headers=first, json=answer).status_code, 409)
+        saved = self.client.get(url, headers=first).json["sessions"][0]
+        self.assertEqual(len(saved["answers"]), 1)
+        self.assertNotIn("rubric_terms", saved)
+        self.assertEqual(self.client.get(url, headers=other).json["sessions"], [])
+        for index in (1, 2):
+            answer["question_index"] = index
+            response = self.client.post(path, headers=first, json=answer)
+            self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["status"], "complete")
+        self.assertEqual(self.client.get(url, headers=first).json["sessions"][0], response.json)
+        self.assertEqual(self.client.post(path, headers=first, json=answer).status_code, 409)
+
     def test_admin_drive(self):
         response = self.client.post("/api/auth/signup", json={"name": "Officer", "email": "officer@example.test",
             "password": "test-password-123", "admin_code": "test-admin-" * 5})
