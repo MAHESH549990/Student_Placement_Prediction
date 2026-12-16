@@ -12,6 +12,7 @@ export default function App() {
   const [user, setUser] = useState(null),
     [checking, setChecking] = useState(true),
     [page, setPage] = useState(""),
+    [assessmentDrive, setAssessmentDrive] = useState(null),
     [refresh, setRefresh] = useState(0);
   useEffect(() => {
     if (!token()) {
@@ -29,6 +30,7 @@ export default function App() {
   function logout() {
     clearSession();
     setUser(null);
+    setAssessmentDrive(null);
     setPage("");
   }
   useEffect(() => {
@@ -47,8 +49,12 @@ export default function App() {
     );
   if (!user) return <AuthPage onAuth={setUser} />;
   const admin = user.role === "admin";
+  function navigate(next) {
+    setAssessmentDrive(null);
+    setPage(next);
+  }
   return (
-    <AppLayout user={user} page={page} setPage={setPage} onLogout={logout}>
+    <AppLayout user={user} page={page} setPage={navigate} onLogout={logout}>
       {admin ? (
         !page || ["Overview", "Students", "Data & models"].includes(page) ? (
           <React.Suspense fallback={<p>Loading dashboard…</p>}>
@@ -61,10 +67,20 @@ export default function App() {
         <Simulator />
       ) : !["My dashboard", "Placement check", "Career plan"].includes(page) &&
         page ? (
-        <WorkspacePage key={page} page={page} />
+        <WorkspacePage
+          key={page}
+          page={page}
+          returnDrive={assessmentDrive}
+          onPlacementCheck={(drive) => {
+            setAssessmentDrive(drive);
+            setPage("Placement check");
+          }}
+        />
       ) : page === "Placement check" ? (
         <PlacementCheck
-          setPage={setPage}
+          setPage={navigate}
+          returnDrive={assessmentDrive}
+          onReturn={() => setPage("Placement drives")}
           onSaved={() => setRefresh((n) => n + 1)}
         />
       ) : page === "Career plan" ? (

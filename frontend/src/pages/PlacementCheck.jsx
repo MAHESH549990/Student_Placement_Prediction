@@ -48,7 +48,12 @@ const blank = () =>
       ]),
   );
 
-export default function PlacementCheck({ onSaved, setPage }) {
+export default function PlacementCheck({
+  onSaved,
+  setPage,
+  returnDrive,
+  onReturn,
+}) {
   const [form, setForm] = useState(blank),
     [result, setResult] = useState(null),
     [error, setError] = useState(""),
@@ -121,6 +126,19 @@ export default function PlacementCheck({ onSaved, setPage }) {
           <p>Enter your academic record and experience for a model estimate.</p>
         </div>
       </div>
+      {returnDrive && (
+        <div className="notice">
+          <ShieldCheck size={18} />
+          <span>
+            <b>
+              {returnDrive.title} · {returnDrive.company}
+            </b>{" "}
+            Select Get estimate to save your details. Only your CGPA and active
+            backlogs count toward eligibility.
+          </span>
+          <button onClick={onReturn}>Back to drives</button>
+        </div>
+      )}
       <div className="check-layout">
         <section className="panel check-form">
           <div className="form-title">
@@ -175,6 +193,12 @@ export default function PlacementCheck({ onSaved, setPage }) {
                 {result.demo_model ? "SYNTHETIC DEMO" : "YOUR ESTIMATE"}
               </span>
               <h2>{result.prediction}</h2>
+              {returnDrive && (
+                <button className="button-primary" onClick={onReturn}>
+                  Recheck eligibility at {returnDrive.company}{" "}
+                  <ArrowRight size={17} />
+                </button>
+              )}
               <div className="estimate-score">
                 <span>Model estimate</span>
                 <b>{(result.probability * 100).toFixed(1)}%</b>

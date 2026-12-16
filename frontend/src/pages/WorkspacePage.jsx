@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { BookOpen, BriefcaseBusiness, Settings2 } from "lucide-react";
 import MockInterviews from "./MockInterviews";
+import DriveEligibility from "../components/DriveEligibility";
 import ResumeAnalyzer from "./ResumeAnalyzer";
 import Training from "./Training";
 import SkillTests from "./SkillTests";
@@ -249,7 +250,7 @@ function Field({ name }) {
     </label>
   );
 }
-export default function WorkspacePage({ page }) {
+export default function WorkspacePage({ page, returnDrive, onPlacementCheck }) {
   const Screen = {
     "Mock interviews": MockInterviews,
     "Resume analyzer": ResumeAnalyzer,
@@ -257,25 +258,29 @@ export default function WorkspacePage({ page }) {
     "Portfolio analyzer": PortfolioAnalyzer,
     "Training & skill gaps": Training,
   }[page];
-  return Screen ? <Screen /> : <Workspace page={page} />;
+  return Screen ? (
+    <Screen />
+  ) : (
+    <Workspace
+      page={page}
+      returnDrive={returnDrive}
+      onPlacementCheck={onPlacementCheck}
+    />
+  );
 }
-function Workspace({ page }) {
+function Workspace({ page, returnDrive, onPlacementCheck }) {
   const [path, key, description, inputs, submit, Icon = Settings2] =
     configs[page];
   const load = useLoad(path),
     { data } = load,
     { busy, error, run, setError } = useAction();
-  const [notice, setNotice] = useState(""),
-    [checks, setChecks] = useState({});
+  const [notice, setNotice] = useState("");
   const records = data?.[key] || [];
   function action(url, body = {}, method = "POST") {
     setNotice("");
     return run(async () => {
       const result = await post(url, body, method);
-      if (url.endsWith("/apply")) {
-        setChecks((c) => ({ ...c, [result.drive_id]: { applied: true } }));
-        setNotice("Application submitted. View it in My applications.");
-      } else setNotice(result.message || "Changes saved.");
+      setNotice(result.message || "Changes saved.");
       load.reload();
       return result;
     });
@@ -378,60 +383,11 @@ function Workspace({ page }) {
                     </a>
                   )}
                   {page === "Placement drives" ? (
-                    <>
-                      {checks[r.id]?.applied ? (
-                        <b>Application submitted</b>
-                      ) : (
-                        <>
-                          <button
-                            className="button-secondary"
-                            disabled={busy}
-                            onClick={() =>
-                              run(async () => {
-                                const result = await api(
-                                  "/drives/" + r.id + "/eligibility",
-                                );
-                                setChecks((c) => ({ ...c, [r.id]: result }));
-                              })
-                            }
-                          >
-                            Check eligibility
-                          </button>
-                          {checks[r.id] && (
-                            <>
-                              <b>{checks[r.id].status}</b>
-                              <p>{checks[r.id].note}</p>
-                              <div className="tags">
-                                {checks[r.id].checks.map((c) => (
-                                  <span
-                                    key={c.criterion}
-                                    className={c.met ? "" : "amber"}
-                                  >
-                                    {label(c.criterion)} ·{" "}
-                                    {c.met == null
-                                      ? "Unknown"
-                                      : c.met
-                                        ? "Met"
-                                        : "Missing"}
-                                  </span>
-                                ))}
-                              </div>
-                              {checks[r.id].status === "Eligible" && (
-                                <button
-                                  className="button-primary"
-                                  disabled={busy}
-                                  onClick={() =>
-                                    action("/drives/" + r.id + "/apply")
-                                  }
-                                >
-                                  Apply
-                                </button>
-                              )}
-                            </>
-                          )}
-                        </>
-                      )}
-                    </>
+                    <DriveEligibility
+                      drive={r}
+                      autoCheck={returnDrive?.id === r.id}
+                      onPlacementCheck={onPlacementCheck}
+                    />
                   ) : (
                     <details>
                       <summary>Edit drive</summary>

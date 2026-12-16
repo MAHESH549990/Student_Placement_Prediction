@@ -20,6 +20,14 @@ GradPath helps students review placement estimates, explore hypothetical changes
 - Officers create drives with academic eligibility limits. Students see individual checks and can register eligible applications. Officers record permitted stage transitions. A placed stage is an officer recorded outcome. Training assignments and in-app notifications are available.
 - Progress uses saved records and offers a personal PDF. Admin analytics distinguish saved predictions, unique assessed students and application stages. The verified rate uses distinct students with a Placed or Rejected stage as its denominator. Lists and analytics currently cap retrieval at 5,000 records.
 
+### Checking placement drive eligibility
+
+In **Placement drives**, select **Check eligibility**. If academic details are missing, choose **Complete placement check** or **Update placement check**, fill in the form and select **Get estimate** to save it. Use **Recheck eligibility** to return to the selected drive. Applying is a separate action.
+
+The server reads only the signed-in student's latest saved assessment. CGPA must meet or exceed the published minimum and active backlogs must be at or below the maximum. Zero is a valid count. A failed limit means **Not eligible**. Otherwise a missing or invalid value means **Insufficient information**. SGPA cannot stand in for cumulative CGPA. Simulations and placement likelihood never decide eligibility.
+
+Recommended skills use the primary skill and the latest saved resume report's skill list, including saved corrections. These matches are for the student’s guidance. They do not establish proficiency. The application endpoint checks academic limits and the deadline again. An existing application shows its stage when the student checks the drive again.
+
 ## Model training
 
 The bundled CSV is synthetic. Its metrics and predictions are illustrative. An officer may upload a CSV and label its source. A source label is an administrative declaration and does not establish data validity. Obtain consented, anonymized historical data with a defined placement observation window before using estimates in practice.

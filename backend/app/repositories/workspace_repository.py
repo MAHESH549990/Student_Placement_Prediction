@@ -47,6 +47,25 @@ class WorkspaceRepository:
         except PyMongoError as exc:
             raise StorageUnavailable() from exc
 
+    def latest_resume_skills(self, owner):
+        """Read only the signed-in student's latest saved skill list."""
+        if not owner:
+            return []
+        try:
+            coll = self._collection("resume_reports")
+            if coll is not None:
+                report = coll.find_one(
+                    {"user_id": owner}, {"profile.skills": 1, "_id": 0},
+                    sort=[("created_at", -1)],
+                )
+            else:
+                report = next(iter(self.list("resume_reports", owner)), None)
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+        profile = (report or {}).get("profile")
+        skills = profile.get("skills") if isinstance(profile, dict) else None
+        return [s.strip() for s in skills if isinstance(s, str) and s.strip()] if isinstance(skills, list) else []
+
     def create(self, name, data, key=None):
         row = dict(data, id=key or str(uuid.uuid4()), created_at=datetime.now(timezone.utc).isoformat())
         try:
