@@ -1,189 +1,149 @@
-# GradPath AI — Student Placement Prediction and Career Readiness Platform
+# GradPath AI — Student Placement Prediction
 
-## Project Overview
+**An explainable placement prediction and personalized career readiness platform**
 
-GradPath AI is a full-stack, machine-learning-based PBL project designed to help students assess their placement readiness, identify areas for improvement and prepare for career opportunities. It combines explainable placement prediction, personalized career planning, practical assessments and placement management in a single web application.
+**Project team** · Mahesh Bhatt, Subham Bisht, Rohit Singh Rawat and Bhawesh Panda
 
-The platform provides separate workspaces for students and placement officers. Students can monitor their preparation, while officers can manage placement drives, training activities, applications and machine-learning models.
+## Abstract
 
-## Project Objectives
+GradPath AI uses machine learning to estimate a student's placement likelihood. Students can see which factors influenced the estimate, simulate improvements and follow a weekly career plan. Placement officers use a separate dashboard to publish drives, assign training and record recruitment outcomes.
 
-- Estimate student placement readiness using academic and experience-related data.
-- Explain model predictions and explore hypothetical improvements.
-- Provide structured career preparation and progress tracking.
-- Help placement officers manage recruitment activities and verified outcomes.
-- Maintain secure, role-based access to student information.
+## Problem and objectives
 
-## Key Features
+Students need to know which skills to develop and whether they qualify for a particular drive. GradPath recommends practice based on each student's target role and checks eligibility against the employer's published academic requirements.
 
-### Student Module
+## Scope and deliverables
 
-- **Placement Prediction:** Estimates placement likelihood using CGPA, school marks, degree, technical skills, projects, internships and backlogs.
-- **Explainable AI:** Displays feature contributions to help students understand how their profile influences the model estimate.
-- **What-If Simulator:** Compares hypothetical profile improvements using the same model version without changing saved assessments.
-- **Career Roadmap:** Generates role-based weekly preparation plans with task completion and evidence tracking.
-- **Skill Tests:** Provides timed, randomized practice assessments with server-side grading and saved results.
-- **Mock Interviews:** Offers role-based interview questions and keyword-based feedback for practice.
-- **Resume Analyzer:** Extracts text from PDF resumes and compares skills with a selected role or job description.
-- **GitHub Portfolio Analyzer:** Reviews public repository metadata, file paths and README evidence using the GitHub API.
-- **Placement Drives:** Displays recruitment opportunities, eligibility requirements and application status.
-- **Progress Tracking:** Maintains assessment history, training progress, in-app notifications and downloadable personal PDF reports.
+| Module | What users can do |
+| --- | --- |
+| Placement check | Save an assessment, review feature contributions and compare hypothetical changes without altering the original profile. |
+| Career preparation | Follow a 30, 60 or 90-day roadmap, take timed tests, practice interviews and download a progress report. |
+| Resume and portfolio | Compare a PDF resume with a role or job description, correct extracted skills and review public GitHub projects. |
+| Placement drives | Check eligibility, apply once per drive and track the application through each stage. |
+| Officer dashboard | Review unique students and skill gaps, assign training, record outcomes, export CSV reports and manage model versions. |
 
-### Placement Officer / Admin Module
+## Methodology
 
-- View student assessments, skill gaps and preparation statistics.
-- Create placement drives and configure academic eligibility requirements.
-- Manage student applications and record recruitment-stage transitions.
-- Assign training activities and monitor student completion.
-- Maintain the assessment question bank by adding questions.
-- Export student prediction records and review verified placement outcomes separately from model estimates.
-- Upload labeled CSV datasets, retrain models, inspect evaluation metrics and activate previous model versions.
+The [model](backend/app/services/model_service.py) uses cumulative CGPA, Class 10 and 12 marks, degree, primary technical skill, projects, internships and active backlogs. The target is `placed` (1 or 0). Practice scores and student IDs are excluded.
 
-## Machine Learning Workflow
+1. Validate the CSV and split the records into training and test sets while preserving class proportions.
+2. Fill missing values, scale numerical inputs and encode categories within each training fold.
+3. Compare regularized logistic regression, calibrated logistic regression and a calibrated decision tree. Select the lowest average probability error (Brier score) across three folds.
+4. Evaluate on held-out records. Explain each estimate relative to a sample of training profiles. Use the same model version for both simulator scenarios.
 
-1. Validate student inputs and labeled training data.
-2. Handle missing values, scale numerical features and encode categorical features.
-3. Compare regularized Logistic Regression, calibrated Logistic Regression and calibrated Decision Tree models using stratified cross-validation where supported by the dataset.
-4. Select the candidate with the lowest cross-validated Brier score and evaluate it on a held-out partition.
-5. Generate placement estimates and feature explanations using sampled marginal contributions.
-6. Save model versions and assessment metadata for reproducibility.
+## Experimental results
 
-Evaluation metrics include accuracy, precision, recall, F1 score, ROC AUC, Brier score, confusion matrix and calibration groups. Models that predict only one class during evaluation produce an **Inconclusive** result for new assessments.
+The [1,500-row synthetic dataset](backend/data_seed/synthetic_student_placement_1500.csv) contains 771 simulated placements and 729 non-placements. **Calibrated logistic regression** trained on 1,170 records and correctly classified **269 of 330** test records.
 
-Manual aptitude and communication scores are excluded from the current placement model. Practice test results are tracked separately.
+| Accuracy | Precision | Recall | F1 score | ROC AUC | Brier score |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| **81.5%** | 80.8% | 84.1% | 82.4% | 0.901 | 0.129 |
 
-## Technology Stack
+The admin dashboard shows the active model's accuracy to one decimal place and refreshes it after training. **The 81.5% score applies to simulated data.** Real-world accuracy remains unverified.
 
-| Layer                | Technologies                                             |
-| -------------------- | -------------------------------------------------------- |
-| Frontend             | React, JavaScript, CSS, Vite                             |
-| UI and Visualization | Lucide React, Recharts                                   |
-| Backend              | Python, Flask, REST APIs                                 |
-| Machine Learning     | scikit-learn, Pandas, joblib                             |
-| Database             | MongoDB, PyMongo; JSON for local development             |
-| Authentication       | JWT, Werkzeug password hashing, role-based authorization |
-| Resume Processing    | PyMuPDF                                                  |
-| External Integration | GitHub REST API                                          |
-| Testing              | Python unittest, Playwright                              |
-| Production           | Waitress, Redis-backed rate limiting                     |
+<details>
+<summary>Comparative analysis for the project report</summary>
 
-## Project Structure
+Both models were evaluated on the same records within each column, using a 50% classification threshold.
 
-```text
-Student_Placement_Prediction/
-├── backend/
-│   ├── app/
-│   │   ├── controllers/       # API request handlers
-│   │   ├── services/          # ML and business logic
-│   │   ├── repositories/      # Data persistence
-│   │   ├── models/            # Domain entities
-│   │   ├── config.py
-│   │   ├── routes.py
-│   │   └── security.py
-│   ├── data_seed/             # Synthetic training dataset
-│   ├── tests/                 # Backend and model tests
-│   ├── .env.example
-│   ├── app.py
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/        # Reusable UI components
-│   │   ├── pages/             # Student and officer workspaces
-│   │   ├── App.jsx
-│   │   └── api.js
-│   ├── tests/                 # Browser workflow tests
-│   └── package.json
-├── docs/
-│   ├── platform.md
-│   └── verification.md
-└── README.md
-```
+| Model training source | Original 66 test records | New 330 test records |
+| --- | ---: | ---: |
+| [Original 300-row sample](backend/data_seed/sample_synthetic_student_placement.csv) | 66.7% | 52.7% |
+| New 1,500-row sample | 65.2% | 81.5% |
 
-## Installation and Setup
+The original model classified all 66 original cases as placed. The newer model identified 14 of the 22 non-placements on that set, but missed 15 of the 44 placements.
 
-### Prerequisites
+The datasets use different assumptions about placements. The larger sample's higher score on the new test set cannot be attributed to size alone. To reproduce the comparison, use a stratified 78/22 split with seed 42 on each dataset.
 
-- Python 3.10 or later
-- Node.js 18 or later and npm
-- Git
-- MongoDB (optional for local development; required in production)
+</details>
 
-### 1. Clone the Repository
+## Placement drive example
+
+Suppose a drive requires **7.5 CGPA and zero active backlogs**. The [eligibility service](backend/app/services/placement_service.py) compares each limit with the student's latest saved placement check.
+
+| Student record | Result | Next step |
+| --- | --- | --- |
+| CGPA 7.5 and zero backlogs | Eligible | Apply before the deadline. |
+| CGPA 7.49 or one active backlog | Not eligible | Review the unmet requirement. |
+| No saved assessment | Insufficient information | Complete **Placement check**, select **Get estimate** and return to recheck the drive. |
+
+The page identifies skill matches from the primary skill and latest saved resume report. Recommended skills and model estimates never decide eligibility. Returning applicants see their current stage.
+
+## Technology and architecture
+
+| Layer | Technologies |
+| --- | --- |
+| Interface | React, JavaScript, Vite, CSS, Lucide React and Recharts |
+| Backend and security | Python, Flask, JWT, password hashing, role checks and rate limits |
+| Data and machine learning | MongoDB, PyMongo, pandas, NumPy, scikit-learn and joblib |
+| Resume and portfolio | PyMuPDF and the GitHub REST API |
+| Testing and hosting | Python unittest, Playwright, Render, Waitress and Redis |
+
+React sends requests to Flask. [Controllers](backend/app/controllers) handle requests, [services](backend/app/services) run predictions and eligibility checks, and [repositories](backend/app/repositories) store records.
+
+## PBL demonstration
+
+1. Save a placement check, explain the estimate and simulate an extra project.
+2. Generate a 60-day roadmap, take a skill test and review a resume match.
+3. Check a drive's requirements, apply and open **My applications**.
+4. As an officer, update the application stage. Return as the student and download the readiness report from **Progress**.
+
+**Local verification on 16 December 2026** · 12 backend tests passed, 14 browser tests passed across phone and laptop layouts, and the production build succeeded.
+
+## Conclusion and future scope
+
+GradPath connects preparation with recruitment while keeping predictions separate from verified outcomes. The next priority is to evaluate accuracy, calibration and fairness on anonymized, consented records from later cohorts. Other improvements include OCR for scanned resumes and a larger interview question bank.
+
+## Local setup and verification
+
+<details>
+<summary>Run the project in Windows PowerShell</summary>
+
+The local setup was tested with Python 3.13 and Node.js 22. Start in a new directory with Git and npm installed.
 
 ```powershell
-git clone -b gradpath-career-platform https://github.com/MAHESH549990/Student_Placement_Prediction.git
-cd Student_Placement_Prediction
-```
-
-### 2. Configure the Backend
-
-```powershell
-cd backend
+git clone --branch gradpath-career-platform https://github.com/MAHESH549990/Student_Placement_Prediction.git
+Set-Location Student_Placement_Prediction\backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Edit `backend/.env` before starting the server. Configure `JWT_SECRET`, `ADMIN_BOOTSTRAP_KEY` and, if using MongoDB, `MONGO_URI` and `MONGO_DB`. Keep secrets private and never commit `.env`.
+Set private values for `JWT_SECRET` and `ADMIN_BOOTSTRAP_KEY` in `backend/.env`. Keep this file out of Git. For local JSON storage in development, leave `MONGO_URI` empty. For MongoDB, set `MONGO_URI` and `MONGO_DB`.
 
 ```powershell
-python app.py
+.\.venv\Scripts\python.exe app.py
 ```
 
-### 3. Start the Frontend
-
-Open a second terminal from the project root:
+Open a second terminal at the repository root and start the frontend.
 
 ```powershell
-cd frontend
+Set-Location frontend
 npm ci
 npm run dev
 ```
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:5000
+Open [GradPath locally](http://localhost:5173). Flask runs on port 5000. Students can register directly. The first administrator uses the private setup key.
 
-Students can register normally. The first administrator can register using the private administrator bootstrap key. Local JSON storage is available when no MongoDB URI is configured in development.
+</details>
 
-## Testing
+<details>
+<summary>Reproduce the model evaluation and run tests</summary>
 
-Run from the project root after setup:
+A fresh installation without a saved model starts with the 300-row sample. To reproduce the larger experiment in a demo instance, open **Admin → Data & models**, choose **Synthetic demo**, then upload `backend/data_seed/synthetic_student_placement_1500.csv`. Uploading trains and activates a new version. **Model versions** lets an officer restore a previous one.
+
+Run the following commands from the repository root after installation.
 
 ```powershell
-cd backend
+Set-Location backend
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-cd ..\frontend
+Set-Location ..\frontend
 npm run build
 npm run test:e2e
 ```
 
-The repository includes backend regression tests, browser workflow tests and a model audit script. See [Verification Report](docs/verification.md) for documented results and limitations.
+The browser suite uses temporary accounts and isolated storage. On Windows it uses Chrome by default.
 
-## Data and Model Limitations
+</details>
 
-- The bundled training dataset is synthetic and intended for demonstration only.
-- Placement estimates are not guarantees of employment and must not determine access to recruitment opportunitie.
-- Real-world validation requires representative, anonymized historical placement records and independent evaluation.
-- Interview feedback is keyword-based; resume and portfolio analysis use structured evidence rather than a generative AI service.
-- Scanned resumes require OCR before upload. GitHub API rate limits may affect portfolio analysis.
-
-## Future Scope
-
-- Validate models on real placement cohorts and evaluate fairness and calibration.
-- Expand assessment question banks and interview feedback methods.
-- Integrate live job feeds, email notifications and voice transcription.
-- Improve administrative editing, pagination and reporting filters.
-- Conduct production deployment, load testing and live database verification.
-
-## Documentation
-
-- [Platform Guide](docs/platform.md) — workflows, architecture, storage and deployment configuration.
-- [Verification Report](docs/verification.md) — testing methodology, model audit and known limitations.
-
-## Authors
-
-1. Mahesh Bhatt
-2. Subham Bisht
-3. Rohit Singh Rawat
-4. Bhawesh Panda
+[Platform guide and deployment](docs/platform.md) · [Original 300-row model audit](docs/verification.md) · [Backend tests](backend/tests/test_platform.py) · [Browser tests](frontend/tests/workspace.spec.js)
