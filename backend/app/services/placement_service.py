@@ -1,5 +1,7 @@
 """Placement drives and verified application outcomes."""
 from datetime import date, datetime, timezone
+import hashlib
+import math
 from .career_service import ROLES
 from .errors import ValidationError
 from ..repositories.workspace_repository import WorkspaceRepository
@@ -58,30 +60,83 @@ class PlacementService:
             raise ValidationError("Drive not found.", 404)
         return result
 
-    def eligibility(self, user, drive):
+    @staticmethod
+    def _number(value, maximum, whole=False):
+        # Older records may contain strings. Never turn a blank or invalid count into zero.
+        if isinstance(value, bool):
+            return None
+        try:
+            number = float(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if not math.isfinite(number) or not 0 <= number <= maximum:
+            return None
+        if whole:
+            return int(number) if number.is_integer() else None
+        return number
+
+    def _assessment(self, user, drive):
         rows = self.students.list_for_user({"id": user["id"], "role": "student"}, 1)
-        profile = rows[0] if rows else {}
+        record = rows[0] if rows else {}
+        nested = record.get("features")
+        profile = {**nested, **record} if isinstance(nested, dict) else record
         checks = []
         for key, threshold, op in (("cgpa", drive["min_cgpa"], "min"), ("backlogs", drive["max_backlogs"], "max")):
-            value = profile.get(key)
+            value = self._number(profile.get(key), 10 if key == "cgpa" else 100, whole=key == "backlogs")
             result = None if value is None else (value >= threshold if op == "min" else value <= threshold)
-            checks.append({"criterion": key, "required": threshold, "actual": value, "met": result})
-        skill = profile.get("technical_skills")
+            checks.append({"criterion": key, "required": threshold, "actual": value, "met": result,
+                           "mandatory": True, "operator": op})
+        missing = [c["criterion"] for c in checks if c["met"] is None]
+        if any(c["met"] is False for c in checks):
+            status = "Not eligible"
+        elif missing:
+            status = "Insufficient information"
+        else:
+            status = "Eligible"
+        if not rows:
+            note = "No placement check is saved for this account. Complete one to check your CGPA and active backlogs."
+        elif missing:
+            names = {"cgpa": "cumulative CGPA", "backlogs": "active backlog count"}
+            note = "Complete a new placement check with your " + " and ".join(names[k] for k in missing) + "."
+        else:
+            note = "Eligibility uses the CGPA and active backlogs from your latest placement check."
+        return profile, {"status": status, "checks": checks, "missing_fields": missing,
+                         "assessment_date": record.get("created_at"), "note": note}
+
+    @staticmethod
+    def _application_key(user_id, drive_id):
+        return hashlib.sha256((user_id + ":" + drive_id).encode()).hexdigest()
+
+    def eligibility(self, user, drive):
+        profile, result = self._assessment(user, drive)
+        primary = profile.get("technical_skills")
+        skills = primary if isinstance(primary, list) else [primary]
+        skills = [s.strip() for s in skills if isinstance(s, str) and s.strip()]
+        resume = {s.casefold() for s in self.repo.latest_resume_skills(user["id"])}
         for required in drive["skills"]:
-            checks.append({"criterion": required, "met": PreparationService.contains(skill, required) if skill else None})
-        mandatory = checks[:2]
-        status = "Not eligible" if any(c["met"] is False for c in mandatory) else "Insufficient information" if any(c["met"] is None for c in mandatory) else "Eligible"
-        return {"status": status, "checks": checks, "note": "Skills are recommendations; academic limits determine eligibility."}
+            sources = []
+            if any(PreparationService.contains(s, required) for s in skills):
+                sources.append("Placement check")
+            if required.casefold() in resume:
+                sources.append("Resume")
+            result["checks"].append({"criterion": required, "mandatory": False, "sources": sources,
+                                     "met": bool(sources) if skills or resume else None})
+        key = self._application_key(user["id"], drive["id"])
+        application = self.repo.get("applications", key, user["id"])
+        result["application_stage"] = application["stage"] if application else None
+        result["accepting_applications"] = drive.get("status") == "open" and drive["deadline"] >= date.today().isoformat()
+        return result
 
     def apply(self, user, drive_id):
         drive = self.repo.get("placement_drives", drive_id)
         if not drive or drive.get("status") != "open" or drive["deadline"] < date.today().isoformat():
             raise ValidationError("Drive unavailable or deadline passed.", 409)
-        if self.eligibility(user, drive)["status"] != "Eligible":
-            raise ValidationError("Review the eligibility criteria before applying.", 409)
+        _, result = self._assessment(user, drive)
+        if result["status"] != "Eligible":
+            message = result["note"] if result["missing_fields"] else "Your latest placement check does not meet the academic requirements."
+            raise ValidationError(message, 409)
         # A deterministic identifier enforces uniqueness in MongoDB and local storage.
-        import hashlib
-        key = hashlib.sha256((user["id"] + ":" + drive_id).encode()).hexdigest()
+        key = self._application_key(user["id"], drive_id)
         if self.repo.get("applications", key):
             raise ValidationError("Application already exists.", 409)
         return self.repo.create("applications", {"user_id": user["id"], "drive_id": drive_id, "stage": "Applied",

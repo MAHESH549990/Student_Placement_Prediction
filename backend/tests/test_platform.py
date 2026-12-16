@@ -253,6 +253,63 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(self.client.get(url, headers=first).json["sessions"][0], response.json)
         self.assertEqual(self.client.post(path, headers=first, json=answer).status_code, 409)
 
+    def test_drive_eligibility_missing_profile_and_isolation(self):
+        from app.services.placement_service import PlacementService
+        first, other = self.headers
+        with self.app.app_context():
+            service = PlacementService()
+            drive = service.drive({"title": "Practice", "company": "Example", "role": "Backend developer",
+                                   "deadline": "2099-01-01", "min_cgpa": 7.5, "max_backlogs": 0})
+        url = "/api/drives/" + drive["id"]
+        def check(headers):
+            result = self.client.get(url + "/eligibility", headers=headers)
+            self.assertEqual(result.status_code, 200)
+            return result.json
+
+        empty = check(first)
+        self.assertEqual(empty["status"], "Insufficient information")
+        self.assertEqual(empty["missing_fields"], ["cgpa", "backlogs"])
+        self.assertIn("No placement check", empty["note"])
+        self.assertEqual(self.client.post(url + "/apply", headers=first, json={"cgpa": 9, "backlogs": 0}).status_code, 409)
+        profile = {"cgpa": 7.5, "tenth_percentage": 70, "twelfth_percentage": 72, "projects": 0,
+                   "internships": 0, "backlogs": 0, "technical_skills": "Python", "degree": "Computer Science"}
+        saved = self.client.post("/api/students", headers=first, json=profile)
+        self.assertEqual(saved.status_code, 201)
+        owner = saved.json["student"]["user_id"]
+        with self.app.app_context():
+            service.repo.create("resume_reports", {"user_id": owner, "profile": {"skills": ["Docker"]}})
+            service.repo.create("resume_reports", {"user_id": owner, "profile": {"skills": ["SQL", "flask"]}})
+        result = check(first)
+        self.assertEqual(result["status"], "Eligible")
+        self.assertEqual(result["missing_fields"], [])
+        checks = {c["criterion"]: c for c in result["checks"]}
+        self.assertEqual(checks["backlogs"]["actual"], 0)
+        self.assertTrue(checks["backlogs"]["met"])
+        self.assertEqual(checks["Python"]["sources"], ["Placement check"])
+        self.assertEqual(checks["SQL"]["sources"], ["Resume"])
+        self.assertTrue(checks["Flask"]["met"])
+        self.assertFalse(checks["Docker"]["met"])
+        self.assertEqual(check(other), empty)
+        self.assertEqual(self.client.post(url + "/apply", headers=first).status_code, 201)
+        self.assertEqual(check(first)["application_stage"], "Applied")
+        self.assertIsNone(check(other)["application_stage"])
+        for cgpa, backlogs in [(7.49, 0), (8.1, 1)]:
+            response = self.client.post("/api/students", headers=other, json={**profile, "cgpa": cgpa, "backlogs": backlogs})
+            self.assertEqual(response.status_code, 201)
+            self.assertEqual(check(other)["status"], "Not eligible")
+            self.assertEqual(self.client.post(url + "/apply", headers=other).status_code, 409)
+
+        with self.app.app_context():
+            service.students.create({"user_id": owner, "features": {"cgpa": "7.5", "backlogs": "0"}})
+            self.assertEqual(check(first)["status"], "Eligible")
+            for invalid in [None, "", "NaN", -1, 0.5, False]:
+                service.students.create({"user_id": owner, "cgpa": 8, "backlogs": invalid})
+                partial = check(first)
+                self.assertEqual(partial["missing_fields"], ["backlogs"])
+                self.assertEqual(partial["status"], "Insufficient information")
+            service.students.create({"user_id": owner, "sgpa": 9, "backlogs": 0})
+            self.assertEqual(check(first)["missing_fields"], ["cgpa"])
+
     def test_admin_drive(self):
         response = self.client.post("/api/auth/signup", json={"name": "Officer", "email": "officer@example.test",
             "password": "test-password-123", "admin_code": "test-admin-" * 5})

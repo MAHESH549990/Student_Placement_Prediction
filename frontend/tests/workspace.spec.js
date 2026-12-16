@@ -262,12 +262,55 @@ test("office and student", async ({ page, browser }, info) => {
       .fill(value);
   await button(office, "Create drive").click();
   await expect(office.getByText(/Practice .* · Example/).first()).toBeVisible();
+  const newcomer = await browser.newPage({
+    ...info.project.use,
+    baseURL: "http://127.0.0.1:5179",
+  });
+  newcomer.on("pageerror", (err) => errors.get(page).push(err.message));
+  await newcomer.route("https://fonts.**", (route) => route.abort());
+  await newcomer.goto("/");
+  await account(newcomer, info, "newcomer");
+  await go(newcomer, "Placement drives");
+  const target = newcomer.locator(".workspace-record").filter({
+    hasText: "Practice " + info.project.name + " · Example",
+  });
+  await button(target, "Check eligibility").click();
+  await expect(target.getByText("Insufficient information")).toBeVisible();
+  await expect(target).toContainText("No placement check is saved");
+  await expect(target).not.toContainText("Unknown");
+  await expect(button(target, "Apply")).toHaveCount(0);
+  await capture(newcomer, info, "drive-needs-profile");
+  await button(target, "Complete placement check").click();
+  for (const [i, value] of ["7.5", "76", "72", "2", "1", "0"].entries()) {
+    await newcomer.locator(".check-form input").nth(i).fill(value);
+  }
+  await newcomer
+    .locator(".check-form select")
+    .first()
+    .selectOption("Computer Science");
+  await newcomer.locator(".check-form select").last().selectOption("React");
+  await button(newcomer, "Get estimate").click();
+  await button(newcomer, "Recheck eligibility at Example").click();
+  await expect(target.getByText("Eligible", { exact: true })).toBeVisible();
+  await expect(target).toContainText("Minimum 7 · Yours 7.5");
+  await expect(target).toContainText("Maximum 1 · Yours 0");
+  await expect(target).toContainText("React · Placement check");
+  await expect(button(target, "Apply")).toBeVisible();
+  await capture(newcomer, info, "drive-eligible");
+  await newcomer.close();
   await go(page, "Placement drives");
   await button(page, "Check eligibility").first().click();
   await button(page, "Apply").first().click();
   await expect(
     page.getByText("Application submitted", { exact: true }),
   ).toBeVisible();
+  await go(page, "My applications");
+  await go(page, "Placement drives");
+  await button(page, "Check eligibility").first().click();
+  await expect(
+    page.getByText("Application submitted", { exact: true }),
+  ).toBeVisible();
+  await expect(button(page, "Apply")).toHaveCount(0);
   await go(office, "Applications & outcomes");
   for (const stage of [
     "Shortlisted",

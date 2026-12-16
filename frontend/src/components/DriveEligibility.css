@@ -1,0 +1,64 @@
+.drive-eligibility,
+.drive-result,
+.drive-skills,
+.drive-criterion {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.drive-eligibility {
+  scroll-margin-top: 100px;
+}
+.drive-result {
+  border-top: 1px solid #dbe6df;
+  padding-top: 16px;
+}
+.drive-eligibility h4 {
+  margin: 0;
+  color: #1d372a;
+  font-size: 17px;
+}
+.drive-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.drive-heading span {
+  font-size: 14px;
+  color: #455c50;
+}
+.drive-criteria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 10px;
+}
+.drive-criterion {
+  gap: 6px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #dce6df;
+  border-radius: 9px;
+  color: #294538;
+  font-size: 15px;
+}
+.drive-criterion b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.drive-met {
+  color: #08613b;
+}
+.drive-review {
+  color: #864507;
+}
+.drive-skills {
+  margin-top: 6px;
+  gap: 6px;
+}
+.drive-skills .tags span {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
