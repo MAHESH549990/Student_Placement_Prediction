@@ -124,6 +124,24 @@ body {
 .button-primary, .button-secondary, .hero-action, .nav-link, .auth-submit { transition: .18s ease; }
 :focus-visible { outline: 3px solid #55a87c; outline-offset: 3px; }
 
+/* Shared finishing touches for the dashboard, data views, and forms. */
+.shell { background: #f4f7f4; }
+.sidebar { border-right-color: #e5ece7; }
+.workspace { background: linear-gradient(145deg, #fff, #fbfcfb); }
+.nav-link { position: relative; }
+.nav-link.selected::before { position: absolute; inset: 9px auto 9px 0; width: 3px; border-radius: 0 4px 4px 0; background: #24805a; content: ""; }
+.topbar { position: sticky; top: 0; z-index: 4; backdrop-filter: blur(14px); }
+.page-content { width: 100%; }
+.panel, .stat-card, .recommendation-card { transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.panel:hover { border-color: #d5e3d9; box-shadow: 0 8px 24px #193e2c0b; }
+.student-history { overflow: hidden; }
+.student-history table thead { background: #f7faf7; }
+.student-history tbody tr:hover td { background: #f8fbf8; }
+.recommendation-card:hover { transform: translateY(-2px); border-color: #d5e3d9; box-shadow: 0 10px 24px #193e2c0d; }
+.input-field input, .input-field select, .auth-field > div, .button-primary, .button-secondary { transition: border-color .18s ease, box-shadow .18s ease, background .18s ease, transform .18s ease; }
+.footer { gap: 12px; flex-wrap: wrap; }
+.inline-error, .auth-error { line-height: 1.55; }
+
 @media (max-width: 900px) {
   .auth-page { width: min(620px, calc(100% - 28px)); min-height: 0; margin: 14px auto; grid-template-columns: 1fr; grid-template-rows: 245px auto; }
   .auth-art { min-height: 245px; padding: 20px 28px; }
@@ -148,6 +166,16 @@ body {
   .student-hero h2 { font-size: 31px; }
   .student-stats { grid-template-columns: 1fr; gap: 10px; }
   .student-stats .stat-card { min-height: 110px; }
+}
+
+@media (max-width: 560px) {
+  .student-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-stats .stat-card { min-width: 0; padding: 14px 12px; }
+  .student-stats .stat-card:last-child { grid-column: 1 / -1; }
+  .student-stats .stat-card > strong { font-size: 23px; }
+  .student-hero { border-radius: 16px; }
+  .welcome-row > .button-primary { align-self: stretch; justify-content: center; }
+  .topbar { z-index: 10; }
 }
 
 @media (prefers-reduced-motion: reduce) {
