@@ -9,6 +9,7 @@ import "./career.css";
 import "./workspace.css";
 import "./readability.css";
 import "./tools.css";
+import "./polish.css";
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
