@@ -163,7 +163,7 @@ The repository includes backend regression tests, browser workflow tests and a m
 ## Data and Model Limitations
 
 - The bundled training dataset is synthetic and intended for demonstration only.
-- Placement estimates are not guarantees of employment and must not determine access to recruitment opportunities.
+- Placement estimates are not guarantees of employment and must not determine access to recruitment opportunitie.
 - Real-world validation requires representative, anonymized historical placement records and independent evaluation.
 - Interview feedback is keyword-based; resume and portfolio analysis use structured evidence rather than a generative AI service.
 - Scanned resumes require OCR before upload. GitHub API rate limits may affect portfolio analysis.
