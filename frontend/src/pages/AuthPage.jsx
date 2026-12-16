@@ -12,6 +12,7 @@ import {
 import { api, saveSession } from "../api";
 export default function AuthPage({ onAuth }) {
   const [mode, setMode] = useState("login"),
+    [workspace, setWorkspace] = useState("student"),
     [form, setForm] = useState({
       name: "",
       email: "",
@@ -41,57 +42,62 @@ export default function AuthPage({ onAuth }) {
     }
   }
   return (
-    <div className="auth-page">
-      <section className="auth-art">
-        <div className="auth-brand">
-          <span>
-            <GraduationCap size={22} />
-          </span>
-          GradPath<span className="brand-dot">.</span>
-        </div>
-        <div className="art-copy">
-          <div className="art-kicker">
-            <Sparkles size={15} /> YOUR NEXT CHAPTER STARTS HERE
-          </div>
-          <h1>
-            Make your <br />
-            potential <em>visible.</em>
-          </h1>
-          <p>
-            One clear view of where you are, where you’re going, and what comes
-            next.
-          </p>
-          <div className="art-card">
-            <div className="art-card-icon">
-              <BrainCircuit size={21} />
-            </div>
-            <span>
-              <b>Placement readiness</b>
-              <small>Personalized insight, built around you.</small>
-            </span>
-            <ArrowRight size={17} />
-          </div>
-        </div>
-        <div className="art-bottom">
-          <span>STUDENT SUCCESS, WITH CLARITY</span>
-        </div>
-      </section>
+    <main className="auth-page auth-page--signin">
       <section className="auth-side">
         <div className="auth-box">
-          <div className="auth-mobile-brand">
-            <GraduationCap /> GradPath
-          </div>
-          <span className="auth-overline">
-            {mode === "login" ? "WELCOME BACK" : "GET STARTED"}
-          </span>
-          <h2>
-            {mode === "login" ? "Sign in to your space" : "Create your account"}
-          </h2>
+          {mode === "login" && (
+            <div
+              className="auth-role-switch"
+              role="group"
+              aria-label="Choose your workspace"
+            >
+              <button
+                type="button"
+                aria-pressed={workspace === "student"}
+                className={workspace === "student" ? "active" : ""}
+                onClick={() => setWorkspace("student")}
+              >
+                <GraduationCap size={16} />
+                Student
+              </button>
+              <button
+                type="button"
+                aria-pressed={workspace === "officer"}
+                className={workspace === "officer" ? "active" : ""}
+                onClick={() => setWorkspace("officer")}
+              >
+                <ShieldCheck size={16} />
+                Placement Officer
+              </button>
+            </div>
+          )}
+          <h2>{mode === "login" ? "Welcome back" : "Create your account"}</h2>
           <p className="auth-sub">
             {mode === "login"
-              ? "Your placement journey, right where you left it."
+              ? "Access your placement readiness score, simulator, and active drives."
               : "Set up your student profile in just a moment."}
           </p>
+          {mode === "login" && (
+            <div className="auth-access-card">
+              <div className="auth-access-heading">
+                <span>
+                  <Sparkles size={14} /> YOUR WORKSPACE INCLUDES
+                </span>
+                <small>Secure sign-in</small>
+              </div>
+              <div className="auth-access-items">
+                {(workspace === "student"
+                  ? ["Readiness", "Career tools", "Drives"]
+                  : ["Student insights", "Drives", "Models"]
+                ).map((item) => (
+                  <span key={item}>
+                    <BrainCircuit size={14} />
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
           <form onSubmit={submit}>
             {mode === "signup" && (
               <label className="auth-field">
@@ -100,6 +106,7 @@ export default function AuthPage({ onAuth }) {
                   <UserRound size={17} />
                   <input
                     required
+                    autoComplete="name"
                     value={form.name}
                     onChange={(e) => put("name", e.target.value)}
                     placeholder="Your name"
@@ -108,12 +115,13 @@ export default function AuthPage({ onAuth }) {
               </label>
             )}
             <label className="auth-field">
-              <span>Email address</span>
+              <span>Institutional email</span>
               <div>
                 <Mail size={17} />
                 <input
                   required
                   type="email"
+                  autoComplete="username"
                   value={form.email}
                   onChange={(e) => put("email", e.target.value)}
                   placeholder="you@college.edu"
@@ -129,6 +137,9 @@ export default function AuthPage({ onAuth }) {
                   minLength={mode === "signup" ? 12 : 1}
                   maxLength="128"
                   type="password"
+                  autoComplete={
+                    mode === "signup" ? "new-password" : "current-password"
+                  }
                   value={form.password}
                   onChange={(e) => put("password", e.target.value)}
                   placeholder={
@@ -158,19 +169,26 @@ export default function AuthPage({ onAuth }) {
                 </small>
               </details>
             )}
-            {error && <div className="auth-error">{error}</div>}
+            {error && (
+              <div className="auth-error" role="alert">
+                {error}
+              </div>
+            )}
             <button className="auth-submit" disabled={busy}>
               {busy
                 ? "Please wait…"
                 : mode === "login"
-                  ? "Sign in"
+                  ? `Sign in as ${workspace === "student" ? "Student" : "Placement Officer"}`
                   : "Create account"}
               <ArrowRight size={17} />
             </button>
           </form>
           <div className="auth-switch">
-            {mode === "login" ? "New to GradPath?" : "Already have an account?"}
+            {mode === "login"
+              ? "New to GradPath AI?"
+              : "Already have an account?"}
             <button
+              type="button"
               onClick={() => {
                 setMode(mode === "login" ? "signup" : "login");
                 setError("");
@@ -179,12 +197,14 @@ export default function AuthPage({ onAuth }) {
               {mode === "login" ? "Create an account" : "Sign in"}
             </button>
           </div>
-          <div className="auth-privacy">
-            <ShieldCheck size={15} />
-            Your account and student records are private.
-          </div>
+          {mode === "signup" && (
+            <div className="auth-privacy">
+              <ShieldCheck size={15} />
+              Workspace access is verified securely at sign-in.
+            </div>
+          )}
         </div>
       </section>
-    </div>
+    </main>
   );
 }
