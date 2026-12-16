@@ -153,7 +153,7 @@ The browser suite uses temporary accounts and isolated storage. On Windows it us
 - Placement estimates are not guarantees of employment and must not determine access to recruitment opportunitie.
 - Real-world validation requires representative, anonymized historical placement records and independent evaluation.
 - Interview feedback is keyword-based; resume and portfolio analysis use structured evidence rather than a generative AI service.
-- Scanned resumes require OCR before upload. GitHub API rate limits may affect portfolio analysis.
+- Scanned resumes require OCR before upload. GitHub API rate limits may affectt portfolio analysis.
 
 ## Future Scope
 
