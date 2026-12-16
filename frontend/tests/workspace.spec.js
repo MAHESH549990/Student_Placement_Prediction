@@ -294,17 +294,42 @@ test("office and student", async ({ page, browser }, info) => {
   expect((await csv).suggestedFilename()).toContain(".csv");
   await go(office, "Data & models");
   await office.locator("#dataset-source").selectOption("synthetic");
+  await expect(office.getByText("ACCURACY · 66.7%")).toBeVisible();
   await office
     .locator("input[type=file]")
-    .setInputFiles(
-      "../backend/data_seed/sample_synthetic_student_placement.csv",
-    );
+    .setInputFiles("../backend/data_seed/synthetic_student_placement_1500.csv");
   await expect(office.getByText("Model trained and activated.")).toBeVisible({
     timeout: 25000,
   });
+  await expect(office.getByText("ACCURACY · 81.5%")).toBeVisible();
+  await expect(office.getByText(/330 held-out records/)).toBeVisible();
+  await capture(office, info, "trained-model");
+  const accuracy = office
+    .locator(".stat-card")
+    .filter({ hasText: "Model accuracy" });
+  await office.route("**/api/students", (route) =>
+    route.fulfill({
+      status: 503,
+      json: { error: "Student list unavailable." },
+    }),
+  );
+  await go(office, "Overview");
+  await expect(office.getByText("Student list unavailable.")).toBeVisible();
+  await expect(accuracy.locator("strong")).toHaveText("81.5%");
+  await office.unroute("**/api/students");
+  await office.reload();
+  await expect(accuracy.locator("strong")).toHaveText("81.5%");
+  await capture(office, info, "updated-overview");
   await go(office, "Model versions");
-  await button(office, "Activate version").first().click();
+  await office
+    .locator("article")
+    .filter({ hasText: "sample_synthetic_student_placement.csv" })
+    .first()
+    .getByRole("button", { name: "Activate version" })
+    .click();
   await expect(office.getByText("Model activated.")).toBeVisible();
+  await go(office, "Overview");
+  await expect(accuracy.locator("strong")).toHaveText("66.7%");
   await office.close();
   await button(page, "View profile").click();
   await page.locator(".profile-signout").click();

@@ -23,6 +23,11 @@ import {
 import { api, download } from "../api";
 import StatCard from "../components/StatCard";
 import StudentTable from "../components/StudentTable";
+
+function percent(value) {
+  return Number.isFinite(value) ? `${(value * 100).toFixed(1)}%` : "—";
+}
+
 export default function AdminDashboard({ page, setPage }) {
   const [data, setData] = useState(null),
     [metrics, setMetrics] = useState(null),
@@ -30,25 +35,47 @@ export default function AdminDashboard({ page, setPage }) {
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const file = useRef();
+  const modelRequest = useRef(0);
+  const recordsRequest = useRef(0);
   const [success, setSuccess] = useState("");
+
+  async function loadModel() {
+    const id = ++modelRequest.current;
+    try {
+      const model = await api("/model/metrics");
+      if (id === modelRequest.current) setMetrics(model);
+    } catch (e) {
+      if (id !== modelRequest.current) return;
+      setMetrics(null);
+      setError(e.message);
+    }
+  }
   async function refresh() {
     setError("");
+    loadModel();
+    if (page === "Data & models") return;
+    const id = ++recordsRequest.current;
     try {
-      const [o, m, s] = await Promise.all([
+      const [overview, records] = await Promise.all([
         api("/overview"),
-        api("/model/metrics"),
         api("/students"),
       ]);
-      setData(o);
-      setMetrics(m);
-      setRows(s.students);
+      if (id !== recordsRequest.current) return;
+      setData(overview);
+      setRows(records.students);
     } catch (e) {
-      setError(e.message);
+      if (id === recordsRequest.current) setError(e.message);
     }
   }
   useEffect(() => {
     refresh();
-  }, []);
+    window.addEventListener("focus", refresh);
+    return () => {
+      ++modelRequest.current;
+      ++recordsRequest.current;
+      window.removeEventListener("focus", refresh);
+    };
+  }, [page]);
   async function upload(e) {
     const f = e.target.files?.[0];
     if (!f) return;
@@ -59,9 +86,11 @@ export default function AdminDashboard({ page, setPage }) {
       const fd = new FormData();
       fd.append("file", f);
       fd.append("source_type", document.getElementById("dataset-source").value);
-      await api("/data/upload", { method: "POST", body: fd });
+      const trained = await api("/data/upload", { method: "POST", body: fd });
+      // Ignore any older metrics response still in flight when training finishes.
+      ++modelRequest.current;
+      setMetrics(trained);
       setSuccess("Model trained and activated.");
-      await refresh();
     } catch (e) {
       setError(e.message);
     } finally {
@@ -108,9 +137,7 @@ export default function AdminDashboard({ page, setPage }) {
         </div>
       </div>
       {error && <div className="inline-error">{error}</div>}
-      {(data?.source === "Synthetic demo dataset" ||
-        data?.source?.startsWith("Sample synthetic dataset") ||
-        /synthetic/i.test(data?.source)) && (
+      {/synthetic/i.test(metrics?.source ?? data?.source ?? "") && (
         <div className="notice">
           <Sparkles size={16} />
           <span>
@@ -154,10 +181,8 @@ export default function AdminDashboard({ page, setPage }) {
             />
             <StatCard
               label="Model accuracy"
-              value={
-                metrics ? `${Math.round(metrics.metrics.accuracy * 100)}%` : "—"
-              }
-              detail={`Baseline · ${metrics?.metrics.baseline_accuracy == null ? "unavailable" : Math.round(metrics.metrics.baseline_accuracy * 100) + "%"}`}
+              value={percent(metrics?.metrics.accuracy)}
+              detail={`Baseline · ${percent(metrics?.metrics.baseline_accuracy)}`}
               icon={Activity}
               tone="purple"
             />
@@ -233,7 +258,10 @@ export default function AdminDashboard({ page, setPage }) {
               <div className="model-avatar">
                 <Activity size={23} />
               </div>
-              <h2>{metrics?.name || "Loading model…"}</h2>
+              <h2>
+                {metrics?.name ||
+                  (error ? "Model unavailable" : "Loading model…")}
+              </h2>
               <p>
                 {metrics?.metrics?.cv_brier
                   ? "Selected by cross-validated probability error (Brier score)."
@@ -242,9 +270,7 @@ export default function AdminDashboard({ page, setPage }) {
               <div className="metric-pair">
                 <span>
                   F1 score
-                  <b>
-                    {metrics ? `${Math.round(metrics.metrics.f1 * 100)}%` : "—"}
-                  </b>
+                  <b>{percent(metrics?.metrics.f1)}</b>
                 </span>
                 <span>
                   Dataset rows<b>{metrics?.rows ?? "—"}</b>
@@ -348,6 +374,10 @@ export default function AdminDashboard({ page, setPage }) {
             <span>Training source</span>
             <b>{metrics?.source || "—"}</b>
           </div>
+          <div className="model-source">
+            <span>Dataset rows</span>
+            <b>{metrics?.rows ?? "—"}</b>
+          </div>
           <Evaluation data={metrics?.metrics} />
         </section>
       )}
@@ -376,7 +406,8 @@ function Evaluation({ data: m }) {
           (k) =>
             m[k] != null && (
               <span key={k}>
-                {k.replace("_", " ").toUpperCase()} · {m[k]}
+                {k.replace("_", " ").toUpperCase()} ·{" "}
+                {k === "roc_auc" || k === "brier" ? m[k] : percent(m[k])}
               </span>
             ),
         )}

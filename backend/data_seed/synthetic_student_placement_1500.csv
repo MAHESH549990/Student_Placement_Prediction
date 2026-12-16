@@ -1,0 +1,1501 @@
+student_id,cgpa,tenth_percentage,twelfth_percentage,technical_skills,projects,internships,backlogs,degree,placed
+SYN15-0001,6.22,69.5,63.1,SQL,1,1,1,Business,0
+SYN15-0002,7.84,76.1,76.6,C++,5,2,0,Mechanical,1
+SYN15-0003,4.25,40.6,45.9,HTML,7,1,1,Mechanical,0
+SYN15-0004,6.61,74.0,72.7,CSS,3,1,1,Business Analytics,1
+SYN15-0005,6.51,85.2,68.6,Python,2,1,0,Information Technology,1
+SYN15-0006,6.68,68.4,79.0,Python,3,1,0,Business,0
+SYN15-0007,9.39,88.6,68.4,CSS,2,0,0,Other,1
+SYN15-0008,8.47,65.1,91.3,JavaScript,1,0,0,Business,0
+SYN15-0009,5.54,86.9,52.6,Java,3,1,1,Other,0
+SYN15-0010,8.16,82.2,88.9,CSS,3,1,0,Computer Science,1
+SYN15-0011,6.48,83.9,66.8,Data Science,0,0,1,Computer Science,0
+SYN15-0012,7.23,80.8,72.0,CSS,4,3,1,Other,1
+SYN15-0013,5.88,60.5,53.4,Python,3,0,1,Information Technology,0
+SYN15-0014,8.21,92.3,71.2,Python,5,3,1,Other,1
+SYN15-0015,8.39,77.1,99.9,Java,7,2,0,Mechanical,0
+SYN15-0016,5.79,59.7,51.2,Python,2,1,0,Business,1
+SYN15-0017,8.84,85.3,92.2,React,1,0,2,Other,1
+SYN15-0018,4.0,52.7,43.3,Cybersecurity,6,2,2,Electronics,0
+SYN15-0019,8.09,69.0,80.2,Cybersecurity,3,0,1,Mechanical,1
+SYN15-0020,9.7,99.5,82.3,C++,2,2,0,Business Analytics,1
+SYN15-0021,8.6,87.3,85.4,Cybersecurity,0,0,0,Other,0
+SYN15-0022,5.61,63.0,56.1,Java,4,0,0,Other,0
+SYN15-0023,6.12,51.9,64.4,C++,6,1,0,Other,0
+SYN15-0024,5.92,73.6,71.4,SQL,1,1,0,Mechanical,0
+SYN15-0025,8.38,79.5,58.9,C++,1,0,0,Computer Science,1
+SYN15-0026,10.0,99.1,99.2,C++,5,1,0,Electronics,1
+SYN15-0027,8.68,78.2,75.5,C++,1,0,1,Business,1
+SYN15-0028,6.92,62.4,70.6,Java,4,2,1,Business Analytics,1
+SYN15-0029,7.2,74.2,78.5,JavaScript,4,1,1,Electronics,0
+SYN15-0030,7.0,86.0,74.0,SQL,3,1,0,Computer Science,1
+SYN15-0031,6.33,69.6,74.4,Python,4,2,0,Information Technology,1
+SYN15-0032,6.61,61.4,58.6,HTML,3,1,1,Computer Science,0
+SYN15-0033,7.55,74.2,67.9,CSS,0,1,1,Electronics,0
+SYN15-0034,6.8,75.1,95.9,Data Science,3,2,0,Information Technology,1
+SYN15-0035,6.86,75.4,70.4,Cybersecurity,1,0,1,Other,0
+SYN15-0036,7.83,71.5,81.6,JavaScript,0,0,1,Computer Science,0
+SYN15-0037,6.19,54.5,72.9,Cybersecurity,5,1,0,Business Analytics,1
+SYN15-0038,6.63,64.0,55.7,JavaScript,3,3,1,Business,1
+SYN15-0039,8.76,81.2,86.4,C++,4,1,1,Information Technology,1
+SYN15-0040,5.5,60.9,48.3,Data Science,2,0,0,Computer Science,0
+SYN15-0041,5.04,54.8,56.1,JavaScript,3,1,1,Business,0
+SYN15-0042,6.17,58.3,59.9,C++,3,3,0,Computer Science,1
+SYN15-0043,5.12,72.9,84.2,Python,3,1,0,Business Analytics,0
+SYN15-0044,7.79,68.6,72.2,Cybersecurity,5,1,0,Information Technology,1
+SYN15-0045,7.59,70.7,73.1,SQL,2,0,0,Information Technology,0
+SYN15-0046,7.76,85.5,83.6,React,3,2,1,Computer Science,1
+SYN15-0047,8.93,78.5,70.0,CSS,2,1,1,Other,1
+SYN15-0048,9.14,69.3,87.9,HTML,0,0,1,Information Technology,1
+SYN15-0049,5.12,64.2,50.1,JavaScript,4,0,2,Business,0
+SYN15-0050,5.22,60.6,54.7,Java,1,1,1,Electronics,0
+SYN15-0051,6.69,56.2,67.5,Data Science,1,1,0,Business Analytics,0
+SYN15-0052,6.89,75.5,77.6,HTML,2,0,0,Mechanical,1
+SYN15-0053,6.31,76.8,62.3,HTML,0,2,0,Computer Science,1
+SYN15-0054,7.36,78.2,72.2,C++,2,0,1,Information Technology,1
+SYN15-0055,5.99,56.9,53.6,Data Science,1,0,0,Business,0
+SYN15-0056,6.92,73.5,60.1,CSS,0,0,2,Electronics,0
+SYN15-0057,6.82,70.4,76.4,SQL,4,1,0,Business Analytics,1
+SYN15-0058,7.92,84.4,90.1,CSS,2,1,0,Information Technology,1
+SYN15-0059,9.93,84.8,98.9,Java,3,0,0,Business Analytics,1
+SYN15-0060,4.8,51.3,41.4,JavaScript,4,0,0,Business Analytics,0
+SYN15-0061,6.49,84.5,67.7,Cybersecurity,4,2,0,Electronics,1
+SYN15-0062,6.76,60.5,65.8,Python,3,2,0,Electronics,0
+SYN15-0063,5.66,65.3,42.8,HTML,3,1,0,Electronics,1
+SYN15-0064,6.22,67.1,44.6,SQL,0,0,0,Computer Science,0
+SYN15-0065,4.1,59.6,68.0,Python,4,2,0,Business Analytics,1
+SYN15-0066,7.35,80.0,75.0,JavaScript,3,1,0,Mechanical,1
+SYN15-0067,7.3,62.4,65.1,Python,2,0,2,Business Analytics,0
+SYN15-0068,8.71,59.1,78.6,Java,2,0,0,Business Analytics,1
+SYN15-0069,5.82,56.3,61.1,Java,1,0,3,Business Analytics,0
+SYN15-0070,6.75,53.5,67.9,HTML,3,1,1,Mechanical,0
+SYN15-0071,5.56,60.4,59.4,JavaScript,2,0,1,Electronics,0
+SYN15-0072,7.54,69.3,59.7,React,4,1,1,Computer Science,1
+SYN15-0073,6.78,69.5,81.2,React,2,0,0,Information Technology,0
+SYN15-0074,8.47,73.1,67.6,Python,4,0,0,Business Analytics,1
+SYN15-0075,5.38,67.5,67.0,Python,5,0,2,Business,0
+SYN15-0076,5.96,64.0,49.8,HTML,1,2,1,Computer Science,0
+SYN15-0077,7.3,60.4,61.8,SQL,1,1,1,Mechanical,0
+SYN15-0078,7.23,71.7,61.6,Python,3,1,2,Computer Science,1
+SYN15-0079,8.99,83.5,86.5,Data Science,1,1,0,Business,1
+SYN15-0080,5.78,63.7,68.0,Python,2,1,0,Business,0
+SYN15-0081,5.99,60.7,58.6,SQL,3,0,0,Business Analytics,0
+SYN15-0082,9.16,98.7,86.9,SQL,3,0,0,Other,1
+SYN15-0083,7.0,86.7,81.9,Python,2,1,2,Information Technology,1
+SYN15-0084,6.82,64.7,72.1,HTML,3,2,1,Electronics,0
+SYN15-0085,7.99,67.8,66.5,React,2,1,1,Mechanical,0
+SYN15-0086,5.12,63.4,54.0,JavaScript,3,1,0,Other,0
+SYN15-0087,5.07,74.9,52.2,Data Science,3,0,0,Electronics,0
+SYN15-0088,7.35,80.4,87.3,SQL,2,1,0,Information Technology,0
+SYN15-0089,7.57,69.8,59.7,CSS,2,0,2,Mechanical,1
+SYN15-0090,6.17,57.7,70.9,Python,2,0,0,Other,1
+SYN15-0091,7.41,99.9,75.3,C++,0,0,0,Information Technology,1
+SYN15-0092,6.93,81.4,78.7,Java,3,3,0,Business Analytics,1
+SYN15-0093,9.21,73.6,83.9,React,0,0,0,Information Technology,1
+SYN15-0094,8.93,72.3,68.9,Python,6,3,0,Computer Science,1
+SYN15-0095,8.28,74.4,78.0,Java,2,1,0,Information Technology,1
+SYN15-0096,7.46,65.1,89.8,Python,2,0,0,Business,0
+SYN15-0097,5.95,46.3,77.3,Data Science,2,0,0,Business,0
+SYN15-0098,6.47,75.6,56.6,JavaScript,2,1,1,Business Analytics,0
+SYN15-0099,8.54,85.0,82.8,React,5,2,0,Business,1
+SYN15-0100,9.44,80.9,81.6,JavaScript,2,0,0,Other,1
+SYN15-0101,7.94,72.9,66.7,CSS,4,0,0,Business Analytics,1
+SYN15-0102,6.06,63.7,72.5,Data Science,3,1,2,Electronics,0
+SYN15-0103,4.62,71.6,62.3,Data Science,5,2,0,Electronics,1
+SYN15-0104,7.6,78.9,74.1,HTML,2,1,0,Computer Science,1
+SYN15-0105,8.14,76.4,75.3,SQL,4,2,0,Mechanical,1
+SYN15-0106,6.8,78.1,67.6,Java,3,0,0,Business Analytics,1
+SYN15-0107,6.4,62.6,75.7,Python,4,0,0,Information Technology,1
+SYN15-0108,6.76,59.4,75.8,JavaScript,3,0,1,Computer Science,0
+SYN15-0109,7.36,86.2,70.3,JavaScript,4,0,0,Other,1
+SYN15-0110,7.52,72.2,74.6,SQL,3,1,0,Business Analytics,1
+SYN15-0111,8.38,86.4,75.9,SQL,4,0,2,Information Technology,1
+SYN15-0112,6.61,66.0,71.1,C++,5,2,0,Business,1
+SYN15-0113,6.81,68.2,61.8,Python,0,0,0,Computer Science,0
+SYN15-0114,7.42,68.9,69.2,Cybersecurity,0,1,0,Information Technology,1
+SYN15-0115,6.44,66.4,62.2,C++,3,2,0,Computer Science,1
+SYN15-0116,6.17,57.7,66.1,SQL,1,0,1,Other,0
+SYN15-0117,6.77,72.7,69.4,Data Science,1,0,3,Computer Science,0
+SYN15-0118,7.85,73.0,85.1,React,3,0,1,Electronics,1
+SYN15-0119,7.07,87.6,79.2,HTML,0,0,1,Business Analytics,0
+SYN15-0120,6.18,62.3,74.9,Cybersecurity,0,0,1,Information Technology,0
+SYN15-0121,4.91,69.1,49.1,Python,1,1,1,Other,0
+SYN15-0122,7.08,77.5,65.3,C++,3,0,0,Business,0
+SYN15-0123,7.5,97.5,77.6,Data Science,2,1,0,Business Analytics,1
+SYN15-0124,5.49,54.9,55.6,Cybersecurity,1,1,2,Electronics,0
+SYN15-0125,9.37,96.3,78.9,Data Science,1,0,1,Electronics,0
+SYN15-0126,5.93,64.4,58.8,CSS,1,1,3,Business,0
+SYN15-0127,8.0,85.5,66.7,CSS,4,0,0,Business,1
+SYN15-0128,6.1,73.4,60.7,HTML,3,0,0,Other,1
+SYN15-0129,5.22,67.2,56.0,Cybersecurity,0,0,0,Computer Science,0
+SYN15-0130,7.68,65.7,67.8,Python,0,0,1,Other,0
+SYN15-0131,6.85,74.3,83.5,Data Science,3,0,0,Electronics,1
+SYN15-0132,6.42,53.8,55.4,HTML,5,1,2,Other,0
+SYN15-0133,5.6,66.4,80.9,React,3,0,2,Other,0
+SYN15-0134,7.75,75.3,79.3,JavaScript,1,1,1,Computer Science,1
+SYN15-0135,7.83,76.0,65.9,Python,8,2,1,Other,0
+SYN15-0136,7.28,75.1,67.8,SQL,0,1,0,Information Technology,0
+SYN15-0137,6.6,68.5,64.5,CSS,4,1,2,Business,0
+SYN15-0138,7.17,86.2,66.0,CSS,6,2,0,Electronics,1
+SYN15-0139,8.19,73.9,69.1,JavaScript,3,0,0,Electronics,1
+SYN15-0140,9.8,74.9,93.6,HTML,1,1,0,Electronics,1
+SYN15-0141,7.5,71.6,72.4,Java,3,1,0,Information Technology,0
+SYN15-0142,7.98,79.4,65.2,C++,3,1,0,Other,1
+SYN15-0143,5.95,85.6,72.3,Cybersecurity,1,0,0,Electronics,0
+SYN15-0144,8.54,68.1,73.4,React,5,1,0,Computer Science,1
+SYN15-0145,5.64,65.3,56.3,Cybersecurity,0,0,1,Mechanical,0
+SYN15-0146,9.54,87.3,88.1,Data Science,6,1,0,Electronics,1
+SYN15-0147,8.12,99.7,81.1,React,2,2,0,Business,1
+SYN15-0148,6.22,69.8,58.1,React,5,1,0,Computer Science,1
+SYN15-0149,7.28,59.5,82.9,React,2,0,0,Business Analytics,0
+SYN15-0150,8.82,72.2,84.0,Cybersecurity,3,1,1,Business Analytics,1
+SYN15-0151,8.16,75.9,74.9,Cybersecurity,3,2,0,Mechanical,1
+SYN15-0152,7.51,73.0,80.1,JavaScript,5,2,0,Information Technology,1
+SYN15-0153,4.18,59.7,57.3,React,6,1,0,Business,0
+SYN15-0154,7.83,88.9,79.9,HTML,1,0,0,Mechanical,1
+SYN15-0155,6.97,75.0,68.0,HTML,1,0,0,Business,0
+SYN15-0156,5.55,61.0,38.5,React,3,1,1,Electronics,0
+SYN15-0157,6.69,58.2,73.1,Java,5,2,0,Mechanical,1
+SYN15-0158,8.46,83.0,84.8,Python,4,1,0,Business,1
+SYN15-0159,6.92,77.7,73.3,Java,2,0,1,Electronics,0
+SYN15-0160,7.83,75.2,75.3,JavaScript,4,2,2,Information Technology,1
+SYN15-0161,6.49,73.7,66.5,Cybersecurity,0,2,1,Business,1
+SYN15-0162,9.26,65.8,83.5,Cybersecurity,2,0,0,Electronics,1
+SYN15-0163,8.14,70.6,81.6,HTML,3,0,0,Business,0
+SYN15-0164,6.87,56.5,76.3,SQL,1,1,0,Computer Science,1
+SYN15-0165,6.95,73.9,61.9,SQL,4,0,1,Other,0
+SYN15-0166,6.27,58.1,63.1,CSS,3,0,0,Business,0
+SYN15-0167,6.28,67.6,77.3,React,3,0,1,Information Technology,0
+SYN15-0168,8.83,81.8,84.2,Java,7,3,0,Mechanical,1
+SYN15-0169,6.25,59.8,59.2,SQL,3,2,0,Information Technology,1
+SYN15-0170,7.27,81.5,58.8,Python,5,0,0,Other,0
+SYN15-0171,5.89,66.7,51.3,Java,2,1,2,Business,0
+SYN15-0172,6.63,76.4,51.5,Data Science,3,0,0,Business,0
+SYN15-0173,7.47,72.4,67.2,Java,2,1,0,Business Analytics,0
+SYN15-0174,8.53,73.3,78.1,JavaScript,8,3,0,Mechanical,1
+SYN15-0175,5.57,62.2,67.8,React,3,2,2,Business Analytics,0
+SYN15-0176,7.72,79.0,71.1,Data Science,5,3,1,Business,1
+SYN15-0177,8.39,94.5,77.9,CSS,4,0,1,Information Technology,1
+SYN15-0178,6.36,64.6,63.9,React,1,0,1,Business Analytics,0
+SYN15-0179,7.88,70.0,86.7,CSS,1,0,1,Mechanical,1
+SYN15-0180,6.73,87.0,89.0,React,4,0,0,Business Analytics,1
+SYN15-0181,7.58,62.5,74.1,Cybersecurity,0,0,1,Business,0
+SYN15-0182,5.64,54.7,54.6,JavaScript,3,0,1,Computer Science,0
+SYN15-0183,6.98,72.5,62.7,HTML,3,1,0,Business Analytics,1
+SYN15-0184,9.46,82.3,76.8,Python,3,0,0,Information Technology,1
+SYN15-0185,8.4,77.9,70.5,Data Science,3,0,0,Business,1
+SYN15-0186,5.34,57.1,45.9,SQL,3,2,0,Business,0
+SYN15-0187,5.85,67.2,74.1,Java,1,1,1,Information Technology,0
+SYN15-0188,5.02,68.8,43.4,Cybersecurity,2,3,1,Computer Science,1
+SYN15-0189,5.49,77.7,80.3,React,2,1,0,Other,0
+SYN15-0190,7.42,70.2,89.6,React,2,1,0,Business,1
+SYN15-0191,9.35,75.8,71.2,React,2,1,0,Other,1
+SYN15-0192,9.21,88.5,97.7,CSS,1,0,1,Electronics,1
+SYN15-0193,5.36,62.5,50.9,C++,1,0,5,Information Technology,0
+SYN15-0194,10.0,93.0,93.5,Python,5,0,0,Business Analytics,1
+SYN15-0195,7.99,70.0,75.4,Java,1,1,0,Information Technology,1
+SYN15-0196,8.86,97.7,89.6,Java,6,2,0,Computer Science,1
+SYN15-0197,6.22,65.5,62.4,Cybersecurity,2,1,1,Business,0
+SYN15-0198,7.34,72.4,52.7,JavaScript,0,1,1,Information Technology,0
+SYN15-0199,7.77,56.6,75.5,Python,4,1,1,Computer Science,1
+SYN15-0200,7.44,60.7,60.9,CSS,3,0,0,Business Analytics,0
+SYN15-0201,7.75,98.3,81.2,React,4,2,0,Information Technology,1
+SYN15-0202,6.54,70.8,65.2,CSS,4,0,0,Mechanical,0
+SYN15-0203,6.73,77.8,63.9,React,6,2,1,Information Technology,1
+SYN15-0204,5.92,77.1,67.9,SQL,2,0,1,Information Technology,0
+SYN15-0205,7.73,82.1,73.1,Data Science,2,1,0,Information Technology,1
+SYN15-0206,7.23,62.3,75.6,Data Science,2,1,1,Computer Science,0
+SYN15-0207,5.49,51.0,55.8,Data Science,4,1,0,Business,1
+SYN15-0208,7.43,77.1,87.9,JavaScript,5,1,0,Information Technology,1
+SYN15-0209,8.6,80.3,74.5,HTML,1,1,0,Business Analytics,1
+SYN15-0210,7.6,72.0,74.5,Data Science,4,1,0,Business Analytics,1
+SYN15-0211,6.32,64.5,57.1,Java,2,2,1,Mechanical,0
+SYN15-0212,8.22,81.2,93.2,React,4,1,0,Other,1
+SYN15-0213,6.76,70.9,74.2,Cybersecurity,3,1,1,Business Analytics,0
+SYN15-0214,6.73,69.2,82.8,HTML,2,2,0,Business Analytics,1
+SYN15-0215,10.0,90.5,92.7,C++,6,1,0,Other,1
+SYN15-0216,7.98,85.1,71.0,Data Science,3,1,1,Computer Science,0
+SYN15-0217,8.67,85.0,85.2,C++,2,1,1,Electronics,0
+SYN15-0218,8.61,95.5,76.8,React,5,0,0,Information Technology,0
+SYN15-0219,5.67,74.4,81.6,Python,0,0,0,Information Technology,0
+SYN15-0220,5.93,62.5,58.6,Java,1,0,0,Business Analytics,0
+SYN15-0221,8.26,76.4,73.5,Java,4,0,0,Business Analytics,1
+SYN15-0222,6.16,74.1,57.1,HTML,4,1,2,Electronics,0
+SYN15-0223,8.51,82.4,77.9,HTML,4,2,0,Computer Science,1
+SYN15-0224,6.93,84.0,53.4,CSS,0,0,3,Mechanical,0
+SYN15-0225,9.32,91.7,83.1,Java,4,0,0,Electronics,1
+SYN15-0226,7.33,75.8,68.0,Cybersecurity,1,0,0,Business,0
+SYN15-0227,7.12,78.1,84.0,React,0,0,0,Other,1
+SYN15-0228,5.89,59.8,69.3,HTML,2,1,2,Information Technology,0
+SYN15-0229,8.95,96.0,69.7,Cybersecurity,0,1,1,Business Analytics,1
+SYN15-0230,8.12,71.8,78.7,SQL,2,1,0,Mechanical,1
+SYN15-0231,8.71,76.5,78.2,C++,3,0,1,Information Technology,1
+SYN15-0232,6.33,63.8,62.2,CSS,3,1,0,Mechanical,1
+SYN15-0233,8.0,91.9,59.8,Data Science,3,2,0,Business,1
+SYN15-0234,7.48,76.5,80.1,JavaScript,2,1,0,Computer Science,1
+SYN15-0235,7.7,64.9,75.9,C++,1,0,0,Business Analytics,0
+SYN15-0236,6.96,67.1,74.9,JavaScript,0,0,2,Information Technology,0
+SYN15-0237,7.97,72.3,78.2,Python,4,2,0,Computer Science,1
+SYN15-0238,6.73,75.5,54.9,Python,3,0,0,Mechanical,0
+SYN15-0239,7.82,89.4,78.5,Java,3,1,0,Computer Science,0
+SYN15-0240,5.56,64.1,66.6,Data Science,2,1,0,Other,0
+SYN15-0241,7.25,60.1,64.3,C++,4,2,0,Business Analytics,1
+SYN15-0242,6.04,83.6,60.7,Python,0,1,0,Business,0
+SYN15-0243,6.83,70.1,69.2,JavaScript,3,0,0,Mechanical,0
+SYN15-0244,7.36,74.2,63.1,CSS,3,1,1,Mechanical,0
+SYN15-0245,8.2,74.8,70.9,SQL,0,1,0,Electronics,1
+SYN15-0246,6.4,73.1,65.8,Java,1,1,0,Information Technology,1
+SYN15-0247,8.81,78.3,83.9,SQL,2,0,0,Information Technology,1
+SYN15-0248,7.8,78.8,75.9,JavaScript,3,2,0,Mechanical,1
+SYN15-0249,5.99,75.4,51.2,Cybersecurity,2,1,2,Business Analytics,1
+SYN15-0250,7.15,59.9,89.3,JavaScript,1,0,0,Business Analytics,1
+SYN15-0251,8.43,93.4,91.0,React,4,3,1,Information Technology,1
+SYN15-0252,7.67,80.2,59.4,C++,1,1,0,Business Analytics,0
+SYN15-0253,9.1,76.2,73.7,Data Science,3,1,0,Information Technology,1
+SYN15-0254,4.63,49.2,71.8,Data Science,2,3,1,Business Analytics,0
+SYN15-0255,7.07,82.6,68.6,HTML,0,1,0,Electronics,0
+SYN15-0256,8.1,65.1,67.9,React,1,2,1,Electronics,0
+SYN15-0257,5.89,70.6,60.0,React,2,0,2,Business,0
+SYN15-0258,6.35,58.2,61.8,React,0,1,1,Business,0
+SYN15-0259,6.41,80.6,82.6,CSS,3,0,1,Business,1
+SYN15-0260,9.38,66.9,90.6,Java,5,2,0,Information Technology,1
+SYN15-0261,6.41,62.6,64.2,Cybersecurity,3,0,1,Electronics,0
+SYN15-0262,5.52,60.2,66.8,Python,2,1,1,Mechanical,0
+SYN15-0263,9.08,59.1,94.7,C++,2,2,0,Business,1
+SYN15-0264,7.68,66.6,60.3,Cybersecurity,4,2,0,Other,1
+SYN15-0265,9.23,99.9,60.2,Python,2,0,0,Computer Science,0
+SYN15-0266,8.46,86.3,68.4,CSS,0,1,0,Computer Science,1
+SYN15-0267,5.88,52.0,44.1,Java,3,0,2,Mechanical,0
+SYN15-0268,9.69,91.5,80.6,Java,3,2,0,Other,1
+SYN15-0269,4.0,47.1,42.6,CSS,0,0,3,Information Technology,0
+SYN15-0270,6.69,82.7,60.6,Python,5,2,0,Mechanical,0
+SYN15-0271,6.31,75.2,84.9,Python,2,1,0,Electronics,0
+SYN15-0272,6.35,78.1,65.2,React,0,0,1,Mechanical,0
+SYN15-0273,7.87,99.9,78.6,React,5,1,0,Information Technology,1
+SYN15-0274,7.63,76.0,87.5,Java,2,0,0,Business,0
+SYN15-0275,6.64,55.9,63.0,SQL,3,2,0,Other,1
+SYN15-0276,4.81,63.3,52.9,HTML,3,2,2,Business,0
+SYN15-0277,8.1,97.1,63.5,JavaScript,2,1,1,Electronics,0
+SYN15-0278,6.29,75.5,61.6,Java,4,0,0,Other,0
+SYN15-0279,6.32,72.3,68.3,React,0,0,0,Business,0
+SYN15-0280,4.92,47.5,44.5,HTML,1,1,3,Mechanical,0
+SYN15-0281,5.85,74.2,82.3,Java,2,1,0,Other,0
+SYN15-0282,7.1,67.4,89.2,HTML,4,1,0,Business Analytics,1
+SYN15-0283,9.03,74.2,89.8,C++,3,1,0,Computer Science,1
+SYN15-0284,6.64,56.3,69.4,C++,3,0,3,Electronics,0
+SYN15-0285,6.88,80.9,74.4,React,5,2,0,Other,1
+SYN15-0286,4.75,65.3,65.6,CSS,1,0,1,Information Technology,0
+SYN15-0287,6.57,77.3,73.1,Cybersecurity,2,2,0,Information Technology,1
+SYN15-0288,5.4,59.4,55.1,C++,3,1,1,Business Analytics,0
+SYN15-0289,8.12,52.2,77.5,CSS,3,2,1,Mechanical,1
+SYN15-0290,5.13,63.9,65.4,SQL,4,1,2,Computer Science,1
+SYN15-0291,8.03,82.1,70.0,Python,5,2,0,Business,1
+SYN15-0292,6.76,61.8,73.2,React,0,1,1,Mechanical,1
+SYN15-0293,6.82,56.5,80.2,CSS,0,0,0,Information Technology,0
+SYN15-0294,6.46,85.3,65.0,CSS,3,2,1,Mechanical,1
+SYN15-0295,6.15,69.5,46.7,HTML,4,1,0,Computer Science,0
+SYN15-0296,6.68,57.6,67.7,Java,5,2,1,Business,1
+SYN15-0297,6.68,63.7,71.8,CSS,1,1,1,Business,0
+SYN15-0298,7.21,50.9,72.2,JavaScript,5,0,0,Business,1
+SYN15-0299,6.4,61.2,71.9,JavaScript,2,1,0,Mechanical,0
+SYN15-0300,8.18,79.9,75.4,C++,3,0,0,Other,1
+SYN15-0301,6.13,66.7,62.6,React,2,1,2,Business,0
+SYN15-0302,7.15,72.2,60.5,Data Science,4,1,1,Computer Science,1
+SYN15-0303,5.93,71.5,50.2,HTML,2,1,0,Information Technology,0
+SYN15-0304,6.34,73.4,79.0,Python,3,0,1,Business Analytics,0
+SYN15-0305,8.45,99.9,73.0,HTML,1,0,0,Business Analytics,1
+SYN15-0306,7.28,89.8,62.2,Data Science,5,1,0,Other,1
+SYN15-0307,7.92,98.6,68.5,Data Science,3,1,0,Information Technology,0
+SYN15-0308,6.32,77.8,59.4,React,3,0,0,Business,0
+SYN15-0309,7.69,89.6,84.6,Java,4,2,0,Mechanical,1
+SYN15-0310,5.4,60.8,58.9,Data Science,3,2,0,Electronics,1
+SYN15-0311,7.72,67.7,70.9,SQL,3,1,0,Computer Science,1
+SYN15-0312,8.02,78.7,76.3,Java,1,0,0,Electronics,0
+SYN15-0313,7.44,56.5,73.2,CSS,1,0,0,Business Analytics,0
+SYN15-0314,5.89,69.5,36.8,React,1,0,1,Business,0
+SYN15-0315,6.68,62.6,69.7,Data Science,0,0,0,Business,0
+SYN15-0316,6.05,52.3,78.9,Data Science,4,1,1,Other,1
+SYN15-0317,7.63,62.9,70.1,Java,1,0,0,Electronics,0
+SYN15-0318,6.98,86.6,67.0,HTML,1,0,0,Other,0
+SYN15-0319,4.99,66.7,42.3,Python,0,0,2,Electronics,0
+SYN15-0320,8.95,90.1,88.5,CSS,0,0,0,Electronics,1
+SYN15-0321,7.32,60.2,67.9,CSS,2,1,0,Business,0
+SYN15-0322,9.63,83.3,78.0,Data Science,5,1,0,Business Analytics,1
+SYN15-0323,5.4,52.5,55.0,React,2,0,1,Mechanical,0
+SYN15-0324,8.42,67.1,79.3,JavaScript,0,0,0,Information Technology,1
+SYN15-0325,9.24,81.6,75.4,React,3,2,0,Business Analytics,1
+SYN15-0326,9.14,73.3,85.3,Java,5,2,0,Mechanical,1
+SYN15-0327,9.13,94.3,94.9,CSS,3,0,0,Information Technology,1
+SYN15-0328,9.04,76.4,92.2,React,3,1,0,Other,1
+SYN15-0329,7.04,75.2,60.0,Java,4,2,0,Other,1
+SYN15-0330,6.36,66.0,57.0,C++,2,0,0,Business Analytics,0
+SYN15-0331,8.99,83.2,86.4,HTML,4,0,0,Other,1
+SYN15-0332,7.95,99.9,86.8,JavaScript,2,0,0,Business Analytics,1
+SYN15-0333,6.82,58.9,46.9,Cybersecurity,4,1,0,Other,1
+SYN15-0334,8.85,68.5,98.2,C++,4,0,1,Information Technology,1
+SYN15-0335,6.3,58.7,72.6,C++,3,1,0,Computer Science,1
+SYN15-0336,5.58,82.3,58.5,Java,4,2,1,Business Analytics,0
+SYN15-0337,9.28,99.9,84.3,C++,4,2,0,Information Technology,1
+SYN15-0338,9.44,88.2,81.5,Data Science,1,0,2,Information Technology,1
+SYN15-0339,6.41,63.0,56.1,SQL,2,1,0,Mechanical,0
+SYN15-0340,8.93,86.4,69.6,Java,4,0,0,Mechanical,1
+SYN15-0341,6.01,58.0,65.8,React,3,0,1,Other,0
+SYN15-0342,6.33,66.7,64.0,SQL,4,2,0,Computer Science,1
+SYN15-0343,8.21,72.8,84.7,C++,2,2,2,Computer Science,1
+SYN15-0344,5.21,61.7,58.5,Data Science,5,2,0,Mechanical,0
+SYN15-0345,8.01,71.0,64.9,React,0,0,0,Other,0
+SYN15-0346,6.4,68.7,56.5,CSS,1,0,3,Mechanical,0
+SYN15-0347,5.61,67.9,64.1,Java,5,0,0,Business,0
+SYN15-0348,6.61,75.7,63.8,React,3,0,0,Information Technology,1
+SYN15-0349,10.0,99.8,99.9,Cybersecurity,2,1,0,Computer Science,1
+SYN15-0350,10.0,99.9,86.1,React,1,0,0,Mechanical,1
+SYN15-0351,6.52,63.9,63.8,C++,2,1,2,Business,0
+SYN15-0352,10.0,95.3,98.9,HTML,5,2,0,Business,1
+SYN15-0353,7.54,72.1,78.7,JavaScript,2,0,0,Business Analytics,1
+SYN15-0354,8.46,84.0,79.8,CSS,3,2,1,Electronics,1
+SYN15-0355,10.0,89.3,89.1,Java,6,0,0,Mechanical,1
+SYN15-0356,6.56,75.0,64.4,Cybersecurity,3,2,0,Computer Science,1
+SYN15-0357,7.04,67.4,63.6,Cybersecurity,2,1,1,Mechanical,0
+SYN15-0358,8.46,93.4,80.0,SQL,4,1,0,Computer Science,1
+SYN15-0359,7.92,92.1,67.7,Python,4,0,0,Electronics,1
+SYN15-0360,7.01,82.2,76.9,React,4,0,2,Business Analytics,0
+SYN15-0361,7.13,79.6,76.9,Cybersecurity,3,2,2,Electronics,1
+SYN15-0362,7.3,62.0,66.9,HTML,0,0,0,Business,1
+SYN15-0363,7.5,83.6,79.0,React,2,2,0,Electronics,1
+SYN15-0364,7.65,83.0,67.5,C++,2,0,0,Information Technology,1
+SYN15-0365,6.69,76.5,63.9,C++,4,1,1,Computer Science,0
+SYN15-0366,5.53,68.4,56.8,React,1,1,0,Information Technology,0
+SYN15-0367,7.69,87.7,76.5,HTML,1,0,0,Business,1
+SYN15-0368,8.33,70.3,77.0,Java,4,1,0,Mechanical,1
+SYN15-0369,9.39,84.5,91.2,Data Science,1,1,0,Electronics,1
+SYN15-0370,7.89,91.0,77.9,Data Science,5,2,1,Other,1
+SYN15-0371,6.05,85.4,65.2,HTML,2,0,0,Business,0
+SYN15-0372,5.81,69.3,58.5,Java,0,1,0,Information Technology,0
+SYN15-0373,5.0,64.5,45.9,HTML,1,2,1,Business,0
+SYN15-0374,6.9,79.7,77.5,HTML,3,0,2,Information Technology,1
+SYN15-0375,8.39,89.8,72.1,Cybersecurity,6,0,0,Other,1
+SYN15-0376,7.9,77.4,87.0,CSS,4,2,1,Computer Science,1
+SYN15-0377,8.83,99.9,72.6,React,5,0,0,Electronics,1
+SYN15-0378,8.69,96.4,74.5,Python,6,2,0,Electronics,1
+SYN15-0379,6.97,81.1,78.5,Java,3,1,0,Mechanical,0
+SYN15-0380,7.61,81.0,73.2,C++,6,3,0,Computer Science,1
+SYN15-0381,7.68,57.4,68.7,CSS,1,0,0,Business Analytics,0
+SYN15-0382,6.07,77.0,63.5,CSS,5,0,1,Other,1
+SYN15-0383,4.51,39.3,50.3,Cybersecurity,3,0,0,Other,0
+SYN15-0384,7.07,77.9,76.3,Java,2,0,1,Business,0
+SYN15-0385,8.23,87.9,78.4,Java,4,0,1,Computer Science,1
+SYN15-0386,7.4,79.0,76.0,Python,3,2,0,Business Analytics,0
+SYN15-0387,6.36,74.0,53.0,Data Science,2,1,1,Computer Science,1
+SYN15-0388,7.79,78.3,72.0,Python,3,1,0,Information Technology,1
+SYN15-0389,4.1,58.8,60.2,Java,2,2,3,Other,1
+SYN15-0390,6.22,70.0,72.3,Java,4,2,0,Computer Science,1
+SYN15-0391,7.72,71.6,49.3,Cybersecurity,6,2,0,Business Analytics,0
+SYN15-0392,6.24,56.5,52.7,Data Science,3,1,1,Business Analytics,0
+SYN15-0393,7.58,81.0,72.4,Data Science,4,1,0,Business Analytics,1
+SYN15-0394,9.96,96.6,89.7,Python,6,0,0,Business,1
+SYN15-0395,5.53,56.4,54.5,React,0,0,1,Computer Science,0
+SYN15-0396,8.48,66.6,83.8,SQL,2,1,0,Electronics,1
+SYN15-0397,9.15,97.8,83.4,React,0,1,0,Information Technology,1
+SYN15-0398,7.8,81.2,70.0,React,0,1,1,Business Analytics,0
+SYN15-0399,4.32,65.3,53.1,HTML,1,2,2,Other,0
+SYN15-0400,4.0,56.5,36.2,SQL,4,2,1,Mechanical,0
+SYN15-0401,8.95,67.5,64.3,React,3,0,0,Computer Science,1
+SYN15-0402,7.71,82.2,84.7,JavaScript,4,1,0,Business,1
+SYN15-0403,9.26,91.6,77.7,SQL,1,1,0,Business Analytics,1
+SYN15-0404,4.4,51.1,54.0,C++,4,1,1,Business Analytics,0
+SYN15-0405,6.5,50.2,68.5,JavaScript,3,0,1,Electronics,0
+SYN15-0406,6.68,93.3,66.6,Data Science,2,0,0,Other,0
+SYN15-0407,7.99,69.8,75.1,Data Science,2,1,0,Computer Science,1
+SYN15-0408,8.05,84.3,61.6,React,0,0,0,Business Analytics,0
+SYN15-0409,7.92,76.3,72.4,C++,0,1,1,Electronics,1
+SYN15-0410,5.8,44.6,69.5,Data Science,0,2,1,Business,0
+SYN15-0411,9.93,72.3,66.0,Cybersecurity,2,0,0,Computer Science,1
+SYN15-0412,6.13,62.6,66.9,HTML,4,0,0,Business,0
+SYN15-0413,6.73,84.9,75.7,JavaScript,1,1,0,Mechanical,0
+SYN15-0414,6.15,47.4,62.4,React,2,0,2,Computer Science,0
+SYN15-0415,5.73,76.3,62.5,SQL,0,1,1,Other,0
+SYN15-0416,9.16,67.8,78.2,HTML,6,3,0,Information Technology,1
+SYN15-0417,5.54,54.9,46.9,Java,3,2,0,Business Analytics,0
+SYN15-0418,4.13,52.5,55.3,Python,1,0,2,Electronics,0
+SYN15-0419,7.46,66.8,68.9,Data Science,2,2,1,Business Analytics,1
+SYN15-0420,4.0,53.5,41.9,JavaScript,5,2,4,Mechanical,0
+SYN15-0421,9.24,88.4,83.2,Python,4,2,0,Electronics,1
+SYN15-0422,6.29,58.2,55.0,CSS,3,1,0,Electronics,1
+SYN15-0423,8.53,83.4,80.7,HTML,3,3,0,Business Analytics,1
+SYN15-0424,7.75,77.7,74.5,HTML,6,3,0,Other,1
+SYN15-0425,9.11,70.1,64.6,Python,1,0,1,Computer Science,1
+SYN15-0426,5.17,55.9,46.9,HTML,4,0,4,Other,0
+SYN15-0427,8.45,75.4,81.0,CSS,4,1,1,Business,1
+SYN15-0428,6.97,65.3,57.4,SQL,1,1,0,Electronics,0
+SYN15-0429,4.63,61.9,55.0,SQL,4,1,0,Electronics,0
+SYN15-0430,6.53,64.3,61.8,JavaScript,1,0,0,Business,0
+SYN15-0431,7.36,65.4,79.4,Cybersecurity,2,0,2,Business Analytics,0
+SYN15-0432,4.0,60.1,50.1,SQL,2,2,0,Electronics,0
+SYN15-0433,8.27,82.0,81.7,C++,5,1,0,Business,1
+SYN15-0434,7.8,70.8,78.9,SQL,2,0,0,Computer Science,0
+SYN15-0435,8.88,99.6,73.6,CSS,2,1,0,Computer Science,1
+SYN15-0436,6.57,59.8,66.3,Java,1,0,2,Business,0
+SYN15-0437,6.66,76.6,81.3,CSS,2,3,0,Business Analytics,1
+SYN15-0438,7.32,56.3,80.3,React,4,0,0,Information Technology,1
+SYN15-0439,7.12,82.4,60.1,C++,3,0,2,Computer Science,0
+SYN15-0440,7.58,75.9,64.6,Cybersecurity,2,0,0,Business,0
+SYN15-0441,7.89,70.8,68.5,Cybersecurity,2,0,1,Electronics,0
+SYN15-0442,4.33,56.4,49.1,JavaScript,3,2,0,Information Technology,0
+SYN15-0443,8.85,81.6,81.9,React,3,0,0,Mechanical,1
+SYN15-0444,6.75,79.8,74.7,React,1,0,1,Mechanical,0
+SYN15-0445,5.67,73.6,70.3,JavaScript,0,0,0,Electronics,0
+SYN15-0446,5.46,69.9,58.7,React,3,1,1,Other,0
+SYN15-0447,5.73,72.2,55.8,JavaScript,2,1,1,Electronics,0
+SYN15-0448,7.6,91.3,80.5,Data Science,4,1,0,Computer Science,1
+SYN15-0449,5.47,65.6,53.4,Java,3,2,1,Electronics,0
+SYN15-0450,7.97,79.2,78.3,SQL,2,0,0,Business,1
+SYN15-0451,8.29,87.8,80.5,HTML,2,0,1,Mechanical,0
+SYN15-0452,7.11,81.7,66.7,SQL,3,0,0,Information Technology,0
+SYN15-0453,6.88,74.9,69.4,C++,5,0,2,Other,0
+SYN15-0454,7.35,82.6,60.8,Python,1,1,0,Computer Science,0
+SYN15-0455,5.49,61.3,72.2,HTML,1,1,1,Computer Science,1
+SYN15-0456,5.25,55.6,47.2,HTML,0,0,2,Other,0
+SYN15-0457,4.52,59.8,56.1,Data Science,0,0,1,Information Technology,0
+SYN15-0458,7.65,80.2,75.4,C++,0,1,1,Mechanical,0
+SYN15-0459,6.04,84.9,49.1,JavaScript,1,0,2,Computer Science,0
+SYN15-0460,8.15,90.0,79.4,C++,6,1,0,Electronics,1
+SYN15-0461,5.35,81.0,84.0,JavaScript,0,0,2,Business Analytics,0
+SYN15-0462,5.15,67.4,47.6,React,2,2,1,Computer Science,0
+SYN15-0463,7.21,70.8,64.3,React,4,2,0,Mechanical,1
+SYN15-0464,7.31,68.1,71.1,Cybersecurity,0,0,2,Computer Science,0
+SYN15-0465,4.97,72.8,50.7,SQL,4,0,0,Mechanical,0
+SYN15-0466,7.05,77.0,54.9,C++,5,2,0,Business,1
+SYN15-0467,8.4,84.9,75.3,HTML,3,2,0,Business,1
+SYN15-0468,8.66,99.9,83.3,SQL,2,1,0,Business,1
+SYN15-0469,9.22,94.1,74.1,CSS,2,2,1,Business Analytics,1
+SYN15-0470,8.02,73.3,67.4,Python,3,1,0,Other,1
+SYN15-0471,7.49,85.7,93.1,Data Science,0,1,0,Business,1
+SYN15-0472,7.07,78.1,61.9,Cybersecurity,3,0,1,Business,0
+SYN15-0473,5.91,79.0,81.6,Java,0,0,1,Electronics,1
+SYN15-0474,7.06,70.8,72.8,Data Science,4,0,1,Other,0
+SYN15-0475,4.71,42.0,62.4,JavaScript,1,0,5,Other,0
+SYN15-0476,10.0,93.5,84.5,Java,1,3,0,Business Analytics,1
+SYN15-0477,4.39,53.8,43.6,Java,0,0,6,Information Technology,0
+SYN15-0478,7.29,80.6,71.7,Java,1,0,0,Computer Science,0
+SYN15-0479,6.75,69.9,66.3,Python,2,1,0,Business,1
+SYN15-0480,6.48,52.8,57.8,React,3,1,1,Business Analytics,0
+SYN15-0481,7.58,76.2,86.7,SQL,2,0,0,Computer Science,0
+SYN15-0482,6.04,57.4,65.9,C++,0,0,3,Business,0
+SYN15-0483,8.76,69.1,90.1,SQL,3,1,0,Information Technology,1
+SYN15-0484,7.86,73.8,84.1,Data Science,2,1,0,Business Analytics,1
+SYN15-0485,7.48,77.6,78.1,C++,3,1,2,Information Technology,1
+SYN15-0486,6.79,74.7,70.9,Java,1,1,0,Electronics,0
+SYN15-0487,8.11,77.4,77.9,Cybersecurity,5,2,0,Business Analytics,1
+SYN15-0488,6.16,64.5,63.2,HTML,1,0,0,Mechanical,0
+SYN15-0489,7.27,70.5,63.9,SQL,2,1,1,Other,1
+SYN15-0490,7.07,62.7,50.4,C++,6,1,0,Mechanical,1
+SYN15-0491,5.62,73.3,65.7,Cybersecurity,3,0,2,Business Analytics,0
+SYN15-0492,6.21,66.9,62.8,Python,0,0,1,Information Technology,0
+SYN15-0493,6.48,66.4,81.1,Cybersecurity,5,1,0,Mechanical,1
+SYN15-0494,7.97,78.6,59.0,CSS,1,1,0,Business Analytics,1
+SYN15-0495,6.89,50.5,80.3,C++,4,1,0,Information Technology,0
+SYN15-0496,7.98,89.6,77.8,CSS,1,1,0,Business,0
+SYN15-0497,6.09,67.5,68.8,Data Science,3,2,0,Information Technology,1
+SYN15-0498,7.94,65.6,74.5,Python,1,0,0,Mechanical,0
+SYN15-0499,4.93,60.5,58.9,HTML,5,1,3,Other,0
+SYN15-0500,6.28,72.3,55.0,CSS,6,1,0,Business Analytics,1
+SYN15-0501,6.93,74.7,51.5,React,6,3,1,Information Technology,1
+SYN15-0502,6.33,81.6,66.2,SQL,5,1,1,Other,1
+SYN15-0503,7.39,87.6,86.8,C++,0,0,0,Mechanical,0
+SYN15-0504,8.62,79.8,67.9,JavaScript,2,0,0,Other,0
+SYN15-0505,6.37,60.6,87.0,Java,1,0,2,Electronics,0
+SYN15-0506,7.75,82.2,62.3,SQL,4,1,1,Mechanical,1
+SYN15-0507,5.47,59.4,50.2,Data Science,1,0,1,Mechanical,0
+SYN15-0508,6.47,63.6,74.1,HTML,3,1,0,Business Analytics,1
+SYN15-0509,8.22,76.3,78.0,Python,1,0,1,Other,1
+SYN15-0510,7.06,80.0,68.7,C++,2,1,0,Electronics,1
+SYN15-0511,8.22,82.4,73.9,Python,1,1,0,Other,1
+SYN15-0512,6.0,60.9,58.3,C++,1,0,1,Business,0
+SYN15-0513,5.64,64.1,49.3,React,3,1,0,Computer Science,0
+SYN15-0514,6.1,76.3,69.1,React,4,1,0,Electronics,1
+SYN15-0515,7.69,63.1,64.8,CSS,2,1,3,Other,1
+SYN15-0516,7.96,91.5,76.9,Cybersecurity,2,0,1,Electronics,0
+SYN15-0517,7.04,60.9,80.0,React,2,1,0,Mechanical,0
+SYN15-0518,5.68,53.6,51.6,Data Science,0,0,2,Information Technology,0
+SYN15-0519,6.49,74.9,63.0,Cybersecurity,0,0,3,Other,0
+SYN15-0520,7.99,75.8,91.1,CSS,1,1,0,Business Analytics,1
+SYN15-0521,4.83,58.8,59.9,Cybersecurity,3,1,3,Other,0
+SYN15-0522,7.31,78.1,67.4,JavaScript,1,2,2,Business Analytics,0
+SYN15-0523,5.89,65.0,61.3,Python,2,0,3,Information Technology,0
+SYN15-0524,7.82,80.0,66.7,Java,2,1,0,Mechanical,0
+SYN15-0525,7.6,73.6,75.1,C++,1,0,0,Computer Science,0
+SYN15-0526,8.78,97.0,83.5,JavaScript,4,1,0,Information Technology,1
+SYN15-0527,6.59,76.2,57.0,Python,3,3,1,Electronics,0
+SYN15-0528,7.23,75.9,71.5,React,3,1,0,Business,1
+SYN15-0529,9.07,91.9,87.0,JavaScript,1,1,1,Mechanical,1
+SYN15-0530,5.54,49.0,61.5,Cybersecurity,1,0,0,Computer Science,0
+SYN15-0531,5.01,66.1,69.3,Cybersecurity,3,1,2,Information Technology,0
+SYN15-0532,6.27,56.3,62.0,Java,1,0,2,Business,0
+SYN15-0533,6.87,86.9,74.1,Cybersecurity,0,1,0,Information Technology,0
+SYN15-0534,6.36,59.6,67.0,React,2,0,1,Other,0
+SYN15-0535,6.11,78.3,59.7,Python,2,1,1,Mechanical,0
+SYN15-0536,4.7,47.9,48.2,JavaScript,5,1,1,Computer Science,0
+SYN15-0537,7.43,67.9,54.5,JavaScript,3,2,1,Other,1
+SYN15-0538,6.24,54.4,66.9,JavaScript,2,0,1,Mechanical,0
+SYN15-0539,8.82,72.9,85.9,CSS,4,0,0,Other,1
+SYN15-0540,8.76,83.5,78.4,Data Science,1,0,0,Other,1
+SYN15-0541,5.75,64.2,70.0,SQL,0,0,3,Electronics,0
+SYN15-0542,7.72,80.2,73.9,Python,5,0,0,Other,1
+SYN15-0543,7.99,80.3,75.0,C++,2,1,1,Electronics,1
+SYN15-0544,8.1,91.2,91.1,CSS,3,0,0,Information Technology,1
+SYN15-0545,6.36,77.0,85.8,SQL,3,3,0,Information Technology,1
+SYN15-0546,9.25,71.1,84.0,Data Science,1,1,1,Electronics,1
+SYN15-0547,6.98,75.9,69.0,C++,0,0,1,Mechanical,0
+SYN15-0548,5.29,63.3,35.0,CSS,5,2,0,Mechanical,0
+SYN15-0549,6.97,75.4,66.6,Java,0,0,1,Computer Science,0
+SYN15-0550,8.05,62.8,76.5,Data Science,3,1,0,Electronics,1
+SYN15-0551,7.65,99.6,68.9,Java,2,1,0,Mechanical,0
+SYN15-0552,6.39,75.2,59.6,Cybersecurity,5,0,0,Mechanical,1
+SYN15-0553,8.35,75.2,68.5,React,6,2,0,Information Technology,1
+SYN15-0554,6.13,60.3,67.2,HTML,6,1,0,Mechanical,0
+SYN15-0555,6.22,73.3,58.4,CSS,3,2,0,Other,1
+SYN15-0556,7.67,79.1,86.3,JavaScript,1,1,1,Business Analytics,0
+SYN15-0557,5.66,63.7,63.6,Java,5,0,0,Mechanical,0
+SYN15-0558,6.49,71.3,70.7,C++,3,0,0,Computer Science,0
+SYN15-0559,5.49,47.5,47.3,Python,3,0,0,Business,0
+SYN15-0560,8.27,92.6,72.8,Java,5,1,0,Business,1
+SYN15-0561,4.14,59.1,59.0,CSS,0,0,3,Electronics,0
+SYN15-0562,6.65,66.3,47.8,C++,2,1,0,Electronics,0
+SYN15-0563,6.89,71.3,64.5,React,3,1,0,Information Technology,1
+SYN15-0564,6.33,70.6,86.0,HTML,5,2,1,Information Technology,1
+SYN15-0565,7.72,78.9,80.0,Python,2,2,0,Electronics,1
+SYN15-0566,7.02,76.5,61.6,Java,2,0,0,Business Analytics,0
+SYN15-0567,5.26,66.7,68.6,Cybersecurity,4,1,2,Computer Science,0
+SYN15-0568,7.73,79.4,92.8,React,5,0,0,Electronics,1
+SYN15-0569,5.55,59.6,63.8,Cybersecurity,3,0,0,Business Analytics,0
+SYN15-0570,7.73,69.8,69.7,JavaScript,2,1,1,Business,1
+SYN15-0571,7.7,68.1,74.2,CSS,2,0,0,Computer Science,0
+SYN15-0572,8.35,93.4,86.9,JavaScript,5,3,0,Computer Science,1
+SYN15-0573,7.34,85.1,72.5,HTML,2,1,1,Other,1
+SYN15-0574,7.83,64.6,53.1,Java,3,0,0,Business,1
+SYN15-0575,7.47,72.6,60.9,React,2,1,1,Other,0
+SYN15-0576,5.82,52.7,69.9,C++,0,0,0,Information Technology,0
+SYN15-0577,6.11,68.5,69.2,Python,1,0,1,Electronics,0
+SYN15-0578,8.79,99.9,76.9,SQL,4,2,0,Electronics,1
+SYN15-0579,7.33,63.6,81.0,JavaScript,1,1,2,Other,0
+SYN15-0580,6.73,64.1,52.1,React,6,1,0,Mechanical,1
+SYN15-0581,7.17,50.1,66.6,Data Science,1,1,0,Business,1
+SYN15-0582,7.2,54.0,60.9,React,2,0,1,Other,0
+SYN15-0583,7.99,78.6,76.6,Java,3,1,1,Mechanical,1
+SYN15-0584,5.73,76.0,75.1,HTML,3,0,1,Business,0
+SYN15-0585,5.98,63.7,68.0,React,2,0,0,Other,0
+SYN15-0586,8.17,72.2,83.6,Python,4,1,0,Other,1
+SYN15-0587,7.8,75.6,72.0,Data Science,0,1,1,Information Technology,0
+SYN15-0588,9.88,88.6,91.9,Cybersecurity,3,2,0,Other,1
+SYN15-0589,7.5,84.4,74.2,SQL,6,2,0,Business Analytics,1
+SYN15-0590,4.95,57.1,66.1,Java,2,0,1,Business Analytics,0
+SYN15-0591,8.09,66.6,75.7,Data Science,3,1,0,Business,1
+SYN15-0592,6.99,55.1,64.5,Cybersecurity,1,0,0,Information Technology,0
+SYN15-0593,7.95,59.2,60.7,CSS,2,0,0,Mechanical,0
+SYN15-0594,6.83,77.2,62.5,Cybersecurity,5,2,0,Other,1
+SYN15-0595,9.63,68.3,72.4,SQL,5,2,0,Business,1
+SYN15-0596,9.02,91.7,87.9,CSS,3,1,0,Business,1
+SYN15-0597,8.29,79.9,63.1,React,2,0,0,Other,1
+SYN15-0598,6.09,58.4,47.5,Python,2,0,2,Business,0
+SYN15-0599,6.09,62.2,85.2,Data Science,0,1,0,Information Technology,0
+SYN15-0600,7.87,62.9,62.9,Data Science,3,2,0,Computer Science,1
+SYN15-0601,8.23,68.0,88.0,C++,0,1,0,Computer Science,1
+SYN15-0602,5.7,56.5,60.7,Data Science,5,0,1,Business,0
+SYN15-0603,4.92,59.5,60.3,C++,0,0,3,Business Analytics,0
+SYN15-0604,6.71,80.1,77.6,React,2,0,0,Information Technology,0
+SYN15-0605,7.43,64.4,69.2,Java,1,0,0,Information Technology,1
+SYN15-0606,7.01,78.6,68.4,Data Science,2,1,0,Business,1
+SYN15-0607,5.8,51.4,41.5,C++,4,0,0,Information Technology,0
+SYN15-0608,7.72,80.0,66.9,C++,1,1,2,Business Analytics,0
+SYN15-0609,5.97,70.5,62.9,Data Science,6,0,0,Computer Science,0
+SYN15-0610,8.15,72.1,79.7,Java,1,2,2,Mechanical,1
+SYN15-0611,8.47,84.4,72.9,Java,2,1,1,Business,0
+SYN15-0612,5.07,70.4,50.8,Python,0,1,1,Mechanical,0
+SYN15-0613,7.05,80.0,76.1,C++,1,0,0,Computer Science,0
+SYN15-0614,4.0,40.3,45.2,React,1,0,4,Information Technology,0
+SYN15-0615,4.91,67.4,78.5,C++,1,0,0,Mechanical,0
+SYN15-0616,7.12,79.5,65.6,JavaScript,3,1,1,Electronics,0
+SYN15-0617,7.79,69.6,73.4,Python,2,1,1,Mechanical,0
+SYN15-0618,8.63,64.2,78.6,Cybersecurity,3,1,1,Electronics,1
+SYN15-0619,8.36,77.0,78.8,Data Science,4,1,0,Computer Science,1
+SYN15-0620,4.8,56.6,47.6,CSS,0,0,0,Information Technology,0
+SYN15-0621,7.27,66.0,66.0,React,2,1,0,Information Technology,1
+SYN15-0622,9.11,86.4,63.3,Java,1,1,0,Information Technology,1
+SYN15-0623,7.31,83.6,73.6,Data Science,3,0,0,Business Analytics,1
+SYN15-0624,4.73,55.6,50.6,SQL,3,1,2,Mechanical,0
+SYN15-0625,8.12,87.6,84.5,C++,2,1,0,Other,1
+SYN15-0626,8.0,96.1,77.9,CSS,2,0,0,Other,1
+SYN15-0627,8.82,59.1,69.5,HTML,3,1,0,Business Analytics,1
+SYN15-0628,5.46,50.6,55.7,C++,7,2,0,Business Analytics,0
+SYN15-0629,6.92,55.8,56.7,Data Science,2,0,0,Information Technology,0
+SYN15-0630,7.45,61.2,66.9,SQL,3,2,0,Business,1
+SYN15-0631,6.41,58.7,56.5,Data Science,0,2,0,Other,1
+SYN15-0632,6.48,56.1,58.5,SQL,5,2,0,Business Analytics,1
+SYN15-0633,7.98,89.2,72.3,Cybersecurity,2,1,0,Mechanical,1
+SYN15-0634,7.99,91.9,74.2,Python,5,2,0,Business Analytics,1
+SYN15-0635,5.77,59.0,64.4,CSS,1,0,2,Other,0
+SYN15-0636,9.68,81.2,84.1,Data Science,4,1,0,Information Technology,1
+SYN15-0637,9.88,94.8,99.9,React,5,1,0,Business,1
+SYN15-0638,5.92,77.8,60.6,Cybersecurity,1,1,2,Business,0
+SYN15-0639,5.22,63.4,58.2,SQL,2,0,2,Information Technology,0
+SYN15-0640,8.42,86.3,77.7,Cybersecurity,2,1,0,Information Technology,1
+SYN15-0641,8.15,76.2,88.6,SQL,2,0,1,Business Analytics,1
+SYN15-0642,6.07,63.0,56.6,Cybersecurity,6,1,0,Electronics,0
+SYN15-0643,7.49,76.9,67.2,JavaScript,2,1,0,Computer Science,1
+SYN15-0644,8.78,86.0,65.5,C++,2,2,0,Information Technology,1
+SYN15-0645,6.76,74.4,74.4,Cybersecurity,3,2,2,Information Technology,0
+SYN15-0646,6.27,74.3,47.8,Java,2,0,1,Electronics,0
+SYN15-0647,6.12,55.2,68.2,CSS,4,1,2,Electronics,0
+SYN15-0648,6.45,68.2,61.3,C++,4,1,0,Business Analytics,1
+SYN15-0649,8.48,79.8,82.7,JavaScript,4,0,0,Computer Science,1
+SYN15-0650,7.55,84.2,79.8,CSS,5,3,0,Computer Science,1
+SYN15-0651,7.15,79.7,81.4,C++,4,1,0,Information Technology,1
+SYN15-0652,7.61,77.7,87.4,SQL,2,0,0,Business Analytics,0
+SYN15-0653,9.72,97.6,81.9,SQL,2,1,0,Business,1
+SYN15-0654,7.33,61.3,83.3,React,6,2,1,Electronics,1
+SYN15-0655,6.36,56.9,60.3,Cybersecurity,3,1,0,Information Technology,0
+SYN15-0656,9.32,91.0,90.2,JavaScript,4,0,1,Mechanical,1
+SYN15-0657,5.66,63.4,46.2,C++,5,2,0,Electronics,0
+SYN15-0658,7.71,76.6,70.9,HTML,4,1,0,Electronics,0
+SYN15-0659,7.96,77.2,90.5,CSS,0,1,1,Information Technology,0
+SYN15-0660,5.39,63.2,54.9,Java,0,1,1,Other,0
+SYN15-0661,6.4,61.7,58.7,Cybersecurity,5,0,0,Business Analytics,1
+SYN15-0662,6.11,66.8,80.5,JavaScript,1,1,0,Electronics,1
+SYN15-0663,7.6,66.4,62.2,React,0,0,2,Electronics,0
+SYN15-0664,6.84,83.5,65.2,Cybersecurity,3,1,0,Computer Science,1
+SYN15-0665,7.87,71.7,63.4,Data Science,2,1,0,Mechanical,0
+SYN15-0666,7.39,92.5,69.0,CSS,5,2,1,Business,1
+SYN15-0667,6.96,68.3,65.2,React,1,0,3,Computer Science,0
+SYN15-0668,6.85,68.0,71.5,Python,5,0,0,Information Technology,1
+SYN15-0669,9.83,81.5,93.9,HTML,2,0,0,Computer Science,1
+SYN15-0670,7.77,67.3,64.1,Python,0,0,1,Business,0
+SYN15-0671,5.61,64.5,54.4,React,3,2,1,Computer Science,0
+SYN15-0672,6.39,63.8,67.4,Data Science,4,0,0,Mechanical,1
+SYN15-0673,8.19,76.8,63.0,Data Science,1,0,0,Computer Science,0
+SYN15-0674,7.56,78.3,71.8,SQL,3,0,0,Business,1
+SYN15-0675,7.01,62.4,64.5,CSS,5,0,1,Other,0
+SYN15-0676,8.53,71.8,83.3,SQL,6,1,0,Electronics,1
+SYN15-0677,8.99,65.8,95.7,JavaScript,0,0,0,Mechanical,0
+SYN15-0678,4.11,77.1,47.8,JavaScript,0,1,0,Other,0
+SYN15-0679,5.78,63.8,65.1,HTML,4,2,1,Other,0
+SYN15-0680,8.05,62.5,91.3,HTML,3,1,0,Electronics,1
+SYN15-0681,4.94,63.2,71.6,HTML,4,0,0,Electronics,0
+SYN15-0682,5.75,83.7,54.8,Data Science,2,2,2,Business Analytics,0
+SYN15-0683,6.17,68.4,60.1,Data Science,4,1,2,Business,0
+SYN15-0684,5.99,91.6,55.8,C++,3,1,2,Mechanical,0
+SYN15-0685,6.14,58.6,54.1,SQL,1,0,1,Electronics,0
+SYN15-0686,5.78,56.5,71.1,SQL,0,0,0,Business Analytics,0
+SYN15-0687,4.73,56.8,67.5,Data Science,3,1,1,Business Analytics,0
+SYN15-0688,5.58,57.0,49.9,SQL,1,0,1,Information Technology,0
+SYN15-0689,7.13,66.6,69.0,Cybersecurity,3,0,0,Computer Science,1
+SYN15-0690,6.66,65.9,53.8,CSS,2,1,0,Electronics,1
+SYN15-0691,9.56,87.7,62.5,Java,5,2,0,Electronics,1
+SYN15-0692,4.93,70.2,83.3,JavaScript,6,2,1,Business,1
+SYN15-0693,7.51,66.1,78.6,Data Science,3,1,1,Information Technology,1
+SYN15-0694,8.58,70.8,85.9,Python,5,2,0,Mechanical,1
+SYN15-0695,5.77,73.1,47.2,SQL,1,0,1,Electronics,0
+SYN15-0696,7.74,95.7,88.5,C++,4,1,1,Computer Science,1
+SYN15-0697,6.49,61.4,68.9,Data Science,3,0,0,Electronics,0
+SYN15-0698,7.62,68.3,82.5,SQL,2,2,0,Information Technology,1
+SYN15-0699,5.3,72.4,68.9,JavaScript,0,1,1,Business,0
+SYN15-0700,9.76,79.5,81.9,React,2,0,0,Electronics,1
+SYN15-0701,5.93,75.0,56.4,Cybersecurity,1,0,0,Business,0
+SYN15-0702,7.63,81.7,87.2,HTML,4,1,0,Mechanical,1
+SYN15-0703,5.52,60.6,62.6,Cybersecurity,2,0,4,Business Analytics,0
+SYN15-0704,8.93,89.7,77.6,Cybersecurity,1,0,0,Mechanical,1
+SYN15-0705,7.82,86.7,74.0,Data Science,0,0,2,Mechanical,0
+SYN15-0706,8.32,76.5,56.6,Python,1,0,0,Other,1
+SYN15-0707,6.54,81.0,71.7,Python,3,0,0,Information Technology,1
+SYN15-0708,6.67,78.6,51.4,HTML,3,0,1,Business Analytics,0
+SYN15-0709,7.06,72.5,62.3,React,4,1,0,Mechanical,1
+SYN15-0710,6.58,65.1,70.0,Python,4,0,0,Computer Science,0
+SYN15-0711,7.75,71.6,79.7,Data Science,3,0,1,Business,0
+SYN15-0712,7.5,50.6,51.8,JavaScript,2,0,2,Information Technology,0
+SYN15-0713,6.0,67.2,59.9,HTML,4,3,0,Business,0
+SYN15-0714,5.72,68.6,60.3,C++,2,0,2,Business,0
+SYN15-0715,6.17,70.5,35.0,Data Science,1,0,0,Business,0
+SYN15-0716,6.94,54.9,65.0,React,1,0,0,Information Technology,0
+SYN15-0717,7.92,85.2,68.2,Java,0,1,0,Computer Science,0
+SYN15-0718,6.62,73.3,60.2,CSS,1,1,0,Computer Science,1
+SYN15-0719,6.14,70.0,69.2,Cybersecurity,3,0,2,Electronics,0
+SYN15-0720,7.82,80.2,64.4,C++,3,0,0,Mechanical,1
+SYN15-0721,9.29,75.1,82.5,C++,2,3,0,Information Technology,1
+SYN15-0722,8.21,98.0,82.6,C++,4,1,0,Electronics,1
+SYN15-0723,6.56,65.9,59.7,C++,0,0,1,Computer Science,0
+SYN15-0724,6.91,85.6,75.5,CSS,3,2,0,Computer Science,1
+SYN15-0725,6.06,59.4,70.6,React,2,0,1,Other,0
+SYN15-0726,7.74,73.5,72.7,CSS,1,0,0,Business,0
+SYN15-0727,7.66,81.7,83.3,CSS,4,2,0,Information Technology,1
+SYN15-0728,8.74,84.7,88.7,CSS,3,1,0,Mechanical,1
+SYN15-0729,6.38,61.8,63.3,Cybersecurity,3,1,0,Mechanical,0
+SYN15-0730,9.36,72.7,76.3,Data Science,4,0,0,Business,1
+SYN15-0731,7.87,86.5,77.3,Java,5,1,0,Information Technology,1
+SYN15-0732,8.7,93.8,77.1,Python,7,2,0,Business,1
+SYN15-0733,7.82,59.5,78.1,React,4,1,1,Information Technology,1
+SYN15-0734,5.68,67.2,81.3,SQL,3,2,1,Electronics,1
+SYN15-0735,6.89,77.3,67.5,SQL,4,1,0,Information Technology,1
+SYN15-0736,6.22,59.0,58.8,React,5,0,0,Business Analytics,0
+SYN15-0737,5.58,60.9,65.7,C++,1,0,1,Mechanical,0
+SYN15-0738,8.63,81.6,76.7,React,7,3,2,Business Analytics,1
+SYN15-0739,6.93,61.6,64.6,HTML,4,1,1,Computer Science,0
+SYN15-0740,5.18,77.9,75.8,SQL,1,2,1,Mechanical,0
+SYN15-0741,6.83,60.5,90.9,JavaScript,1,1,0,Other,0
+SYN15-0742,7.51,68.3,83.9,Data Science,3,3,0,Electronics,1
+SYN15-0743,8.96,78.4,88.2,SQL,4,0,0,Business,1
+SYN15-0744,6.35,63.7,61.0,Python,2,0,0,Business,0
+SYN15-0745,7.55,92.6,80.9,React,1,0,0,Information Technology,0
+SYN15-0746,7.36,71.5,77.4,HTML,4,0,0,Other,1
+SYN15-0747,7.92,88.8,81.6,JavaScript,3,1,0,Business Analytics,1
+SYN15-0748,6.63,75.0,76.6,Data Science,6,3,0,Other,1
+SYN15-0749,4.0,35.0,35.0,JavaScript,3,1,3,Business Analytics,0
+SYN15-0750,4.0,61.5,46.7,Cybersecurity,2,1,2,Other,0
+SYN15-0751,8.21,64.4,73.9,SQL,0,1,0,Other,0
+SYN15-0752,6.48,67.1,67.8,Java,3,1,3,Mechanical,0
+SYN15-0753,5.35,57.0,44.4,HTML,3,0,0,Information Technology,0
+SYN15-0754,6.47,68.8,56.7,SQL,2,0,1,Other,0
+SYN15-0755,9.94,85.6,66.2,HTML,1,0,0,Business Analytics,1
+SYN15-0756,7.11,60.1,79.2,React,2,1,0,Business,0
+SYN15-0757,7.61,82.2,76.6,React,2,1,0,Computer Science,1
+SYN15-0758,4.68,69.0,67.0,CSS,1,0,0,Business Analytics,1
+SYN15-0759,8.62,84.5,95.0,Cybersecurity,5,1,1,Information Technology,1
+SYN15-0760,6.91,66.8,88.9,Data Science,1,0,2,Mechanical,1
+SYN15-0761,6.21,57.9,51.2,Data Science,3,0,3,Electronics,0
+SYN15-0762,4.75,60.5,50.8,CSS,3,0,3,Computer Science,0
+SYN15-0763,8.89,93.1,79.2,JavaScript,4,1,0,Computer Science,1
+SYN15-0764,5.92,55.5,49.4,Data Science,1,0,1,Business,0
+SYN15-0765,7.51,73.3,68.2,React,6,1,3,Computer Science,1
+SYN15-0766,6.62,64.4,81.5,Java,4,1,0,Other,1
+SYN15-0767,8.73,88.1,83.0,SQL,4,3,0,Business,1
+SYN15-0768,6.44,66.6,60.2,Java,0,0,2,Other,0
+SYN15-0769,8.4,90.7,74.2,Data Science,5,1,0,Electronics,1
+SYN15-0770,5.69,64.4,61.4,CSS,1,0,0,Other,0
+SYN15-0771,6.79,83.7,62.2,Data Science,2,0,0,Electronics,0
+SYN15-0772,5.87,93.4,62.3,JavaScript,2,3,1,Electronics,0
+SYN15-0773,9.92,86.5,86.8,CSS,4,1,0,Computer Science,1
+SYN15-0774,5.92,61.4,61.4,Cybersecurity,4,1,0,Other,0
+SYN15-0775,7.79,71.4,76.2,Python,5,1,1,Business,1
+SYN15-0776,6.12,63.1,60.5,HTML,3,1,0,Electronics,0
+SYN15-0777,5.17,64.3,50.5,Cybersecurity,4,0,0,Computer Science,0
+SYN15-0778,7.36,65.7,76.1,JavaScript,0,0,2,Other,0
+SYN15-0779,9.02,63.0,68.1,C++,1,0,0,Other,1
+SYN15-0780,8.79,84.3,85.5,Cybersecurity,4,1,0,Computer Science,1
+SYN15-0781,6.35,46.2,59.3,Python,0,0,1,Other,0
+SYN15-0782,6.32,52.8,67.0,Java,1,1,1,Mechanical,0
+SYN15-0783,6.35,79.6,83.3,Python,2,0,1,Business Analytics,0
+SYN15-0784,7.3,70.1,72.4,C++,2,1,1,Electronics,1
+SYN15-0785,7.7,74.8,69.9,JavaScript,2,0,0,Other,1
+SYN15-0786,6.64,63.1,59.2,React,1,0,0,Business,0
+SYN15-0787,4.86,57.2,60.8,C++,0,1,5,Business Analytics,0
+SYN15-0788,7.84,84.7,77.5,HTML,3,3,1,Computer Science,1
+SYN15-0789,5.14,75.3,50.1,Data Science,2,0,0,Electronics,0
+SYN15-0790,7.39,76.5,70.1,C++,3,1,0,Other,1
+SYN15-0791,5.32,54.6,60.8,Data Science,2,0,1,Electronics,0
+SYN15-0792,7.5,61.4,60.0,Java,6,1,0,Mechanical,1
+SYN15-0793,6.59,76.6,67.4,Data Science,7,2,0,Electronics,0
+SYN15-0794,8.24,82.7,79.2,C++,1,1,1,Information Technology,0
+SYN15-0795,7.31,76.5,65.8,Python,4,0,0,Computer Science,1
+SYN15-0796,6.5,64.2,49.6,HTML,6,0,0,Business Analytics,1
+SYN15-0797,6.11,74.4,79.0,JavaScript,1,0,0,Mechanical,1
+SYN15-0798,5.16,57.2,60.7,JavaScript,1,0,4,Computer Science,1
+SYN15-0799,7.07,72.9,58.5,Cybersecurity,3,1,0,Other,1
+SYN15-0800,7.45,77.9,69.6,Cybersecurity,4,2,0,Other,1
+SYN15-0801,6.39,75.1,66.4,HTML,3,0,1,Business Analytics,0
+SYN15-0802,7.25,65.8,75.8,CSS,3,0,0,Other,1
+SYN15-0803,6.56,62.2,59.9,HTML,4,2,1,Other,0
+SYN15-0804,7.82,95.2,60.6,React,4,2,0,Information Technology,1
+SYN15-0805,7.48,65.2,77.7,CSS,3,2,0,Mechanical,1
+SYN15-0806,6.54,82.6,67.8,HTML,1,0,0,Information Technology,0
+SYN15-0807,7.45,81.2,69.9,Cybersecurity,0,0,2,Computer Science,0
+SYN15-0808,5.47,55.4,67.7,HTML,0,0,1,Other,0
+SYN15-0809,6.58,67.5,70.6,Java,1,0,0,Business Analytics,0
+SYN15-0810,4.4,69.8,65.3,Data Science,7,1,2,Mechanical,0
+SYN15-0811,6.65,60.8,46.3,React,2,1,0,Mechanical,0
+SYN15-0812,5.41,53.5,54.9,JavaScript,1,0,2,Electronics,0
+SYN15-0813,7.11,56.9,66.5,Data Science,1,0,2,Mechanical,0
+SYN15-0814,6.47,67.0,65.4,Cybersecurity,5,0,0,Business Analytics,0
+SYN15-0815,7.2,67.2,72.5,Cybersecurity,2,1,1,Information Technology,1
+SYN15-0816,8.62,75.1,64.2,Python,1,0,0,Mechanical,1
+SYN15-0817,5.62,68.9,51.1,HTML,2,1,1,Other,0
+SYN15-0818,6.11,75.3,61.8,Cybersecurity,0,2,1,Mechanical,0
+SYN15-0819,7.57,68.9,57.8,SQL,0,1,2,Business,0
+SYN15-0820,8.46,65.3,75.8,HTML,1,2,1,Computer Science,0
+SYN15-0821,9.4,78.5,84.0,React,1,0,0,Information Technology,1
+SYN15-0822,6.44,51.3,67.5,Data Science,4,1,1,Electronics,1
+SYN15-0823,6.24,73.1,70.7,React,3,1,1,Electronics,0
+SYN15-0824,6.24,74.6,73.8,Java,2,1,1,Business Analytics,0
+SYN15-0825,9.79,69.0,87.5,HTML,0,2,1,Computer Science,1
+SYN15-0826,8.48,78.6,69.7,Cybersecurity,3,2,0,Computer Science,1
+SYN15-0827,6.17,51.1,65.3,C++,1,2,2,Mechanical,0
+SYN15-0828,7.19,59.1,69.4,Cybersecurity,2,0,0,Business,0
+SYN15-0829,6.18,54.1,57.0,Java,4,1,0,Mechanical,0
+SYN15-0830,8.54,70.9,64.5,Cybersecurity,2,0,0,Information Technology,1
+SYN15-0831,4.77,62.9,63.8,HTML,2,0,2,Computer Science,0
+SYN15-0832,7.6,79.8,91.8,Java,5,1,0,Other,1
+SYN15-0833,7.41,69.9,63.8,JavaScript,3,1,2,Business Analytics,0
+SYN15-0834,6.9,65.7,63.3,SQL,4,0,0,Information Technology,0
+SYN15-0835,7.95,69.8,74.0,Data Science,4,2,0,Mechanical,1
+SYN15-0836,6.06,76.2,63.4,C++,0,0,0,Information Technology,0
+SYN15-0837,9.83,99.9,98.5,C++,4,1,0,Business Analytics,1
+SYN15-0838,7.05,84.1,70.4,CSS,1,1,0,Mechanical,0
+SYN15-0839,7.06,73.8,83.6,CSS,0,0,1,Business,0
+SYN15-0840,9.51,99.0,90.1,Data Science,3,2,0,Mechanical,1
+SYN15-0841,7.97,88.9,70.4,Cybersecurity,3,0,1,Computer Science,0
+SYN15-0842,5.43,61.2,60.4,Cybersecurity,2,1,1,Electronics,0
+SYN15-0843,8.66,78.0,91.0,HTML,6,2,0,Information Technology,0
+SYN15-0844,7.8,69.5,83.0,Java,2,2,0,Information Technology,1
+SYN15-0845,8.74,73.1,64.6,Data Science,6,2,0,Business Analytics,1
+SYN15-0846,7.79,72.8,80.1,React,2,0,1,Business,0
+SYN15-0847,7.13,69.8,81.0,CSS,3,2,0,Mechanical,1
+SYN15-0848,7.45,68.7,77.9,JavaScript,2,1,2,Business Analytics,0
+SYN15-0849,8.44,63.8,75.1,Data Science,4,0,0,Information Technology,1
+SYN15-0850,6.35,65.0,58.2,C++,3,1,2,Business,0
+SYN15-0851,6.7,72.4,70.9,SQL,6,0,0,Business Analytics,1
+SYN15-0852,7.37,70.7,84.0,HTML,1,0,0,Business,0
+SYN15-0853,7.17,74.6,78.6,Java,2,1,0,Mechanical,0
+SYN15-0854,8.53,86.7,78.9,Java,5,0,0,Computer Science,1
+SYN15-0855,8.46,85.8,79.4,Java,3,1,1,Computer Science,1
+SYN15-0856,8.56,97.8,71.1,Cybersecurity,3,0,0,Electronics,1
+SYN15-0857,6.83,56.7,72.8,Data Science,0,0,0,Mechanical,0
+SYN15-0858,6.84,81.5,77.4,SQL,0,0,1,Computer Science,0
+SYN15-0859,7.06,53.9,69.9,Python,4,1,0,Electronics,1
+SYN15-0860,8.84,86.2,75.3,Cybersecurity,2,2,0,Information Technology,1
+SYN15-0861,6.3,70.9,80.9,JavaScript,2,0,1,Electronics,1
+SYN15-0862,6.32,71.1,66.8,JavaScript,3,2,0,Business Analytics,0
+SYN15-0863,6.5,82.7,68.8,React,2,0,0,Information Technology,0
+SYN15-0864,7.83,93.5,69.2,CSS,2,0,1,Mechanical,0
+SYN15-0865,9.48,81.5,68.5,SQL,4,3,1,Business Analytics,1
+SYN15-0866,9.89,87.8,88.0,Data Science,3,2,0,Business Analytics,1
+SYN15-0867,6.02,67.3,58.7,Data Science,1,0,0,Electronics,0
+SYN15-0868,8.12,81.1,79.6,React,6,1,0,Computer Science,1
+SYN15-0869,9.66,87.6,83.1,C++,6,3,0,Other,1
+SYN15-0870,6.84,71.4,77.1,HTML,5,1,0,Electronics,1
+SYN15-0871,5.91,62.4,60.3,SQL,1,0,2,Information Technology,0
+SYN15-0872,6.81,79.3,66.4,CSS,0,1,1,Mechanical,0
+SYN15-0873,7.51,64.7,77.8,Data Science,2,0,0,Other,1
+SYN15-0874,7.58,75.4,59.9,Data Science,1,1,0,Business Analytics,0
+SYN15-0875,5.45,53.1,63.9,Cybersecurity,3,0,0,Other,0
+SYN15-0876,6.93,53.9,62.5,JavaScript,4,0,1,Computer Science,0
+SYN15-0877,6.35,87.2,72.0,Java,5,0,0,Information Technology,1
+SYN15-0878,7.02,61.9,68.7,Data Science,2,0,0,Mechanical,1
+SYN15-0879,7.45,77.6,75.6,Cybersecurity,1,0,0,Other,0
+SYN15-0880,8.12,55.2,69.2,JavaScript,2,1,0,Business,1
+SYN15-0881,5.98,72.0,60.9,JavaScript,0,0,2,Mechanical,0
+SYN15-0882,5.44,52.7,53.8,CSS,2,3,1,Information Technology,0
+SYN15-0883,9.85,95.9,96.9,Python,3,3,1,Electronics,1
+SYN15-0884,8.64,87.5,93.6,Cybersecurity,5,2,0,Business Analytics,1
+SYN15-0885,8.35,86.5,73.1,Cybersecurity,1,0,1,Electronics,1
+SYN15-0886,7.56,74.6,66.7,Data Science,2,0,1,Other,0
+SYN15-0887,8.88,73.4,72.9,Data Science,2,2,0,Business,1
+SYN15-0888,5.71,70.0,35.4,HTML,0,1,1,Computer Science,0
+SYN15-0889,8.2,80.0,81.2,Cybersecurity,3,1,0,Business,1
+SYN15-0890,8.57,99.9,81.1,SQL,2,1,0,Computer Science,1
+SYN15-0891,8.41,99.9,79.6,Cybersecurity,4,1,1,Business,1
+SYN15-0892,8.32,63.5,73.7,HTML,2,1,0,Other,0
+SYN15-0893,6.87,75.7,72.8,SQL,3,1,4,Computer Science,0
+SYN15-0894,7.06,72.2,86.8,React,2,1,0,Business Analytics,1
+SYN15-0895,6.51,79.8,64.4,React,6,0,0,Information Technology,1
+SYN15-0896,4.89,47.4,49.4,CSS,5,2,1,Business Analytics,1
+SYN15-0897,4.36,53.3,66.1,Cybersecurity,4,2,3,Business,0
+SYN15-0898,4.67,63.2,67.5,C++,2,0,2,Electronics,0
+SYN15-0899,5.68,69.5,47.1,CSS,2,0,1,Mechanical,0
+SYN15-0900,5.76,67.4,62.0,JavaScript,2,0,1,Other,0
+SYN15-0901,9.5,82.9,91.2,Java,2,1,0,Computer Science,1
+SYN15-0902,8.02,86.3,86.0,Python,1,1,0,Business,0
+SYN15-0903,5.04,68.3,72.6,CSS,5,0,0,Business,0
+SYN15-0904,8.06,82.8,94.4,Python,5,3,0,Electronics,1
+SYN15-0905,6.42,67.5,56.3,Java,4,1,3,Other,1
+SYN15-0906,8.46,70.7,75.7,HTML,3,0,1,Information Technology,1
+SYN15-0907,6.88,89.2,56.4,Data Science,2,1,2,Information Technology,0
+SYN15-0908,5.68,59.6,56.8,JavaScript,1,0,2,Business,0
+SYN15-0909,5.88,65.4,46.8,Data Science,3,0,1,Computer Science,0
+SYN15-0910,8.99,77.8,84.6,Java,2,1,1,Information Technology,1
+SYN15-0911,7.88,75.9,91.4,JavaScript,0,0,2,Electronics,1
+SYN15-0912,7.92,75.5,80.6,JavaScript,3,1,1,Business Analytics,1
+SYN15-0913,8.04,94.1,64.3,C++,0,0,0,Information Technology,1
+SYN15-0914,8.64,62.8,70.1,Python,2,1,2,Computer Science,0
+SYN15-0915,6.82,67.0,56.8,CSS,4,1,1,Business Analytics,0
+SYN15-0916,7.59,86.9,81.7,C++,5,2,0,Computer Science,1
+SYN15-0917,7.47,66.6,63.3,Java,3,1,0,Business Analytics,1
+SYN15-0918,7.13,61.4,69.7,C++,0,0,0,Mechanical,0
+SYN15-0919,7.73,65.1,73.5,JavaScript,3,1,0,Computer Science,1
+SYN15-0920,4.71,53.6,57.8,Cybersecurity,2,1,2,Computer Science,0
+SYN15-0921,7.97,79.1,77.0,Cybersecurity,2,0,0,Electronics,0
+SYN15-0922,5.97,57.3,60.6,Java,1,0,3,Information Technology,0
+SYN15-0923,7.74,65.3,59.5,Data Science,0,1,1,Other,0
+SYN15-0924,8.28,69.9,77.8,JavaScript,2,0,0,Other,1
+SYN15-0925,9.96,96.7,99.9,HTML,5,1,0,Mechanical,1
+SYN15-0926,4.88,37.8,56.7,JavaScript,2,0,2,Mechanical,0
+SYN15-0927,8.51,89.9,72.5,Data Science,5,1,0,Computer Science,0
+SYN15-0928,8.15,69.5,60.7,Data Science,2,1,0,Electronics,1
+SYN15-0929,6.68,58.2,77.0,Java,2,0,2,Information Technology,0
+SYN15-0930,4.37,70.2,60.2,JavaScript,4,2,1,Other,0
+SYN15-0931,7.01,68.7,73.8,Data Science,3,1,0,Other,1
+SYN15-0932,6.73,64.5,61.8,Java,6,0,0,Business Analytics,1
+SYN15-0933,7.62,74.3,69.8,HTML,1,0,0,Information Technology,1
+SYN15-0934,6.03,76.2,57.2,HTML,3,0,1,Electronics,0
+SYN15-0935,7.33,74.9,69.3,JavaScript,1,1,0,Other,1
+SYN15-0936,9.13,72.6,63.3,Cybersecurity,4,2,0,Information Technology,1
+SYN15-0937,6.08,66.7,64.8,React,1,1,1,Mechanical,0
+SYN15-0938,6.46,70.2,70.1,React,6,1,2,Electronics,1
+SYN15-0939,7.44,57.3,66.1,Data Science,4,1,0,Electronics,1
+SYN15-0940,7.75,74.1,60.6,Data Science,3,0,0,Other,1
+SYN15-0941,6.66,72.3,67.3,C++,3,1,0,Mechanical,1
+SYN15-0942,5.65,73.2,73.3,React,3,2,1,Other,1
+SYN15-0943,7.58,70.3,64.6,React,2,0,0,Computer Science,0
+SYN15-0944,5.92,54.0,77.4,Java,1,0,2,Electronics,0
+SYN15-0945,7.7,83.6,77.8,Data Science,3,0,0,Other,1
+SYN15-0946,7.3,87.5,71.5,HTML,2,0,0,Other,0
+SYN15-0947,7.66,63.1,81.4,Java,2,0,0,Electronics,0
+SYN15-0948,6.73,78.3,78.8,JavaScript,4,1,1,Information Technology,1
+SYN15-0949,7.99,69.3,84.5,Python,1,0,0,Business Analytics,1
+SYN15-0950,7.13,63.3,63.3,CSS,3,2,0,Mechanical,1
+SYN15-0951,7.6,63.9,81.7,Data Science,2,0,2,Business,1
+SYN15-0952,6.08,72.5,83.7,Java,4,2,0,Electronics,1
+SYN15-0953,7.22,63.9,76.9,Python,3,1,1,Other,1
+SYN15-0954,4.34,51.8,61.0,Java,2,0,0,Electronics,0
+SYN15-0955,7.74,79.7,75.1,HTML,2,1,0,Other,0
+SYN15-0956,6.76,55.0,53.0,CSS,5,1,0,Electronics,1
+SYN15-0957,8.35,72.8,62.5,Python,4,0,0,Electronics,1
+SYN15-0958,7.83,76.5,73.7,Python,2,1,1,Electronics,1
+SYN15-0959,8.3,90.5,79.5,SQL,2,1,0,Other,1
+SYN15-0960,7.48,73.0,75.6,Data Science,5,0,0,Business,0
+SYN15-0961,8.54,85.0,74.9,C++,2,1,1,Other,0
+SYN15-0962,8.16,80.4,75.6,Data Science,0,0,0,Electronics,0
+SYN15-0963,7.77,57.6,85.3,CSS,2,0,0,Information Technology,1
+SYN15-0964,7.82,84.7,78.4,Cybersecurity,3,1,1,Business Analytics,1
+SYN15-0965,6.28,63.0,64.8,Java,7,2,1,Information Technology,1
+SYN15-0966,7.56,71.2,77.9,C++,1,0,0,Other,1
+SYN15-0967,7.1,73.5,56.6,HTML,4,1,1,Business,1
+SYN15-0968,7.71,92.7,81.0,Python,3,1,0,Business Analytics,1
+SYN15-0969,8.52,73.9,76.6,CSS,0,1,1,Information Technology,0
+SYN15-0970,8.53,84.2,97.1,JavaScript,4,1,0,Business Analytics,1
+SYN15-0971,5.57,74.5,61.5,HTML,1,1,1,Business Analytics,0
+SYN15-0972,7.6,79.4,73.3,JavaScript,1,0,1,Mechanical,0
+SYN15-0973,7.97,70.8,66.2,Java,0,2,1,Business,0
+SYN15-0974,7.53,61.5,71.5,CSS,3,0,2,Computer Science,1
+SYN15-0975,7.54,69.2,77.0,JavaScript,2,1,0,Mechanical,0
+SYN15-0976,8.79,64.1,70.5,HTML,1,3,0,Other,1
+SYN15-0977,7.13,65.8,47.9,Java,1,0,0,Information Technology,1
+SYN15-0978,8.91,66.5,90.9,HTML,3,1,0,Computer Science,1
+SYN15-0979,6.87,78.8,72.1,JavaScript,4,1,1,Mechanical,0
+SYN15-0980,6.87,76.4,61.5,JavaScript,3,1,0,Information Technology,0
+SYN15-0981,6.44,67.5,64.8,Python,3,1,1,Information Technology,0
+SYN15-0982,6.26,61.5,62.1,HTML,2,0,1,Business Analytics,0
+SYN15-0983,8.8,79.3,95.3,Python,2,2,0,Business Analytics,1
+SYN15-0984,6.16,71.3,68.6,C++,3,1,3,Other,0
+SYN15-0985,5.98,67.6,69.9,SQL,4,1,0,Business,1
+SYN15-0986,8.22,85.0,73.5,Cybersecurity,0,1,0,Business,1
+SYN15-0987,6.33,69.7,53.3,HTML,0,0,0,Other,0
+SYN15-0988,6.96,68.4,70.3,Cybersecurity,2,0,0,Business,1
+SYN15-0989,9.63,91.1,81.0,Python,2,0,0,Electronics,1
+SYN15-0990,6.75,73.6,64.0,CSS,2,0,1,Mechanical,0
+SYN15-0991,7.52,72.4,55.5,CSS,3,0,1,Business Analytics,1
+SYN15-0992,6.67,85.0,74.3,HTML,2,1,2,Business Analytics,0
+SYN15-0993,7.99,95.0,72.0,CSS,1,0,0,Electronics,0
+SYN15-0994,8.42,82.1,56.7,CSS,3,1,0,Other,1
+SYN15-0995,6.41,68.5,54.1,SQL,4,0,0,Mechanical,1
+SYN15-0996,7.31,81.6,67.8,Cybersecurity,2,0,0,Computer Science,1
+SYN15-0997,9.97,78.7,75.2,HTML,1,0,0,Computer Science,1
+SYN15-0998,6.03,78.1,57.9,CSS,0,1,0,Business,1
+SYN15-0999,5.61,61.3,54.0,CSS,5,2,2,Electronics,0
+SYN15-1000,6.77,65.3,68.6,Python,2,3,1,Electronics,1
+SYN15-1001,4.18,53.1,63.9,Data Science,7,3,1,Other,0
+SYN15-1002,8.15,79.4,76.0,HTML,1,0,1,Electronics,0
+SYN15-1003,8.4,73.5,85.7,CSS,4,0,0,Business Analytics,1
+SYN15-1004,10.0,72.6,81.4,Data Science,7,2,0,Information Technology,1
+SYN15-1005,8.8,81.7,84.2,HTML,3,1,2,Business,1
+SYN15-1006,7.48,84.8,87.3,HTML,2,1,2,Other,1
+SYN15-1007,7.4,70.7,82.7,Cybersecurity,0,0,2,Information Technology,0
+SYN15-1008,7.16,59.1,85.3,Data Science,5,2,0,Business Analytics,0
+SYN15-1009,6.64,63.8,68.1,CSS,2,1,1,Mechanical,0
+SYN15-1010,9.9,78.5,80.6,Python,2,2,0,Computer Science,1
+SYN15-1011,7.14,86.5,68.1,Cybersecurity,4,2,1,Information Technology,0
+SYN15-1012,7.24,68.5,65.7,CSS,4,1,1,Business Analytics,1
+SYN15-1013,5.79,61.8,60.5,Data Science,4,3,1,Business,0
+SYN15-1014,8.41,90.0,74.4,Cybersecurity,4,1,0,Other,1
+SYN15-1015,7.74,86.3,84.9,Python,6,2,0,Business,1
+SYN15-1016,8.21,85.0,83.6,C++,4,0,0,Mechanical,1
+SYN15-1017,4.89,85.3,56.6,Java,3,0,0,Other,0
+SYN15-1018,9.82,83.1,70.1,HTML,4,0,0,Computer Science,1
+SYN15-1019,6.21,53.3,80.2,Data Science,1,2,1,Business,1
+SYN15-1020,8.36,78.8,83.8,SQL,1,0,1,Electronics,1
+SYN15-1021,8.04,85.4,91.2,JavaScript,2,1,0,Other,1
+SYN15-1022,7.41,85.1,76.7,C++,4,0,0,Business,1
+SYN15-1023,5.13,75.1,66.1,Cybersecurity,3,0,0,Business,0
+SYN15-1024,6.75,57.4,61.7,React,1,1,2,Computer Science,0
+SYN15-1025,5.14,55.9,41.6,CSS,3,0,1,Electronics,0
+SYN15-1026,7.4,86.2,84.5,HTML,2,1,0,Computer Science,1
+SYN15-1027,9.01,84.5,76.6,JavaScript,2,2,0,Information Technology,0
+SYN15-1028,5.79,47.2,66.9,JavaScript,1,0,3,Computer Science,0
+SYN15-1029,6.51,58.7,65.4,CSS,3,0,1,Computer Science,0
+SYN15-1030,9.48,78.0,70.7,Cybersecurity,4,2,0,Other,1
+SYN15-1031,8.58,82.7,77.2,HTML,2,0,1,Other,1
+SYN15-1032,7.72,69.4,72.6,CSS,5,2,0,Business,1
+SYN15-1033,7.11,74.6,70.5,C++,1,0,1,Electronics,0
+SYN15-1034,7.71,99.9,75.2,Data Science,0,1,0,Information Technology,1
+SYN15-1035,8.71,95.0,93.9,React,3,1,0,Other,1
+SYN15-1036,7.84,69.0,72.1,C++,2,1,0,Business Analytics,1
+SYN15-1037,8.79,86.8,80.0,JavaScript,0,0,1,Other,0
+SYN15-1038,8.74,74.9,72.0,C++,6,1,0,Other,1
+SYN15-1039,6.52,63.0,64.4,HTML,3,2,2,Information Technology,0
+SYN15-1040,9.02,77.8,92.0,React,2,0,0,Business Analytics,0
+SYN15-1041,6.1,72.7,73.0,Python,0,1,0,Electronics,0
+SYN15-1042,9.58,94.5,92.9,Data Science,1,1,0,Other,1
+SYN15-1043,5.56,52.8,64.1,Data Science,2,1,0,Information Technology,0
+SYN15-1044,5.5,64.8,55.1,HTML,0,0,1,Business,0
+SYN15-1045,6.94,54.8,69.8,HTML,1,1,0,Electronics,0
+SYN15-1046,7.14,76.8,63.2,SQL,1,0,2,Electronics,0
+SYN15-1047,7.69,80.7,67.5,JavaScript,3,2,0,Computer Science,1
+SYN15-1048,7.74,87.4,77.3,HTML,3,0,0,Mechanical,0
+SYN15-1049,6.6,68.7,52.1,Data Science,5,3,1,Electronics,1
+SYN15-1050,6.67,85.7,50.2,SQL,0,1,1,Business Analytics,0
+SYN15-1051,4.0,50.5,36.2,Cybersecurity,1,1,4,Information Technology,0
+SYN15-1052,6.34,65.8,56.4,Python,1,0,3,Business,0
+SYN15-1053,10.0,90.2,99.9,Cybersecurity,4,2,1,Business,1
+SYN15-1054,6.98,48.0,70.8,React,3,0,0,Business Analytics,0
+SYN15-1055,7.47,78.7,73.5,HTML,5,0,0,Other,1
+SYN15-1056,6.6,74.8,69.7,C++,5,2,2,Business,1
+SYN15-1057,6.01,64.8,67.1,Python,0,1,3,Computer Science,0
+SYN15-1058,5.73,71.2,59.6,SQL,0,0,0,Business Analytics,0
+SYN15-1059,7.33,82.5,65.8,JavaScript,1,0,1,Other,0
+SYN15-1060,7.35,56.8,66.6,Data Science,5,1,1,Business Analytics,1
+SYN15-1061,6.34,69.7,80.5,React,1,2,2,Electronics,1
+SYN15-1062,6.6,58.8,61.0,Python,6,0,1,Computer Science,0
+SYN15-1063,4.01,47.0,46.4,HTML,2,0,1,Computer Science,0
+SYN15-1064,8.27,57.3,79.1,Data Science,2,0,0,Electronics,0
+SYN15-1065,5.86,53.0,62.8,Python,4,2,0,Computer Science,1
+SYN15-1066,7.22,66.3,74.2,Data Science,5,2,0,Other,1
+SYN15-1067,5.21,52.9,55.0,SQL,3,2,1,Business Analytics,1
+SYN15-1068,9.09,66.3,77.3,CSS,4,1,0,Mechanical,1
+SYN15-1069,8.16,63.6,64.7,JavaScript,3,1,0,Information Technology,1
+SYN15-1070,5.64,77.7,45.9,JavaScript,0,1,0,Other,0
+SYN15-1071,8.49,78.4,71.8,Java,0,0,0,Other,1
+SYN15-1072,7.1,60.5,64.8,Cybersecurity,3,0,1,Computer Science,0
+SYN15-1073,5.67,65.9,57.1,Java,2,0,1,Electronics,0
+SYN15-1074,7.02,88.3,87.6,React,2,1,0,Business Analytics,1
+SYN15-1075,6.61,65.9,61.5,React,2,0,1,Other,0
+SYN15-1076,7.42,68.5,83.1,Java,0,0,1,Information Technology,0
+SYN15-1077,8.29,85.6,85.0,Python,2,1,0,Mechanical,1
+SYN15-1078,7.26,74.7,73.0,Java,1,0,1,Business,0
+SYN15-1079,6.0,70.5,65.7,JavaScript,0,1,1,Information Technology,0
+SYN15-1080,10.0,95.7,86.6,Data Science,2,2,0,Mechanical,1
+SYN15-1081,7.84,74.7,82.9,Python,3,0,0,Information Technology,1
+SYN15-1082,5.57,74.2,71.3,Python,2,0,2,Information Technology,0
+SYN15-1083,7.21,58.0,70.5,JavaScript,1,0,0,Business,1
+SYN15-1084,7.67,86.7,70.7,Python,4,0,1,Business,1
+SYN15-1085,8.01,71.3,86.0,Cybersecurity,4,1,0,Other,1
+SYN15-1086,8.6,68.3,76.3,Cybersecurity,0,0,1,Information Technology,0
+SYN15-1087,6.31,51.8,58.9,Cybersecurity,6,0,0,Other,0
+SYN15-1088,7.88,76.8,66.7,Data Science,1,0,1,Other,0
+SYN15-1089,7.64,69.7,79.6,Python,3,1,1,Business Analytics,1
+SYN15-1090,7.97,59.7,86.1,CSS,6,1,1,Other,1
+SYN15-1091,4.78,66.1,45.6,HTML,4,0,0,Business,0
+SYN15-1092,5.89,76.4,66.0,JavaScript,5,2,0,Business,1
+SYN15-1093,6.43,67.2,65.2,CSS,0,1,1,Other,0
+SYN15-1094,6.79,53.9,49.4,CSS,3,0,0,Electronics,0
+SYN15-1095,6.31,70.2,74.8,Python,1,3,0,Electronics,1
+SYN15-1096,4.53,81.7,58.1,Cybersecurity,1,0,3,Information Technology,0
+SYN15-1097,6.05,75.7,47.7,Java,4,0,0,Business,1
+SYN15-1098,4.75,69.5,65.6,CSS,3,2,2,Information Technology,0
+SYN15-1099,8.19,78.5,75.0,JavaScript,0,0,0,Information Technology,0
+SYN15-1100,6.89,76.2,65.8,React,5,2,1,Mechanical,1
+SYN15-1101,7.42,71.9,54.4,HTML,2,2,1,Electronics,0
+SYN15-1102,7.3,76.8,60.5,Python,3,0,0,Information Technology,1
+SYN15-1103,5.19,71.4,62.2,CSS,3,0,1,Information Technology,0
+SYN15-1104,5.59,84.0,54.6,Python,1,0,0,Electronics,0
+SYN15-1105,8.2,78.7,72.4,SQL,0,1,0,Business Analytics,1
+SYN15-1106,7.6,91.0,83.4,React,4,1,0,Other,1
+SYN15-1107,5.84,59.9,51.4,JavaScript,3,1,1,Mechanical,0
+SYN15-1108,6.56,48.3,67.8,HTML,1,0,2,Information Technology,0
+SYN15-1109,6.11,67.4,62.0,CSS,6,2,0,Other,1
+SYN15-1110,5.78,44.8,54.5,CSS,6,2,0,Business,1
+SYN15-1111,10.0,77.8,90.1,C++,2,1,0,Other,1
+SYN15-1112,5.2,46.4,55.0,SQL,3,1,1,Electronics,0
+SYN15-1113,9.1,89.4,78.7,React,5,2,0,Computer Science,1
+SYN15-1114,4.59,61.6,53.4,React,0,0,1,Business Analytics,0
+SYN15-1115,7.16,69.9,62.3,JavaScript,4,1,1,Business,1
+SYN15-1116,7.68,88.8,82.8,SQL,5,1,0,Mechanical,1
+SYN15-1117,6.42,63.3,68.0,React,2,0,1,Electronics,0
+SYN15-1118,8.37,88.7,69.8,Java,3,1,0,Business Analytics,1
+SYN15-1119,10.0,82.4,89.5,Data Science,5,1,1,Computer Science,1
+SYN15-1120,7.41,88.9,82.3,Cybersecurity,0,1,1,Mechanical,0
+SYN15-1121,5.8,74.9,87.4,Data Science,2,0,0,Information Technology,0
+SYN15-1122,5.57,77.3,80.0,SQL,5,2,1,Business Analytics,1
+SYN15-1123,6.4,59.4,70.3,JavaScript,3,1,2,Electronics,0
+SYN15-1124,5.8,64.3,84.6,HTML,4,2,0,Other,1
+SYN15-1125,8.39,79.3,67.2,JavaScript,3,2,2,Business Analytics,1
+SYN15-1126,5.7,63.0,67.0,Python,0,0,1,Business,1
+SYN15-1127,6.03,70.3,59.7,Cybersecurity,0,0,2,Business Analytics,0
+SYN15-1128,7.96,77.2,78.1,React,1,1,0,Electronics,1
+SYN15-1129,7.92,81.9,61.0,Java,4,0,2,Other,0
+SYN15-1130,6.65,68.7,77.0,CSS,2,0,1,Information Technology,0
+SYN15-1131,8.05,76.0,79.9,Cybersecurity,4,1,0,Information Technology,1
+SYN15-1132,5.75,56.4,61.8,CSS,5,1,1,Computer Science,0
+SYN15-1133,8.21,74.7,86.0,React,6,2,0,Electronics,1
+SYN15-1134,4.22,47.3,51.7,Data Science,0,0,1,Business,0
+SYN15-1135,8.06,80.3,75.2,Data Science,2,1,0,Mechanical,1
+SYN15-1136,6.74,67.8,74.8,C++,0,1,0,Business Analytics,0
+SYN15-1137,7.87,81.5,73.5,Data Science,1,2,0,Mechanical,1
+SYN15-1138,5.16,68.2,60.5,React,0,0,1,Business,0
+SYN15-1139,7.9,78.3,72.1,SQL,3,0,1,Mechanical,0
+SYN15-1140,8.11,73.1,90.4,Cybersecurity,5,2,0,Business Analytics,1
+SYN15-1141,8.16,93.3,88.3,C++,1,0,0,Business Analytics,1
+SYN15-1142,5.93,79.2,60.5,Cybersecurity,4,0,0,Electronics,1
+SYN15-1143,6.76,50.8,67.5,React,4,0,0,Business,0
+SYN15-1144,5.31,50.0,56.7,Java,2,0,1,Computer Science,0
+SYN15-1145,7.54,71.9,60.4,Data Science,1,1,0,Computer Science,1
+SYN15-1146,7.11,87.2,80.2,C++,4,2,0,Mechanical,1
+SYN15-1147,8.14,81.5,64.5,HTML,3,2,1,Mechanical,1
+SYN15-1148,6.67,74.1,64.1,Java,6,2,0,Mechanical,1
+SYN15-1149,5.27,52.8,47.1,CSS,2,1,4,Business,0
+SYN15-1150,9.54,99.9,94.3,Java,1,1,0,Electronics,1
+SYN15-1151,7.88,97.1,80.5,Cybersecurity,5,2,0,Mechanical,1
+SYN15-1152,6.14,64.1,72.6,React,6,3,0,Mechanical,1
+SYN15-1153,6.18,59.7,47.7,JavaScript,2,2,2,Computer Science,0
+SYN15-1154,6.44,81.1,77.1,C++,0,1,0,Business Analytics,0
+SYN15-1155,5.45,58.7,57.8,C++,2,1,0,Mechanical,0
+SYN15-1156,9.05,80.4,80.2,CSS,4,0,0,Business Analytics,1
+SYN15-1157,7.92,79.5,75.5,C++,4,0,0,Electronics,1
+SYN15-1158,8.11,70.5,72.0,React,2,2,0,Electronics,1
+SYN15-1159,7.54,91.6,71.1,C++,2,2,0,Electronics,1
+SYN15-1160,6.95,50.8,79.2,CSS,1,0,2,Mechanical,0
+SYN15-1161,8.27,89.0,66.4,JavaScript,4,2,1,Mechanical,1
+SYN15-1162,8.36,69.4,91.9,React,0,0,0,Electronics,0
+SYN15-1163,6.86,59.8,81.0,Cybersecurity,2,1,0,Computer Science,1
+SYN15-1164,8.01,79.6,74.8,HTML,2,0,0,Computer Science,1
+SYN15-1165,7.36,85.8,64.8,C++,6,2,0,Mechanical,1
+SYN15-1166,8.12,82.8,81.6,Python,1,0,0,Business Analytics,0
+SYN15-1167,5.65,67.5,60.8,Data Science,4,1,0,Information Technology,0
+SYN15-1168,8.46,88.3,70.4,Java,3,2,0,Information Technology,1
+SYN15-1169,7.85,72.6,77.9,HTML,3,1,0,Business Analytics,0
+SYN15-1170,4.88,51.3,57.8,Python,3,1,3,Information Technology,1
+SYN15-1171,8.52,89.9,85.6,C++,1,1,0,Electronics,1
+SYN15-1172,6.57,57.4,58.9,SQL,3,2,4,Other,0
+SYN15-1173,5.85,61.5,72.9,Cybersecurity,0,1,2,Computer Science,0
+SYN15-1174,9.2,96.5,89.8,Data Science,2,0,0,Other,0
+SYN15-1175,6.88,49.0,64.5,Python,2,0,0,Information Technology,1
+SYN15-1176,9.3,75.0,84.7,SQL,4,2,1,Information Technology,1
+SYN15-1177,6.07,68.4,75.1,JavaScript,5,2,1,Business,1
+SYN15-1178,8.27,99.9,70.3,CSS,6,1,0,Other,1
+SYN15-1179,5.52,72.8,55.5,C++,2,0,2,Mechanical,0
+SYN15-1180,7.13,66.2,60.7,C++,1,2,0,Electronics,1
+SYN15-1181,8.81,78.3,83.9,Python,4,0,0,Information Technology,1
+SYN15-1182,5.97,63.7,55.8,CSS,0,1,2,Computer Science,0
+SYN15-1183,6.37,58.3,56.1,React,2,1,0,Computer Science,1
+SYN15-1184,6.66,60.2,60.8,Python,3,1,0,Electronics,0
+SYN15-1185,6.7,67.3,58.8,C++,2,1,0,Mechanical,1
+SYN15-1186,6.36,47.4,53.7,Data Science,0,1,0,Computer Science,0
+SYN15-1187,6.36,53.1,68.8,JavaScript,1,2,0,Mechanical,0
+SYN15-1188,8.28,99.2,96.5,CSS,6,2,0,Mechanical,1
+SYN15-1189,7.39,83.0,83.0,C++,0,2,2,Mechanical,0
+SYN15-1190,9.17,91.3,77.9,SQL,3,1,0,Mechanical,1
+SYN15-1191,6.68,79.0,71.3,CSS,2,1,1,Other,0
+SYN15-1192,5.53,61.4,52.0,C++,0,0,1,Mechanical,0
+SYN15-1193,7.19,40.2,61.8,Data Science,2,0,2,Business,0
+SYN15-1194,6.24,70.8,58.1,JavaScript,2,1,0,Business,1
+SYN15-1195,5.7,74.7,75.1,React,2,1,1,Mechanical,0
+SYN15-1196,6.93,64.0,73.3,HTML,4,0,0,Electronics,1
+SYN15-1197,8.29,76.4,74.5,Java,2,1,1,Business Analytics,1
+SYN15-1198,8.31,77.3,80.2,Java,6,3,0,Business Analytics,1
+SYN15-1199,8.42,88.8,83.5,Python,5,0,0,Information Technology,1
+SYN15-1200,8.84,62.5,81.7,CSS,2,0,0,Electronics,1
+SYN15-1201,7.96,82.9,67.2,Cybersecurity,3,2,1,Business Analytics,1
+SYN15-1202,7.2,74.4,59.1,HTML,2,1,0,Information Technology,0
+SYN15-1203,6.29,75.6,86.4,HTML,0,2,2,Mechanical,0
+SYN15-1204,5.22,70.5,47.4,Java,1,0,1,Business Analytics,0
+SYN15-1205,6.33,62.5,81.0,HTML,1,2,1,Business Analytics,1
+SYN15-1206,7.96,81.6,73.9,CSS,1,1,0,Other,0
+SYN15-1207,7.82,87.2,69.7,SQL,2,1,1,Business Analytics,0
+SYN15-1208,4.85,69.2,75.7,HTML,6,3,0,Information Technology,1
+SYN15-1209,6.48,86.3,63.5,Python,1,0,0,Business Analytics,0
+SYN15-1210,8.07,83.3,88.6,Data Science,1,0,1,Business,0
+SYN15-1211,7.57,78.8,70.0,SQL,4,1,0,Electronics,1
+SYN15-1212,6.65,75.2,78.6,Data Science,1,0,0,Business Analytics,0
+SYN15-1213,8.11,60.6,68.5,JavaScript,3,0,0,Electronics,1
+SYN15-1214,7.52,75.7,77.3,Java,4,0,0,Business Analytics,1
+SYN15-1215,6.54,59.7,75.2,Cybersecurity,2,0,1,Computer Science,0
+SYN15-1216,7.94,69.3,53.9,Cybersecurity,1,2,0,Electronics,1
+SYN15-1217,7.64,70.2,73.2,Python,1,0,1,Electronics,0
+SYN15-1218,5.15,59.5,45.5,SQL,0,1,3,Other,0
+SYN15-1219,7.18,94.3,73.4,Python,4,1,2,Business Analytics,0
+SYN15-1220,9.49,82.3,94.6,C++,4,2,0,Electronics,1
+SYN15-1221,8.48,77.6,62.9,Cybersecurity,2,0,0,Business,1
+SYN15-1222,8.81,73.9,79.8,Python,3,0,0,Business Analytics,1
+SYN15-1223,7.76,62.3,66.0,Java,1,0,0,Other,0
+SYN15-1224,7.51,69.4,67.2,C++,3,1,0,Business Analytics,0
+SYN15-1225,7.06,71.6,66.5,JavaScript,3,0,0,Other,0
+SYN15-1226,5.19,64.5,57.2,Data Science,3,1,1,Business,0
+SYN15-1227,8.24,73.4,86.0,JavaScript,4,1,0,Electronics,1
+SYN15-1228,9.41,71.5,86.6,JavaScript,2,0,0,Information Technology,1
+SYN15-1229,6.23,50.6,59.6,C++,2,0,1,Mechanical,0
+SYN15-1230,5.61,70.5,65.4,Data Science,4,0,0,Business,0
+SYN15-1231,5.51,68.0,56.3,Python,3,1,0,Mechanical,0
+SYN15-1232,7.7,68.3,81.0,CSS,2,2,0,Electronics,0
+SYN15-1233,9.71,91.7,89.8,Java,1,1,1,Business,1
+SYN15-1234,10.0,99.9,85.4,Java,4,1,0,Computer Science,1
+SYN15-1235,7.37,79.6,91.6,SQL,7,1,0,Business,1
+SYN15-1236,5.99,66.0,77.6,Python,2,0,1,Electronics,0
+SYN15-1237,6.38,47.3,60.7,Java,3,1,0,Mechanical,0
+SYN15-1238,6.27,72.5,71.9,JavaScript,4,1,0,Electronics,1
+SYN15-1239,5.94,53.1,62.4,JavaScript,5,0,0,Computer Science,0
+SYN15-1240,8.74,66.8,85.4,C++,2,1,0,Electronics,1
+SYN15-1241,6.82,53.6,83.2,React,4,0,0,Computer Science,1
+SYN15-1242,6.72,70.7,60.5,SQL,1,0,2,Mechanical,0
+SYN15-1243,8.55,87.2,80.9,Python,1,0,0,Business,1
+SYN15-1244,5.82,74.5,55.8,React,2,1,0,Electronics,0
+SYN15-1245,8.12,82.2,82.6,Data Science,1,0,0,Other,1
+SYN15-1246,7.17,72.9,60.8,Cybersecurity,0,0,0,Business,0
+SYN15-1247,7.85,80.6,83.2,Data Science,0,0,1,Computer Science,0
+SYN15-1248,7.06,76.9,61.5,C++,3,0,2,Information Technology,0
+SYN15-1249,8.63,85.5,90.7,Python,1,0,0,Business Analytics,1
+SYN15-1250,8.77,83.2,69.3,Cybersecurity,5,0,0,Computer Science,1
+SYN15-1251,7.17,99.9,81.1,CSS,3,1,0,Business,1
+SYN15-1252,10.0,90.8,85.6,SQL,5,2,0,Business,1
+SYN15-1253,7.8,80.8,82.3,Data Science,0,0,2,Electronics,0
+SYN15-1254,7.68,87.9,67.4,SQL,2,0,0,Electronics,1
+SYN15-1255,4.0,63.8,49.1,C++,1,0,3,Business,0
+SYN15-1256,7.55,61.6,70.3,CSS,2,2,0,Business,1
+SYN15-1257,6.11,60.1,52.2,Data Science,1,0,1,Other,0
+SYN15-1258,7.72,58.3,64.7,Java,3,1,1,Business Analytics,1
+SYN15-1259,6.65,83.2,87.7,Cybersecurity,4,1,0,Mechanical,1
+SYN15-1260,4.65,69.3,37.0,Data Science,3,0,2,Business Analytics,0
+SYN15-1261,6.81,66.3,64.5,Java,3,0,0,Information Technology,0
+SYN15-1262,6.32,61.2,59.6,C++,3,2,2,Electronics,0
+SYN15-1263,6.28,60.4,52.2,Data Science,2,0,1,Computer Science,0
+SYN15-1264,7.83,87.4,67.7,Cybersecurity,3,0,0,Business,1
+SYN15-1265,7.04,82.1,57.7,SQL,1,0,0,Electronics,0
+SYN15-1266,7.67,71.0,78.2,C++,2,3,1,Computer Science,1
+SYN15-1267,6.24,60.1,67.1,Python,0,1,1,Computer Science,0
+SYN15-1268,5.72,68.3,70.5,JavaScript,1,1,0,Business Analytics,1
+SYN15-1269,4.98,55.9,54.4,Python,3,0,2,Business,0
+SYN15-1270,7.23,72.5,66.9,HTML,3,1,0,Computer Science,1
+SYN15-1271,5.49,66.0,71.4,CSS,1,0,2,Other,0
+SYN15-1272,8.85,78.3,79.5,CSS,1,1,0,Mechanical,1
+SYN15-1273,8.59,97.6,84.1,HTML,0,1,0,Business Analytics,1
+SYN15-1274,6.95,70.2,65.2,SQL,1,0,2,Business Analytics,0
+SYN15-1275,7.34,86.0,83.3,JavaScript,0,2,0,Electronics,1
+SYN15-1276,5.12,65.9,59.2,HTML,2,1,2,Electronics,0
+SYN15-1277,7.71,87.9,93.6,Cybersecurity,5,2,0,Electronics,1
+SYN15-1278,7.57,83.3,78.5,CSS,3,0,0,Business Analytics,1
+SYN15-1279,7.2,83.8,64.9,JavaScript,2,1,0,Electronics,0
+SYN15-1280,4.73,48.5,52.6,Python,2,0,1,Other,0
+SYN15-1281,9.43,78.3,80.9,C++,6,2,0,Information Technology,1
+SYN15-1282,7.38,70.3,69.0,CSS,4,0,0,Information Technology,1
+SYN15-1283,7.01,56.3,67.1,Python,3,0,0,Electronics,1
+SYN15-1284,7.98,84.2,78.5,Java,3,0,0,Business,0
+SYN15-1285,5.63,60.4,55.2,Java,2,0,0,Business Analytics,0
+SYN15-1286,5.05,55.5,35.0,Data Science,2,0,4,Business Analytics,0
+SYN15-1287,7.92,85.1,72.8,Data Science,2,1,0,Business,1
+SYN15-1288,8.11,81.5,72.3,Data Science,7,1,0,Business Analytics,1
+SYN15-1289,7.68,74.5,57.2,C++,1,1,3,Electronics,1
+SYN15-1290,7.1,67.4,60.4,HTML,5,2,0,Mechanical,1
+SYN15-1291,7.25,80.3,76.7,C++,2,2,1,Other,1
+SYN15-1292,7.82,84.3,74.1,CSS,0,0,0,Electronics,0
+SYN15-1293,9.22,96.4,99.9,Python,1,2,0,Business Analytics,1
+SYN15-1294,5.86,64.1,72.0,CSS,2,0,0,Information Technology,0
+SYN15-1295,5.77,55.0,62.7,Python,6,2,0,Business,1
+SYN15-1296,4.58,58.5,66.4,Java,4,1,1,Information Technology,0
+SYN15-1297,6.55,57.2,60.1,React,4,1,1,Other,1
+SYN15-1298,7.77,72.5,75.8,HTML,2,2,0,Business Analytics,1
+SYN15-1299,7.72,87.0,84.0,Python,1,1,0,Mechanical,1
+SYN15-1300,7.12,61.8,65.0,JavaScript,1,0,1,Business,0
+SYN15-1301,7.01,64.7,59.0,React,1,0,0,Computer Science,0
+SYN15-1302,9.2,67.9,94.1,Data Science,1,1,0,Mechanical,1
+SYN15-1303,5.93,59.6,53.6,CSS,4,1,0,Computer Science,0
+SYN15-1304,7.99,70.5,80.9,CSS,5,2,0,Business Analytics,1
+SYN15-1305,6.64,66.2,69.3,Cybersecurity,0,0,2,Electronics,1
+SYN15-1306,6.01,51.8,51.5,CSS,0,0,0,Information Technology,0
+SYN15-1307,8.07,79.0,80.7,Data Science,0,0,1,Electronics,1
+SYN15-1308,5.88,59.2,44.2,Java,3,1,4,Electronics,0
+SYN15-1309,7.76,53.5,79.9,Data Science,4,1,0,Business Analytics,1
+SYN15-1310,6.74,64.4,82.1,Java,3,1,2,Mechanical,0
+SYN15-1311,8.73,83.7,85.1,Data Science,4,0,0,Business Analytics,1
+SYN15-1312,8.11,66.3,83.7,SQL,4,2,0,Electronics,1
+SYN15-1313,7.46,72.2,80.9,HTML,0,0,2,Information Technology,0
+SYN15-1314,6.99,61.9,72.5,Data Science,2,0,1,Mechanical,1
+SYN15-1315,7.19,72.7,78.1,Python,3,0,0,Computer Science,0
+SYN15-1316,9.71,80.5,86.6,React,2,2,0,Other,1
+SYN15-1317,7.88,79.6,84.0,HTML,2,1,0,Information Technology,1
+SYN15-1318,9.8,94.8,85.2,Python,3,2,0,Computer Science,1
+SYN15-1319,4.0,46.4,47.0,Cybersecurity,0,1,6,Other,0
+SYN15-1320,4.31,58.3,49.6,Java,0,0,2,Electronics,0
+SYN15-1321,7.02,73.8,78.8,Cybersecurity,1,0,1,Information Technology,0
+SYN15-1322,5.6,65.0,47.3,Data Science,2,0,1,Business Analytics,0
+SYN15-1323,6.27,55.5,66.8,C++,0,0,0,Computer Science,0
+SYN15-1324,8.41,73.5,61.5,Cybersecurity,4,0,1,Business Analytics,0
+SYN15-1325,8.09,82.6,81.1,Java,3,0,1,Other,1
+SYN15-1326,7.95,67.6,81.0,JavaScript,5,1,0,Mechanical,1
+SYN15-1327,9.27,69.6,88.1,Java,3,0,0,Mechanical,1
+SYN15-1328,4.62,55.9,39.4,C++,2,0,2,Mechanical,0
+SYN15-1329,9.9,61.5,97.7,SQL,2,1,1,Other,1
+SYN15-1330,5.6,57.8,68.2,HTML,3,1,2,Information Technology,0
+SYN15-1331,5.57,73.8,62.2,CSS,0,1,2,Computer Science,0
+SYN15-1332,5.41,47.5,59.5,HTML,2,0,1,Business Analytics,0
+SYN15-1333,9.37,79.3,98.1,Java,3,1,0,Computer Science,1
+SYN15-1334,7.7,71.6,72.3,Python,3,2,1,Information Technology,1
+SYN15-1335,9.44,76.5,85.3,CSS,2,1,0,Business,1
+SYN15-1336,6.82,79.0,65.7,HTML,4,2,1,Mechanical,1
+SYN15-1337,9.69,99.8,77.9,React,1,1,0,Other,1
+SYN15-1338,6.56,68.7,75.1,Cybersecurity,4,3,0,Business Analytics,1
+SYN15-1339,7.36,73.2,66.1,CSS,3,1,0,Business,1
+SYN15-1340,7.3,63.0,60.0,CSS,0,1,0,Other,1
+SYN15-1341,5.48,67.4,75.4,CSS,2,2,1,Other,0
+SYN15-1342,8.36,86.1,69.6,CSS,4,1,0,Computer Science,1
+SYN15-1343,5.61,66.4,66.6,C++,2,1,1,Computer Science,1
+SYN15-1344,6.36,76.5,54.0,Python,1,1,1,Business Analytics,0
+SYN15-1345,7.2,84.0,67.9,Data Science,0,1,0,Business,1
+SYN15-1346,7.3,64.8,77.7,JavaScript,2,1,2,Computer Science,0
+SYN15-1347,10.0,99.9,88.8,JavaScript,2,0,1,Information Technology,1
+SYN15-1348,8.27,99.7,78.8,Python,4,1,0,Mechanical,1
+SYN15-1349,7.43,83.1,61.8,JavaScript,5,2,0,Information Technology,1
+SYN15-1350,8.08,78.8,80.3,C++,2,0,0,Business,1
+SYN15-1351,8.9,94.1,84.9,React,1,0,0,Business,1
+SYN15-1352,5.29,50.8,63.8,Cybersecurity,1,0,1,Mechanical,0
+SYN15-1353,6.67,74.6,43.5,Cybersecurity,2,0,0,Information Technology,1
+SYN15-1354,6.62,59.5,53.2,Data Science,2,0,0,Mechanical,0
+SYN15-1355,7.98,73.7,78.2,SQL,2,0,0,Mechanical,1
+SYN15-1356,9.94,92.9,91.3,Data Science,8,2,0,Business Analytics,1
+SYN15-1357,8.48,73.4,74.6,SQL,5,1,1,Information Technology,1
+SYN15-1358,6.25,65.7,74.2,Cybersecurity,2,1,0,Business,0
+SYN15-1359,8.83,81.0,74.1,JavaScript,5,3,0,Other,1
+SYN15-1360,7.43,82.8,67.8,SQL,4,1,0,Other,0
+SYN15-1361,4.05,42.2,72.5,C++,3,0,2,Business,0
+SYN15-1362,8.13,79.0,71.2,Java,0,0,0,Other,0
+SYN15-1363,10.0,93.6,99.8,JavaScript,0,0,0,Business,1
+SYN15-1364,8.67,88.2,84.2,HTML,4,0,0,Other,1
+SYN15-1365,7.34,79.1,67.4,Cybersecurity,2,0,0,Business Analytics,1
+SYN15-1366,8.51,65.4,63.7,JavaScript,3,3,0,Electronics,1
+SYN15-1367,6.42,65.6,80.5,Cybersecurity,3,0,1,Computer Science,0
+SYN15-1368,7.09,75.0,69.5,React,2,1,0,Business,1
+SYN15-1369,8.22,69.7,63.9,Java,2,1,0,Electronics,1
+SYN15-1370,8.86,86.1,81.4,CSS,4,1,0,Electronics,1
+SYN15-1371,6.34,68.4,71.4,Data Science,5,2,0,Business Analytics,1
+SYN15-1372,9.01,91.4,91.7,CSS,0,1,0,Mechanical,1
+SYN15-1373,7.13,69.2,69.1,SQL,2,0,0,Business,0
+SYN15-1374,6.07,59.5,54.8,React,2,0,2,Computer Science,0
+SYN15-1375,5.47,73.2,54.2,CSS,0,0,2,Other,0
+SYN15-1376,8.3,80.0,82.8,Python,5,2,0,Mechanical,1
+SYN15-1377,8.94,72.2,93.7,CSS,0,0,0,Business,1
+SYN15-1378,7.74,50.5,69.1,Cybersecurity,5,3,2,Business Analytics,1
+SYN15-1379,6.54,61.2,73.7,JavaScript,2,3,0,Computer Science,0
+SYN15-1380,8.24,83.0,92.3,HTML,4,1,1,Electronics,1
+SYN15-1381,6.42,69.4,86.7,Java,4,1,0,Information Technology,0
+SYN15-1382,6.79,70.5,61.5,React,1,0,0,Electronics,0
+SYN15-1383,6.86,60.2,70.7,JavaScript,1,0,0,Information Technology,0
+SYN15-1384,5.66,65.5,65.2,C++,1,0,0,Business,0
+SYN15-1385,7.57,62.0,63.4,Data Science,1,2,0,Information Technology,1
+SYN15-1386,8.57,65.3,73.1,JavaScript,1,2,0,Business,1
+SYN15-1387,7.49,77.6,61.5,C++,2,1,0,Business Analytics,0
+SYN15-1388,6.96,64.0,74.8,React,1,1,0,Information Technology,1
+SYN15-1389,5.02,54.5,42.8,React,2,0,1,Information Technology,0
+SYN15-1390,6.69,79.5,66.3,HTML,2,0,0,Electronics,0
+SYN15-1391,8.7,75.7,82.9,React,5,1,0,Mechanical,1
+SYN15-1392,9.87,95.1,85.9,HTML,2,1,1,Business,0
+SYN15-1393,7.48,65.2,77.0,React,6,1,0,Electronics,1
+SYN15-1394,8.22,62.4,83.1,Data Science,1,0,1,Mechanical,1
+SYN15-1395,4.81,65.7,57.8,Cybersecurity,3,1,0,Information Technology,0
+SYN15-1396,6.16,64.8,49.8,HTML,0,0,2,Electronics,0
+SYN15-1397,7.14,63.4,74.9,CSS,3,2,0,Computer Science,1
+SYN15-1398,6.97,87.1,64.6,CSS,6,1,0,Computer Science,0
+SYN15-1399,6.58,55.6,55.1,Cybersecurity,6,2,0,Electronics,1
+SYN15-1400,8.88,72.8,58.9,SQL,3,2,2,Electronics,1
+SYN15-1401,5.78,58.6,58.3,React,1,0,0,Business,0
+SYN15-1402,5.98,55.1,47.8,C++,0,0,1,Mechanical,0
+SYN15-1403,7.43,78.1,57.0,SQL,0,0,1,Mechanical,0
+SYN15-1404,6.11,76.9,70.8,CSS,2,0,0,Electronics,0
+SYN15-1405,5.9,69.4,74.1,Java,4,1,0,Computer Science,1
+SYN15-1406,6.76,74.1,72.3,C++,2,3,1,Other,0
+SYN15-1407,7.19,86.1,61.0,Java,4,1,2,Mechanical,0
+SYN15-1408,6.05,71.5,64.9,HTML,2,0,1,Information Technology,1
+SYN15-1409,4.43,39.6,47.9,Cybersecurity,1,1,2,Information Technology,0
+SYN15-1410,8.15,77.5,66.4,Data Science,2,1,1,Information Technology,1
+SYN15-1411,6.07,72.8,65.8,Cybersecurity,2,1,1,Business Analytics,1
+SYN15-1412,5.63,73.9,66.1,Cybersecurity,1,0,0,Mechanical,0
+SYN15-1413,6.15,59.8,50.1,React,1,0,2,Mechanical,0
+SYN15-1414,6.6,68.1,74.5,Data Science,2,0,0,Business Analytics,0
+SYN15-1415,6.72,78.9,76.3,CSS,5,2,0,Information Technology,1
+SYN15-1416,6.84,67.5,73.1,Python,1,1,1,Business Analytics,0
+SYN15-1417,7.9,65.8,74.8,React,0,0,1,Electronics,0
+SYN15-1418,6.09,63.9,71.2,JavaScript,3,1,3,Other,1
+SYN15-1419,5.58,75.3,60.2,Cybersecurity,5,2,0,Mechanical,1
+SYN15-1420,7.43,57.5,80.5,Data Science,5,2,1,Information Technology,1
+SYN15-1421,7.84,83.7,75.4,Cybersecurity,3,0,0,Computer Science,1
+SYN15-1422,5.81,56.2,60.9,HTML,4,1,1,Other,0
+SYN15-1423,7.78,73.3,72.1,CSS,2,0,0,Electronics,1
+SYN15-1424,9.24,73.3,79.0,Java,1,0,0,Other,0
+SYN15-1425,8.26,78.4,74.9,Data Science,5,1,1,Mechanical,1
+SYN15-1426,6.65,56.5,55.4,CSS,2,0,2,Mechanical,0
+SYN15-1427,6.96,72.3,68.4,SQL,3,1,0,Computer Science,1
+SYN15-1428,8.84,70.4,81.0,React,5,1,0,Business Analytics,1
+SYN15-1429,7.21,68.6,51.1,React,4,1,1,Mechanical,1
+SYN15-1430,4.73,54.6,51.9,Java,1,0,0,Electronics,0
+SYN15-1431,5.07,60.3,71.4,Java,6,1,1,Business Analytics,1
+SYN15-1432,7.26,78.0,60.9,React,0,0,0,Mechanical,0
+SYN15-1433,7.85,74.1,75.7,Cybersecurity,1,1,1,Business,1
+SYN15-1434,4.54,72.8,43.9,Python,3,0,0,Other,1
+SYN15-1435,6.67,61.0,64.6,SQL,7,2,2,Business,1
+SYN15-1436,8.7,89.4,61.9,React,4,0,0,Mechanical,1
+SYN15-1437,7.5,71.0,75.1,C++,3,0,0,Information Technology,1
+SYN15-1438,7.19,71.1,65.6,Java,3,1,0,Electronics,1
+SYN15-1439,7.28,62.3,77.6,C++,5,3,0,Business,1
+SYN15-1440,6.57,68.3,55.1,SQL,2,0,0,Other,0
+SYN15-1441,6.7,71.7,80.7,Cybersecurity,3,0,1,Computer Science,0
+SYN15-1442,7.9,71.9,63.8,CSS,3,0,0,Mechanical,0
+SYN15-1443,7.32,62.8,68.5,SQL,5,1,0,Electronics,1
+SYN15-1444,5.26,40.1,51.0,CSS,0,0,2,Mechanical,0
+SYN15-1445,6.38,69.9,66.4,SQL,4,1,1,Information Technology,0
+SYN15-1446,8.68,75.0,86.5,HTML,2,1,0,Electronics,1
+SYN15-1447,8.16,83.6,76.4,JavaScript,2,0,0,Electronics,1
+SYN15-1448,4.28,69.1,42.0,C++,2,0,3,Other,0
+SYN15-1449,6.63,60.9,78.9,HTML,1,1,1,Mechanical,1
+SYN15-1450,7.07,57.9,72.5,SQL,4,2,1,Electronics,1
+SYN15-1451,7.04,73.6,60.3,HTML,2,2,2,Computer Science,0
+SYN15-1452,7.92,64.9,68.9,SQL,5,1,1,Business Analytics,1
+SYN15-1453,8.28,90.6,90.2,SQL,0,2,2,Information Technology,1
+SYN15-1454,7.79,50.5,73.4,HTML,3,0,2,Mechanical,0
+SYN15-1455,8.62,76.4,88.7,Data Science,4,1,0,Information Technology,1
+SYN15-1456,6.36,62.9,64.4,HTML,3,0,0,Business Analytics,0
+SYN15-1457,6.53,78.5,81.5,HTML,2,1,0,Computer Science,1
+SYN15-1458,7.77,72.9,80.4,CSS,2,2,0,Computer Science,1
+SYN15-1459,7.72,71.4,78.4,Cybersecurity,3,2,0,Mechanical,0
+SYN15-1460,7.86,78.4,82.1,React,0,0,1,Electronics,0
+SYN15-1461,7.71,87.4,78.7,Python,5,3,0,Other,1
+SYN15-1462,8.95,79.3,95.6,Data Science,1,1,0,Computer Science,1
+SYN15-1463,9.22,78.0,85.2,JavaScript,5,2,0,Electronics,1
+SYN15-1464,6.9,72.2,67.7,JavaScript,4,1,0,Business,1
+SYN15-1465,7.31,64.3,71.6,HTML,3,1,0,Business Analytics,1
+SYN15-1466,6.79,69.6,63.6,React,4,2,0,Business Analytics,1
+SYN15-1467,7.3,75.7,61.1,SQL,1,0,0,Business,0
+SYN15-1468,9.7,73.5,70.8,CSS,2,0,0,Computer Science,1
+SYN15-1469,7.23,79.4,87.8,React,2,1,0,Business Analytics,1
+SYN15-1470,6.03,65.1,48.4,React,3,2,0,Electronics,0
+SYN15-1471,7.57,64.0,69.0,Java,0,0,0,Business Analytics,0
+SYN15-1472,4.95,48.3,53.6,C++,1,1,1,Mechanical,0
+SYN15-1473,6.47,81.6,76.9,Cybersecurity,2,0,0,Other,1
+SYN15-1474,7.5,95.2,71.7,Data Science,0,1,0,Other,0
+SYN15-1475,8.22,76.9,73.8,Java,5,2,0,Other,0
+SYN15-1476,7.12,77.3,75.8,CSS,1,0,2,Computer Science,0
+SYN15-1477,7.35,72.2,66.0,CSS,0,0,0,Business Analytics,0
+SYN15-1478,7.63,64.2,85.3,Python,0,1,1,Electronics,0
+SYN15-1479,10.0,91.5,98.6,CSS,4,2,0,Business,1
+SYN15-1480,8.45,81.1,69.3,Cybersecurity,8,2,0,Electronics,1
+SYN15-1481,6.59,64.5,74.5,Cybersecurity,3,1,0,Electronics,1
+SYN15-1482,6.29,72.3,53.8,Data Science,5,0,0,Business,0
+SYN15-1483,7.65,67.7,63.6,Cybersecurity,4,1,1,Computer Science,0
+SYN15-1484,5.39,59.3,60.8,Cybersecurity,0,0,2,Business,1
+SYN15-1485,5.84,80.1,72.9,SQL,1,0,1,Business,0
+SYN15-1486,5.6,65.1,58.5,React,4,1,3,Business Analytics,0
+SYN15-1487,8.71,68.4,78.8,React,5,2,0,Business,1
+SYN15-1488,8.74,91.0,79.2,Java,1,0,0,Information Technology,0
+SYN15-1489,7.11,74.5,70.1,CSS,4,2,1,Mechanical,1
+SYN15-1490,5.14,72.9,60.6,JavaScript,3,0,0,Information Technology,0
+SYN15-1491,7.3,80.7,60.3,Java,4,2,1,Electronics,1
+SYN15-1492,6.47,67.8,65.7,HTML,6,2,0,Business Analytics,0
+SYN15-1493,5.7,63.5,60.2,Python,5,0,1,Electronics,0
+SYN15-1494,9.68,69.6,87.1,HTML,3,0,0,Mechanical,1
+SYN15-1495,4.24,37.1,35.0,Data Science,2,0,1,Other,0
+SYN15-1496,8.72,76.0,70.2,Cybersecurity,7,2,0,Business,1
+SYN15-1497,5.04,60.6,52.8,HTML,3,2,0,Electronics,1
+SYN15-1498,8.26,85.1,72.6,HTML,6,1,0,Business Analytics,1
+SYN15-1499,7.41,70.5,54.1,SQL,3,1,1,Business Analytics,0
+SYN15-1500,4.48,50.2,47.5,CSS,3,1,1,Other,0
