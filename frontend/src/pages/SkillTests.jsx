@@ -13,7 +13,6 @@ import {
   Alert,
   Heading,
   HistoryPanel,
-  Meter,
   post,
   Segments,
   Title,
@@ -22,6 +21,7 @@ import {
   focusResult,
   when,
 } from "../components/WorkspaceTools";
+import { ProgressBar } from "../components/StudentMeters";
 
 function Attempt({ attempt, onFinish, reset }) {
   const [answers, setAnswers] = useState({}),
@@ -62,7 +62,11 @@ function Attempt({ attempt, onFinish, reset }) {
           <p>
             {attempt.difficulty} · {answered} of {total} answered
           </p>
-          <Meter value={(100 * answered) / total} />
+          <ProgressBar
+            label="Questions answered"
+            value={Math.round((100 * answered) / total)}
+            tone="blue"
+          />
           <form onSubmit={submit}>
             {attempt.questions.map((q, n) => (
               <fieldset className="test-question" key={q.id}>
@@ -126,7 +130,11 @@ function Review({ result, onConfirm, reset }) {
           </b>
           <strong>{Math.round((100 * result.score) / result.total)}%</strong>
         </div>
-        <Meter value={(100 * result.score) / result.total} />
+        <ProgressBar
+          label="Test score"
+          value={Math.round((100 * result.score) / result.total)}
+          tone="blue"
+        />
       </div>
       {result.feedback.map((f, n) => (
         <div className={"evidence " + (f.correct ? "" : "missed")} key={n}>

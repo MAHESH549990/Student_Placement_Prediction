@@ -6,7 +6,8 @@ import ResumeAnalyzer from "./ResumeAnalyzer";
 import Training from "./Training";
 import SkillTests from "./SkillTests";
 import PortfolioAnalyzer from "./PortfolioAnalyzer";
-import { api, download } from "../api";
+import { api } from "../api";
+import { RoadmapBar } from "../components/StudentMeters";
 import {
   Alert,
   Heading,
@@ -89,11 +90,6 @@ const configs = {
     "/applications",
     "applications",
     "Review submitted applications and record verified stage changes.",
-  ],
-  Progress: [
-    "/progress",
-    null,
-    "Review your saved placement checks and practice history.",
   ],
   Notifications: [
     "/notifications",
@@ -273,7 +269,7 @@ function Workspace({ page, returnDrive, onPlacementCheck }) {
     configs[page];
   const load = useLoad(path),
     { data } = load,
-    { busy, error, run, setError } = useAction();
+    { busy, error, run } = useAction();
   const [notice, setNotice] = useState("");
   const records = data?.[key] || [];
   function action(url, body = {}, method = "POST") {
@@ -333,7 +329,6 @@ function Workspace({ page, returnDrive, onPlacementCheck }) {
               <QuestionEditor action={action} />
             </details>
           )}
-          {page === "Progress" && <Progress data={data} onError={setError} />}
           {page === "Notifications" &&
             data.training?.map((t) => (
               <article className="workspace-record" key={t.id}>
@@ -533,15 +528,17 @@ function Plan({ plan, action }) {
       <h3>
         {plan.target_role} · {plan.duration} days
       </h3>
-      <p>
-        {plan.tasks.filter((t) => t.status === "complete").length}/
-        {plan.tasks.length} tasks complete · self-reported
-      </p>
+      <RoadmapBar plan={plan} jumpToTask />
       <p>
         Skills to practice · {plan.skill_gaps.join(", ") || "None identified"}
       </p>
       {plan.tasks.map((t) => (
-        <div className="workspace-record" key={t.id}>
+        <div
+          className="workspace-record"
+          key={t.id}
+          id={`task-${plan.id}-${t.id}`}
+          tabIndex={-1}
+        >
           <b>
             Week {t.week} · {t.hours} hours · {t.title}
           </b>
@@ -643,69 +640,5 @@ function QuestionEditor({ action }) {
       </div>
       <button className="button-primary">Add question</button>
     </form>
-  );
-}
-
-function Progress({ data, onError }) {
-  const rows = [...(data.assessments || [])].reverse();
-  return (
-    <div className="tool-stack">
-      <h2>Placement history</h2>
-      {!rows.length ? (
-        <p>Complete a placement check to start your history.</p>
-      ) : (
-        <div className="progress-history">
-          {rows.map((r) => (
-            <div key={r.id}>
-              <span>
-                {r.created_at?.slice(0, 10)} · {r.prediction} ·{" "}
-                {r.model_version?.slice(0, 8) || "Legacy model"}{" "}
-                {r.demo_model ? "· Synthetic demo" : ""}
-              </span>
-              <div className="history-bar">
-                <i style={{ width: Math.round(r.probability * 100) + "%" }} />
-              </div>
-              <b>{Math.round(r.probability * 100)}%</b>
-            </div>
-          ))}
-        </div>
-      )}
-      <h3>Learning progress</h3>
-      {data.interviews
-        .filter((i) => i?.status === "complete" && Number.isFinite(i.summary))
-        .map((i) => (
-          <p key={i.id}>
-            {when(i.created_at)} · {i.role} interview · {i.summary}% keyword
-            coverage
-          </p>
-        ))}
-      {(data.plans || []).map((p) => (
-        <p key={p.id}>
-          {p.target_role} ·{" "}
-          {p.tasks.filter((t) => t.status === "complete").length}/
-          {p.tasks.length} self-reported tasks
-        </p>
-      ))}
-      {(data.tests || []).map((t) => (
-        <p key={t.id}>
-          {t.category} · {t.score}/{t.total}{" "}
-          {t.profile_confirmed ? "· Added to profile" : ""}
-        </p>
-      ))}
-      <p>
-        {(data.interviews || []).filter((i) => i?.status === "complete").length}{" "}
-        interviews completed
-      </p>
-      <button
-        className="button-primary"
-        onClick={() =>
-          download("/reports/readiness", "gradpath-readiness.pdf").catch((e) =>
-            onError(e.message),
-          )
-        }
-      >
-        Download readiness report
-      </button>
-    </div>
   );
 }

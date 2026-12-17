@@ -4,6 +4,7 @@ import secrets
 
 from .career_service import ROLES
 from .errors import ValidationError
+from .resume_skills import find_skills, listed_skills
 from ..repositories.workspace_repository import WorkspaceRepository
 
 INTERVIEW = {
@@ -64,22 +65,21 @@ class PreparationService:
             raise ValidationError("Select a role or provide a job description.")
         if len(description) > 10000:
             raise ValidationError("Job description is too long.")
-        requirements = ROLES.get(role, []) if not description else [
-            skill for skill in sorted({s for skills in ROLES.values() for s in skills})
-            if self.contains(description, skill)]
+        requirements = sorted(find_skills(description)) if description else ROLES[role]
         if not requirements:
             raise ValidationError("No catalog skills found in the job description.")
-        matches = [{"skill": s, "matched": self.contains(text, s)} for s in requirements]
+        found = find_skills(text)
+        matches = []
         # Store only matched terms and short evidence excerpts, never the raw PDF.
-        for item in matches:
-            match = re.search(r"(?<!\w)" + re.escape(item["skill"]) + r"(?!\w)", text, re.I)
+        for skill in requirements:
+            match = found.get(skill)
+            evidence = ""
             if match:
                 start = max(text.rfind("\n", 0, match.start()) + 1, match.start() - 65)
                 end = text.find("\n", match.end())
-                item["evidence"] = text[start:min(end if end >= 0 else len(text), match.end()+80)].strip()
-            else:
-                item["evidence"] = ""
-        profile = {"skills": sorted({s for skills in ROLES.values() for s in skills if self.contains(text, s)}),
+                evidence = text[start:min(end if end >= 0 else len(text), match.end()+80, start+200)].strip()
+            matches.append({"skill": skill, "matched": bool(match), "evidence": evidence})
+        profile = {"skills": sorted(found),
                    "education": [], "projects": [], "experience": []}
         for line in text.splitlines():
             clean = line.strip()[:160]
@@ -93,7 +93,7 @@ class PreparationService:
             raise ValidationError("No recognizable skills, education, projects or experience found. Check the text in your PDF.")
         return self.repo.create("resume_reports", {"user_id": user["id"], "role": role, "profile": profile,
             "requirements": matches, "match_percent": round(100*sum(m["matched"] for m in matches)/len(matches)),
-            "method": "Catalog keyword coverage", "raw_retained": False})
+            "method": "Catalog skill coverage with aliases", "raw_retained": False})
 
     def correct_resume(self, user, key, profile):
         if not isinstance(profile, dict) or set(profile) - {"skills", "education", "projects", "experience"}:
@@ -104,10 +104,10 @@ class PreparationService:
         if not original:
             raise ValidationError("Report not found.", 404)
         profile = {**original["profile"], **profile}
-        skills = {s.strip().casefold() for s in profile.get("skills", [])}
+        skills = listed_skills(profile.get("skills", []))
         requirements = []
         for item in original["requirements"]:
-            matched = item["skill"].casefold() in skills
+            matched = item["skill"] in skills
             evidence = (item.get("evidence") if item["matched"] else None) or "Student confirmed"
             requirements.append({**item, "matched": matched, "evidence": evidence if matched else ""})
         row = self.repo.update("resume_reports", key, {"profile": profile, "profile_self_corrected": True,
@@ -116,10 +116,6 @@ class PreparationService:
         if not row:
             raise ValidationError("Report not found.", 404)
         return row
-
-    @staticmethod
-    def contains(text, skill):
-        return bool(re.search(r"(?<!\w)" + re.escape(skill) + r"(?!\w)", text, re.I))
 
     def interview(self, user, role, kind, difficulty, count):
         if (not isinstance(role, str) or role not in ROLES or not isinstance(kind, str)

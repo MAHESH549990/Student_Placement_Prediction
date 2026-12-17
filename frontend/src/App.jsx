@@ -5,6 +5,7 @@ import AuthPage from "./pages/AuthPage";
 const AdminDashboard = React.lazy(() => import("./pages/AdminDashboard"));
 import { StudentDashboard } from "./pages/StudentDashboard";
 import PlacementCheck from "./pages/PlacementCheck";
+import StudentProgress from "./pages/StudentProgress";
 import CareerPlan from "./pages/CareerPlan";
 import WorkspacePage, { Simulator } from "./pages/WorkspacePage";
 
@@ -63,6 +64,8 @@ export default function App() {
         ) : (
           <WorkspacePage key={page} page={page} />
         )
+      ) : page === "Progress" ? (
+        <StudentProgress setPage={navigate} />
       ) : page === "Career simulator" ? (
         <Simulator />
       ) : !["My dashboard", "Placement check", "Career plan"].includes(page) &&

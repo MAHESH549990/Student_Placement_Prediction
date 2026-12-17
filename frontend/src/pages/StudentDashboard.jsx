@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   Activity,
   ArrowRight,
@@ -9,19 +9,24 @@ import {
   MessageSquare,
   Sparkles,
   TrendingUp,
-  Users,
+  Route,
 } from "lucide-react";
-import { api } from "../api";
-import StudentTable from "../components/StudentTable";
+import { Alert, useLoad } from "../components/WorkspaceTools";
+import {
+  asPercent,
+  completion,
+  PlacementRow,
+  ProgressBar,
+  ProgressLink,
+} from "../components/StudentMeters";
 export function StudentDashboard({ user, setPage }) {
-  const [rows, setRows] = useState([]),
-    [error, setError] = useState("");
-  useEffect(() => {
-    api("/students")
-      .then((d) => setRows(d.students))
-      .catch((e) => setError(e.message));
-  }, []);
+  const checks = useLoad("/students");
+  const plans = useLoad("/career-plans");
+  const rows = checks.data?.students || [];
   const latest = rows[0];
+  const estimate = asPercent(latest?.probability);
+  const plan = plans.data?.plans?.[0];
+  const { done, total, percent } = completion(plan?.tasks || []);
   return (
     <>
       <div className="welcome-row">
@@ -40,7 +45,7 @@ export function StudentDashboard({ user, setPage }) {
           <MessageSquare size={18} /> Practice a mock interview
         </button>
       </div>
-      {error && <div className="inline-error">{error}</div>}
+      <Alert message={checks.error} retry={checks.reload} />
       <div className="student-hero">
         <div>
           <span className="hero-label">
@@ -92,7 +97,7 @@ export function StudentDashboard({ user, setPage }) {
               <Activity size={18} />
             </span>
           </div>
-          <strong>{rows.length}</strong>
+          <strong>{checks.data ? rows.length : "—"}</strong>
           <small>Your saved placement assessments</small>
         </article>
         <article className="stat-card">
@@ -102,30 +107,49 @@ export function StudentDashboard({ user, setPage }) {
               <BriefcaseBusiness size={18} />
             </span>
           </div>
-          <strong>
-            {latest ? `${Math.round(latest.probability * 100)}%` : "—"}
-          </strong>
+          <strong>{estimate == null ? "—" : estimate + "%"}</strong>
+          <ProgressBar value={estimate} label="Latest placement estimate" />
           <small>
             {latest
-              ? latest.demo_model
+              ? latest.demo_model || /synthetic/i.test(latest.data_source)
                 ? "Synthetic demo · " + latest.prediction
                 : latest.data_source || "Source unknown"
-              : "Complete your first check"}
+              : checks.data
+                ? "Complete your first check"
+                : "Waiting for saved checks"}
           </small>
         </article>
         <article className="stat-card">
           <div className="stat-label">
-            Profile status
+            Roadmap progress
             <span className="stat-icon gold">
-              <Users size={18} />
+              <Route size={18} />
             </span>
           </div>
-          <strong>{latest ? "In progress" : "Ready to start"}</strong>
-          <small>
-            {latest
-              ? "You can reassess as skills grow"
-              : "Add your academic details to begin"}
-          </small>
+          {plans.error ? (
+            <Alert message={plans.error} retry={plans.reload} />
+          ) : plans.pending ? (
+            <small>Loading roadmap…</small>
+          ) : percent == null ? (
+            <>
+              <strong>Ready to start</strong>
+              <ProgressLink onClick={() => setPage("Career roadmap")}>
+                Create a roadmap
+              </ProgressLink>
+            </>
+          ) : (
+            <>
+              <strong>{percent}%</strong>
+              <ProgressBar
+                value={percent}
+                label="Latest roadmap completion"
+                tone="blue"
+              />
+              <ProgressLink onClick={() => setPage("Progress")}>
+                {done}/{total} tasks · {plan.target_role}
+              </ProgressLink>
+            </>
+          )}
         </article>
       </div>
       <section className="panel student-history">
@@ -134,15 +158,32 @@ export function StudentDashboard({ user, setPage }) {
             <span className="eyebrow">YOUR RECORD</span>
             <h2>Recent placement checks</h2>
           </div>
-          {rows.length > 0 && (
-            <span className="row-count">{rows.length} saved</span>
-          )}
+          <ProgressLink onClick={() => setPage("Progress")}>
+            View progress
+          </ProgressLink>
         </div>
-        <StudentTable rows={rows.slice(0, 5)} />
+        {checks.pending ? (
+          <p role="status">Loading saved checks…</p>
+        ) : (
+          !checks.error &&
+          (rows.length ? (
+            <div className="score-list">
+              {rows.slice(0, 5).map((record, i) => (
+                <PlacementRow
+                  key={record.id || i}
+                  record={record}
+                  previous={rows[i + 1]}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="empty">No placement checks saved yet.</div>
+          ))
+        )}
       </section>
       <div className="student-footnote">
-        <Clock3 size={15} /> Predictions are estimates based on the current
-        model and should support conversations with your placement advisor.
+        <Clock3 size={15} /> Each estimate uses the model active when you saved
+        that check.
       </div>
     </>
   );

@@ -16,6 +16,7 @@ import {
   when,
   focusResult,
 } from "../components/WorkspaceTools";
+import { ProgressBar } from "../components/StudentMeters";
 
 const types = { technical: "Technical", HR: "HR", project: "Project-based" };
 const roles = [
@@ -124,6 +125,11 @@ function Review({ session, back }) {
             <b>Keyword coverage</b>
             <strong>{session.summary}%</strong>
           </div>
+          <ProgressBar
+            value={session.summary}
+            label="Interview keyword coverage"
+            tone="purple"
+          />
           <p>
             This compares your answers with practice keywords. It cannot
             determine whether your answers are correct or predict placement.

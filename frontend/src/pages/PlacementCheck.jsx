@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import {
   ArrowRight,
   BrainCircuit,
+  ChevronDown,
   GraduationCap,
   ShieldCheck,
 } from "lucide-react";
 import { api } from "../api";
+import { asPercent, ProgressBar } from "../components/StudentMeters";
 
 const skills = [
   "Python",
@@ -58,6 +60,9 @@ export default function PlacementCheck({
     [result, setResult] = useState(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [showRate, setShowRate] = useState(false);
+  const estimate = asPercent(result?.probability);
+  const rate = asPercent(result?.training_rate);
   const put = (key, value) => {
     setResult(null);
     setForm((f) => ({ ...f, [key]: value }));
@@ -72,6 +77,7 @@ export default function PlacementCheck({
         body: JSON.stringify(form),
       });
       setResult(out.student);
+      setShowRate(false);
       onSaved?.();
       if (window.innerWidth <= 1160)
         requestAnimationFrame(() =>
@@ -201,18 +207,33 @@ export default function PlacementCheck({
               )}
               <div className="estimate-score">
                 <span>Model estimate</span>
-                <b>{(result.probability * 100).toFixed(1)}%</b>
+                <b>{estimate == null ? "—" : estimate.toFixed(1) + "%"}</b>
               </div>
-              <div className="progress">
-                <i
-                  style={{ width: Math.round(result.probability * 100) + "%" }}
-                />
-              </div>
-              {result.training_rate != null && (
-                <p>
-                  Placement rate in the training data ·{" "}
-                  {(100 * result.training_rate).toFixed(1)}%
-                </p>
+              <ProgressBar
+                label="Placement estimate"
+                value={estimate}
+                marker={rate}
+              />
+              {rate != null && estimate != null && (
+                <div className="rate-comparison">
+                  <button
+                    type="button"
+                    aria-expanded={showRate}
+                    onClick={() => setShowRate(!showRate)}
+                  >
+                    <span>Training placement rate · {rate.toFixed(1)}%</span>
+                    <ChevronDown size={17} />
+                  </button>
+                  {showRate && (
+                    <p>
+                      The marker shows the share of training records labeled
+                      placed.{" "}
+                      {rate === estimate
+                        ? "Your estimate matches that rate."
+                        : `Your estimate is ${Math.abs(estimate - rate).toFixed(1)} percentage points ${estimate > rate ? "above" : "below"} it.`}
+                    </p>
+                  )}
+                </div>
               )}
               {result.demo_model && (
                 <p className="model-warning">

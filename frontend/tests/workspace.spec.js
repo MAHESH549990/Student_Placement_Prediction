@@ -83,8 +83,14 @@ test("practice and reports", async ({ page, request }, info) => {
   ).toHaveCount(1);
   await button(page, "Start test").click();
   await expect(page.getByRole("timer")).toBeVisible();
+  await expect(
+    page.getByRole("meter", { name: "Questions answered" }),
+  ).toHaveAttribute("aria-valuenow", "0");
   await capture(page, info, "test-active");
   await page.getByRole("radio", { name: "40", exact: true }).check();
+  await expect(
+    page.getByRole("meter", { name: "Questions answered" }),
+  ).toHaveAttribute("aria-valuenow", "100");
   await button(page, "Submit test").click();
   await expect(page.getByText("1 of 1 correct")).toBeVisible();
   await button(page, "Add score to profile").click();
@@ -161,6 +167,121 @@ test("practice and reports", async ({ page, request }, info) => {
   await button(page, "Review portfolio").click();
   await expect(page.getByText("Check setup instructions.")).toBeVisible();
   await capture(page, info, "portfolio-report");
+  await go(page, "Progress");
+  await page
+    .locator(".activity-filters")
+    .getByRole("button", { name: /Skill tests/ })
+    .click();
+  await page.locator(".score-row summary").first().click();
+  await expect(page.getByText("All answers correct.")).toBeVisible();
+  await expect(
+    page.getByText("Added to profile", { exact: true }),
+  ).toBeVisible();
+});
+test("student progress bars and roadmap", async ({ page }, info) => {
+  await account(page, info, "progress");
+  await button(page, "View progress").click();
+  await expect(
+    page.getByText("No completed placement checks yet"),
+  ).toBeVisible();
+  await button(page, "Create roadmap").click();
+  await page.locator("select[name=duration]").selectOption("60");
+  await button(page, "Generate roadmap").click();
+  await page.getByRole("button", { name: /Week 2 · Practice CSS/ }).click();
+  await expect(page.locator('[id^="task-"]').nth(1)).toBeFocused();
+  await page
+    .getByLabel("Evidence link")
+    .nth(1)
+    .fill("https://example.test/work");
+  await button(page, "Mark complete").nth(1).click();
+  await expect(page.getByText(/1\/9 tasks complete/)).toBeVisible();
+  await go(page, "Progress");
+  const roadmap = page.getByRole("meter", { name: "Roadmap completion" });
+  await expect(roadmap).toHaveAttribute("aria-valuenow", "11");
+  await page.getByRole("button", { name: /Week 2 · Practice CSS/ }).click();
+  await button(page, "Reopen task").click();
+  await expect(roadmap).toHaveAttribute("aria-valuenow", "0");
+  await button(page, "Mark complete").click();
+  await expect(roadmap).toHaveAttribute("aria-valuenow", "11");
+  await go(page, "My dashboard");
+  await expect(
+    page.getByRole("meter", { name: "Latest roadmap completion" }),
+  ).toHaveAttribute("aria-valuenow", "11");
+  await go(page, "Career roadmap");
+  await expect(page.getByLabel("Evidence link").nth(1)).toHaveValue(
+    "https://example.test/work",
+  );
+  await page.locator("select[name=role]").selectOption("Data analyst");
+  await button(page, "Generate roadmap").click();
+  await expect(page.getByText(/0\/5 tasks complete/)).toBeVisible();
+  await go(page, "Progress");
+  await page.getByLabel("Choose a roadmap").selectOption({ index: 1 });
+  await expect(roadmap).toHaveAttribute("aria-valuenow", "11");
+  await button(page, "Start a placement check").click();
+  for (const [i, value] of ["7.4", "76", "72", "2", "1", "0"].entries())
+    await page.locator(".check-form input").nth(i).fill(value);
+  await page
+    .locator(".check-form select")
+    .first()
+    .selectOption("Computer Science");
+  await page.locator(".check-form select").last().selectOption("Python");
+  await button(page, "Get estimate").click();
+  await page.getByRole("button", { name: /Training placement rate/ }).click();
+  await expect(page.getByText(/The marker shows/)).toBeVisible();
+  await capture(page, info, "estimate-comparison");
+  await page.locator(".check-form input").first().fill("8.3");
+  await button(page, "Get estimate").click();
+  await expect(
+    page.getByRole("meter", { name: "Placement estimate" }),
+  ).toBeVisible();
+  await go(page, "My dashboard");
+  await expect(page.locator(".score-row")).toHaveCount(2);
+  await capture(page, info, "dashboard-with-bars");
+  await button(page, "View progress").click();
+  await page.getByLabel("Choose a roadmap").selectOption({ index: 1 });
+  await page.route("**/api/career-plans/*/tasks/*", (route) =>
+    route.fulfill({ status: 409, json: { error: "Could not save task." } }),
+  );
+  await button(page, "Mark complete").click();
+  await expect(page.getByText("Could not save task.")).toBeVisible();
+  await expect(roadmap).toHaveAttribute("aria-valuenow", "11");
+  await page.unroute("**/api/career-plans/*/tasks/*");
+  for (const percent of [22, 33, 44]) {
+    await button(page, "Mark complete").click();
+    await expect(roadmap).toHaveAttribute("aria-valuenow", String(percent));
+  }
+  const bar = page.locator(".score-row summary").first();
+  await bar.focus();
+  await bar.press("Enter");
+  await expect(page.getByText(/percentage points since/)).toBeVisible();
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    document.activeElement?.blur();
+  });
+  await capture(page, info, "progress-expanded");
+  await bar.click();
+  await expect(page.getByText(/percentage points since/)).not.toBeVisible();
+  const filters = page.getByRole("group", { name: "Activity history" });
+  await filters.getByRole("button", { name: /Skill tests/ }).click();
+  await expect(page.getByText("No completed skill tests yet")).toBeVisible();
+  await filters.getByRole("button", { name: /Interviews/ }).click();
+  await expect(page.getByText("No completed interviews yet")).toBeVisible();
+  await page.setViewportSize({
+    width: info.project.name === "phone" ? 320 : 1024,
+    height: 820,
+  });
+  await capture(page, info, "progress-narrow");
+  await page.route("**/api/progress", async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    data.assessments[1].model_version = "older-model";
+    await route.fulfill({ response, json: data });
+  });
+  await go(page, "My dashboard");
+  await button(page, "View progress").click();
+  await bar.click();
+  await expect(page.getByText(/change is hidden/)).toBeVisible();
+  await expect(page.getByText(/percentage points since/)).toHaveCount(0);
 });
 test("office and student", async ({ page, browser }, info) => {
   await account(page, info, "learner");
@@ -201,6 +322,15 @@ test("office and student", async ({ page, browser }, info) => {
   await button(page, "Submit answer").click();
   await expect(page.getByText(/Reference topics/)).toBeVisible();
   await go(page, "Progress");
+  await page
+    .locator(".activity-filters")
+    .getByRole("button", { name: /Interviews/ })
+    .click();
+  await page.locator(".score-row summary").first().click();
+  await expect(
+    page.getByRole("meter", { name: "Interview keyword coverage" }),
+  ).toBeVisible();
+  await expect(page.locator(".score-details")).toBeVisible();
   const pdf = page.waitForEvent("download");
   await button(page, "Download readiness report").click();
   expect((await pdf).suggestedFilename()).toContain(".pdf");

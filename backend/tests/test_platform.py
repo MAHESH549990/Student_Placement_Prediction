@@ -91,6 +91,33 @@ class PlatformTests(unittest.TestCase):
         self.assertTrue(edited["profile"]["education"])
         self.assertEqual(self.client.get("/api/resume-reports", headers=second).json["reports"], [])
 
+    def test_resume_skill_aliases(self):
+        headers = self.headers[0]
+
+        def analyze(skills, role="Frontend developer", description=""):
+            with pymupdf.open() as doc:
+                doc.new_page().insert_text((30, 30), "Technical skills and project experience\n" + skills)
+                response = self.client.post("/api/resumes/analyze", headers=headers, data={
+                    "consent": "true", "role": role, "description": description,
+                    "file": (BytesIO(doc.tobytes()), "skills.pdf")})
+            self.assertEqual(response.status_code, 201, response.json)
+            return response.json
+
+        web = analyze("HTML5, CSS3, JS, ReactJS, a11y, Jest")
+        self.assertEqual(web["match_percent"], 100)
+        self.assertIn("HTML5", web["requirements"][0]["evidence"])
+        web = analyze("HTML, CSS, JavaScript", description="HTML5, HTML, CSS 3, JS")
+        self.assertEqual(len(web["requirements"]), 3)
+        self.assertEqual(web["match_percent"], 100)
+        ml = analyze("Python3, stats, Pandas, sklearn, pytest, Docker", "ML engineer")
+        self.assertEqual(ml["match_percent"], 100)
+        report = analyze("Machine Learning, HTML, SQLite", description="ML, scikit learn, SQL")
+        self.assertEqual(report["match_percent"], 33)
+        self.assertEqual([r["skill"] for r in report["requirements"] if r["matched"]], ["Machine learning"])
+        corrected = self.client.patch("/api/resume-reports/" + report["id"], headers=headers,
+            json={"profile": {"skills": ["ML", "scikit-learn", "SQL"]}})
+        self.assertEqual(corrected.json["match_percent"], 100)
+
     @patch("app.services.portfolio_service.github")
     def test_portfolio(self, github):
         def analyze(url):

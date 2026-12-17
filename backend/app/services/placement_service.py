@@ -6,7 +6,7 @@ from .career_service import ROLES
 from .errors import ValidationError
 from ..repositories.workspace_repository import WorkspaceRepository
 from ..repositories.student_repository import StudentRepository
-from ..services.preparation_service import PreparationService
+from .resume_skills import find_skills, listed_skills
 
 STAGES = ["Applied", "Shortlisted", "Interviewed", "Offer Received", "Placed", "Rejected", "Withdrawn"]
 TRANSITIONS = {"Applied": {"Shortlisted", "Rejected", "Withdrawn"}, "Shortlisted": {"Interviewed", "Rejected", "Withdrawn"},
@@ -112,12 +112,13 @@ class PlacementService:
         primary = profile.get("technical_skills")
         skills = primary if isinstance(primary, list) else [primary]
         skills = [s.strip() for s in skills if isinstance(s, str) and s.strip()]
-        resume = {s.casefold() for s in self.repo.latest_resume_skills(user["id"])}
+        resume = listed_skills(self.repo.latest_resume_skills(user["id"]))
+        assessment = {skill for entry in skills for skill in find_skills(entry)}
         for required in drive["skills"]:
             sources = []
-            if any(PreparationService.contains(s, required) for s in skills):
+            if required in assessment:
                 sources.append("Placement check")
-            if required.casefold() in resume:
+            if required in resume:
                 sources.append("Resume")
             result["checks"].append({"criterion": required, "mandatory": False, "sources": sources,
                                      "met": bool(sources) if skills or resume else None})

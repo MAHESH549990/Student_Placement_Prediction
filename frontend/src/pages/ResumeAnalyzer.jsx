@@ -14,7 +14,6 @@ import {
   Alert,
   Heading,
   HistoryPanel,
-  Meter,
   post,
   Segments,
   Title,
@@ -23,6 +22,7 @@ import {
   focusResult,
   when,
 } from "../components/WorkspaceTools";
+import { ProgressBar } from "../components/StudentMeters";
 
 function Report({ report, save, back }) {
   const { run, busy, error } = useAction();
@@ -59,7 +59,10 @@ function Report({ report, save, back }) {
           <b>Requirement coverage</b>
           <strong>{report.match_percent}%</strong>
         </div>
-        <Meter value={report.match_percent} />
+        <ProgressBar
+          label="Requirement coverage"
+          value={report.match_percent}
+        />
         <p>
           {found.length} of {report.requirements.length} catalog skills matched.
           This measures keyword coverage only. It cannot predict a hiring
@@ -331,8 +334,9 @@ export default function ResumeAnalyzer() {
                   </div>
                 )}
                 <p>
-                  We look for catalog skills in your PDF and show the text that
-                  matched. A missing keyword can mean the wording differs.
+                  Common names count once per skill. HTML5 counts as HTML,
+                  CSS3 as CSS, and sklearn as Scikit-learn. You can review
+                  the matching text and correct missed skills.
                 </p>
               </>
             )}
