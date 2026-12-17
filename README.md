@@ -155,7 +155,7 @@ The browser suite uses temporary accounts and isolated storage. On Windows it us
 - Interview feedback is keyword-based; resume and portfolio analysis use structured evidence rather than a generative AI service.
 - Scanned resumes require OCR before upload. GitHub API rate limits may affectt portfolio analysis.
 
-## Future Scope
+## Future-Scope
 
 - Validate models on real placement cohorts and evaluate fairness and calibration.
 - Expand assessment question banks and interview feedback methods.
