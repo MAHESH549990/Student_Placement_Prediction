@@ -148,4 +148,36 @@ The browser suite uses temporary accounts and isolated storage. On Windows it us
 
 </details>
 
+<<<<<<< HEAD
 [Platform guide and deployment](docs/platform.md) · [Original 300-row model audit](docs/verification.md) · [Backend tests](backend/tests/test_platform.py) · [Browser tests](frontend/tests/workspace.spec.js)
+=======
+- The bundled training dataset is synthetic and intended for demonstration only.
+- Placement estimates are not guarantees of employment and must not determine access to recruitment opportunitie.
+- Real-world validation requires representative, anonymized historical placement records and independent evaluation.
+- Interview feedback is keyword-based; resume and portfolio analysis use structured evidence rather than a generative AI service.
+- Scanned resumes require OCR before upload. GitHub API rate limits may affectt portfolio analysis.
+
+## Future-Scope
+
+- Validate models on real placement cohorts and evaluate fairness and calibration.
+- Expand assessment question banks and interview feedback methods.
+- Integrate live job feeds, email notifications and voice transcription.
+- Improve administrative editing, pagination and reporting filters.
+- Conduct production deployment, load testing and live database verification.
+
+## Documentation
+
+- [Platform Guide](docs/platform.md) — workflows, architecture, storage and deployment configuration.
+- [Verification Report](docs/verification.md) — testing methodology, model audit and known limitations.
+
+## Authors
+
+1. Mahesh Bhatt
+2. Subham Bisht
+3. Rohit Singh Rawat
+4. Bhawesh Panda
+
+## Contact
+
+- Email: sr25102019@gmail.com
+>>>>>>> d05696e (Update README contact email)

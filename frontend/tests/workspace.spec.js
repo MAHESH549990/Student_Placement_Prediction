@@ -15,7 +15,7 @@ async function account(page, info, id, admin = false) {
   await button(page, "Create an account").click();
   await page.getByLabel("Full name").fill("Demo " + id);
   await page
-    .getByLabel("Email address")
+    .getByLabel("Institutional email")
     .fill((admin ? id : id + "-" + info.project.name) + "@example.test");
   await page.getByLabel("Password").fill("temporary-only-123");
   if (admin) {
@@ -81,6 +81,15 @@ async function checkHeader(page, info, admin = false) {
 }
 
 test("responsive screens", async ({ page }, info) => {
+  await expect(button(page, "Sign in as Student")).toBeVisible();
+  await expect(button(page, "Student")).toHaveAttribute("aria-pressed", "true");
+  await button(page, "Placement Officer").click();
+  await expect(button(page, "Sign in as Placement Officer")).toBeVisible();
+  await expect(button(page, "Placement Officer")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await button(page, "Student").click();
   await capture(page, info, "login");
   await account(page, info, "layout");
   await capture(page, info, "dashboard");
@@ -349,9 +358,10 @@ test("office and student", async ({ page, browser, request }, info) => {
     { data: { email: "officer@example.test", password: "temporary-only-123" } },
   );
   if (login.ok()) {
-    await office.getByLabel("Email address").fill("officer@example.test");
+    await office.getByLabel("Institutional email").fill("officer@example.test");
     await office.getByLabel("Password").fill("temporary-only-123");
-    await button(office, "Sign in").click();
+    await button(office, "Placement Officer").click();
+    await button(office, "Sign in as Placement Officer").click();
   } else await account(office, info, "officer", true);
   await expect(
     office.getByText("Regularized Logistic Regression", { exact: true }),
@@ -601,10 +611,10 @@ test("office and student", async ({ page, browser, request }, info) => {
   await button(page, "View profile").click();
   await page.locator(".profile-signout").click();
   await page
-    .getByLabel("Email address")
+    .getByLabel("Institutional email")
     .fill("learner-" + info.project.name + "@example.test");
   await page.getByLabel("Password").fill("temporary-only-123");
-  await button(page, "Sign in").click();
+  await button(page, "Sign in as Student").click();
   await expect(page.locator(".crumb b")).toHaveText("My dashboard");
   await go(page, "Career roadmap");
   await expect(page.getByText(/1\/9 tasks complete/)).toBeVisible();
