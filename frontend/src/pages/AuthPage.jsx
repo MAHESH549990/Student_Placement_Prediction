@@ -42,7 +42,39 @@ export default function AuthPage({ onAuth }) {
     }
   }
   return (
-    <main className="auth-page auth-page--signin">
+    <main className="auth-page auth-page--split">
+      <section className="auth-art" aria-label="About GradPath">
+        <div className="auth-brand">
+          <span>
+            <GraduationCap size={22} />
+          </span>
+          GradPath<span className="brand-dot">.</span>
+        </div>
+        <div className="art-copy">
+          <div className="art-kicker">
+            <Sparkles size={15} /> YOUR NEXT CHAPTER STARTS HERE
+          </div>
+          <h1>
+            Make your <br />
+            potential <em>visible.</em>
+          </h1>
+          <p>
+            One clear view of where you are, where you’re going, and what comes
+            next.
+          </p>
+          <div className="art-card">
+            <div className="art-card-icon">
+              <BrainCircuit size={21} />
+            </div>
+            <span>
+              <b>Placement readiness</b>
+              <small>Personalized insight, built around you.</small>
+            </span>
+            <ArrowRight size={17} />
+          </div>
+        </div>
+        <div className="art-bottom">STUDENT SUCCESS, WITH CLARITY</div>
+      </section>
       <section className="auth-side">
         <div className="auth-box">
           {mode === "login" && (

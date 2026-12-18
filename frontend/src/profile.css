@@ -1,6 +1,7 @@
 /* Shared student and placement-office header */
 .shell .topbar {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 15;
   gap: 12px;
 }

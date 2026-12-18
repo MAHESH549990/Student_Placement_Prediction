@@ -93,6 +93,17 @@ Deploy the backend as a Python web service with root `backend`, build `pip insta
 
 Deploy the frontend as a static site with root `frontend`, build `npm ci && npm run build` and publish `dist`. Set `VITE_API_BASE_URL` to the backend HTTPS URL ending in `/api` before building. Configure the backend origin to the exact frontend origin. Back up MongoDB and verify the API, signup and a fresh check in the deployed environment.
 
+The frontend bundles its fonts and styles with Vite. On Render, set
+`VITE_API_BASE_URL` in the static site's environment and choose **Save, rebuild and deploy**
+after changing it. The build checks for unresolved Git conflict markers and validates
+the API address on Render. Set the backend's `FRONTEND_ORIGIN` to the frontend's
+HTTPS origin without a trailing path.
+
+To check the compiled frontend locally, run `npm run test:production` from
+`frontend`. It builds and serves the production bundle with an isolated test API.
+The test setup described above requires the backend virtual environment and Chrome
+on Windows.
+
 Administrators can reactivate a stored model version. For application rollback, redeploy the previous known working commit and retain the database. New collections are additive. Legacy assessments remain readable and need a new check for explanations and simulations.
 
 ## Limitations
