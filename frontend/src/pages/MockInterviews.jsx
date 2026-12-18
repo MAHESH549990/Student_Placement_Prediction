@@ -24,6 +24,7 @@ const roles = [
   "Backend developer",
   "Data analyst",
   "ML engineer",
+  "Full stack developer",
 ];
 const defaults = {
   role: roles[0],

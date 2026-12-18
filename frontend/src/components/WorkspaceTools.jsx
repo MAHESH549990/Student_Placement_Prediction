@@ -23,7 +23,8 @@ export function useLoad(path) {
       current = false;
     };
   }, [path, attempt]);
-  return { ...state, reload: () => retry((n) => n + 1) };
+  const reload = React.useCallback(() => retry((n) => n + 1), []);
+  return { ...state, reload };
 }
 export function useAction() {
   const [busy, setBusy] = useState(false),

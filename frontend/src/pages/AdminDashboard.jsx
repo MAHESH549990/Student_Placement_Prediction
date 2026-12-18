@@ -10,6 +10,10 @@ import {
   RefreshCw,
   Sparkles,
   Users,
+  BookOpen,
+  ClipboardList,
+  BriefcaseBusiness as DriveIcon,
+  ChartNoAxesColumn,
 } from "lucide-react";
 import {
   Area,
@@ -23,6 +27,7 @@ import {
 import { api, download } from "../api";
 import StatCard from "../components/StatCard";
 import StudentTable from "../components/StudentTable";
+import WorkspaceShortcuts from "../components/WorkspaceShortcuts";
 
 function percent(value) {
   return Number.isFinite(value) ? `${(value * 100).toFixed(1)}%` : "—";
@@ -187,6 +192,38 @@ export default function AdminDashboard({ page, setPage }) {
               tone="purple"
             />
           </div>
+          <WorkspaceShortcuts
+            title="Manage your workspace"
+            onNavigate={setPage}
+            items={[
+              {
+                page: "Learning resources",
+                title: "Learning resources",
+                detail: "Publish PDFs and links",
+                icon: BookOpen,
+              },
+              {
+                page: "Question bank",
+                title: "Question bank",
+                detail: "Create practice questions",
+                icon: ClipboardList,
+                tone: "blue",
+              },
+              {
+                page: "Companies & drives",
+                title: "Placement drives",
+                detail: "Manage opportunities",
+                icon: DriveIcon,
+                tone: "gold",
+              },
+              {
+                page: "Training & skill gaps",
+                title: "Training & skill gaps",
+                detail: "Review and assign training",
+                icon: ChartNoAxesColumn,
+              },
+            ]}
+          />
           <div className="admin-grid">
             <section className="panel admin-chart">
               <div className="panel-head">

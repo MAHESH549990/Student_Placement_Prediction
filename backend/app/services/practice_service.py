@@ -1,6 +1,9 @@
 """Curated practice questions with server-side grading."""
 from datetime import datetime, timedelta, timezone
+import csv
+from io import StringIO
 import secrets
+import re
 
 from ..repositories.workspace_repository import WorkspaceRepository
 from .errors import ValidationError
@@ -35,23 +38,90 @@ class PracticeService:
     def bank(self):
         curated = {str(i): q for i, q in enumerate(QUESTIONS)}
         for row in self.repo.list("question_bank"):
+            if row.get("archived"):
+                curated.pop(row["id"], None)
+                continue
             curated[row["id"]] = (row["category"], row["difficulty"], row["question"],
                                   row["options"], row["answer"], row["explanation"])
         return curated
 
-    def add_question(self, data):
+    def validate_question(self, data):
         category, difficulty = data.get("category"), data.get("difficulty")
         question, options, answer, explanation = (data.get(k) for k in ("question", "options", "answer", "explanation"))
-        if category not in ("Quantitative", "Logical", "Verbal", "Python", "SQL", "JavaScript") or difficulty not in ("Easy", "Medium"):
-            raise ValidationError("Select a supported category and difficulty.")
+        group = data.get("group", "Aptitude" if category in ("Quantitative", "Logical", "Verbal") else "Technical")
+        if (not isinstance(category, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 +#./-]{0,39}", category)
+                or difficulty not in ("Easy", "Medium", "Hard") or group not in ("Aptitude", "Technical")):
+            raise ValidationError("Provide a valid topic, group and difficulty.")
         if not isinstance(question, str) or not 5 <= len(question) <= 500 or not isinstance(explanation, str) or not 5 <= len(explanation) <= 1000:
             raise ValidationError("Provide a question and explanation.")
         if not isinstance(options, list) or len(options) != 4 or any(not isinstance(o, str) or not 1 <= len(o) <= 200 for o in options) or type(answer) is not int or not 0 <= answer < 4:
             raise ValidationError("Provide four options and a correct option index from 0 to 3.")
         if len({option.strip().casefold() for option in options if option.strip()}) != 4:
             raise ValidationError("Provide four distinct non-empty options.")
-        return self.repo.create("question_bank", dict(category=category, difficulty=difficulty, question=question,
-            options=options, answer=answer, explanation=explanation))
+        return dict(category=category, group=group, difficulty=difficulty, question=question,
+                    options=options, answer=answer, explanation=explanation)
+
+    def add_question(self, data):
+        return self.repo.create("question_bank", self.validate_question(data))
+
+    def import_questions(self, upload):
+        if not upload or not upload.filename or not upload.filename.lower().endswith(".csv"):
+            raise ValidationError("Choose a CSV file.")
+        raw = upload.stream.read(1024 * 1024 + 1)
+        if len(raw) > 1024 * 1024:
+            raise ValidationError("CSV must be under 1 MB.")
+        try:
+            reader = csv.DictReader(StringIO(raw.decode("utf-8-sig"), newline=""))
+            required = {"category", "group", "difficulty", "question", "option1", "option2", "option3", "option4", "answer", "explanation"}
+            if not reader.fieldnames or not required.issubset(reader.fieldnames):
+                raise ValidationError("CSV is missing required columns. Download the template.")
+            validated = []
+            for line, row in enumerate(reader, 2):
+                if line > 251:
+                    raise ValidationError("Import at most 250 questions at a time.")
+                try:
+                    answer = int(row["answer"]) - 1
+                    validated.append(self.validate_question({**row, "answer": answer,
+                        "options": [row[f"option{i}"] for i in range(1, 5)]}))
+                except (ValueError, TypeError, ValidationError) as exc:
+                    raise ValidationError(f"CSV row {line}: {exc}") from exc
+            if not validated:
+                raise ValidationError("CSV contains no questions.")
+        except (UnicodeError, csv.Error) as exc:
+            raise ValidationError("Use a valid UTF-8 CSV file.") from exc
+        self.repo.create_many("question_bank", validated)
+        return {"imported": len(validated)}
+
+    def admin_questions(self):
+        rows = {str(i): {"id": str(i), "category": q[0], "difficulty": q[1], "question": q[2],
+                        "options": q[3], "answer": q[4], "explanation": q[5],
+                        "group": "Aptitude" if q[0] in ("Quantitative", "Logical", "Verbal") else "Technical"}
+                for i, q in enumerate(QUESTIONS)}
+        for row in self.repo.list("question_bank"):
+            rows[row["id"]] = {**row, "group": row.get("group") or
+                               ("Aptitude" if row["category"] in ("Quantitative", "Logical", "Verbal") else "Technical")}
+        return list(rows.values())
+
+    def edit_question(self, key, data):
+        existing = next((q for q in self.admin_questions() if q["id"] == key), None)
+        if not existing:
+            raise ValidationError("Question not found.", 404)
+        merged = {**existing, **data}
+        changes = self.validate_question(merged)
+        if "archived" in data and type(data["archived"]) is not bool:
+            raise ValidationError("Archived must be true or false.")
+        changes["archived"] = merged.get("archived", False)
+        if self.repo.get("question_bank", key):
+            return self.repo.update("question_bank", key, changes)
+        return self.repo.create("question_bank", changes, key=key)
+
+    def catalog(self):
+        counts = {}
+        groups = {q["category"]: q.get("group", "Aptitude" if q["category"] in ("Quantitative", "Logical", "Verbal") else "Technical")
+                  for q in self.admin_questions() if not q.get("archived")}
+        for category, difficulty, *_ in self.bank().values():
+            counts.setdefault(category, {})[difficulty] = counts.get(category, {}).get(difficulty, 0) + 1
+        return {"categories": counts, "groups": groups}
 
     def start(self, user, category, difficulty, count):
         if type(count) is not int or count < 1 or count > 10:

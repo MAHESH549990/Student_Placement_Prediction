@@ -100,10 +100,6 @@ button svg,
 .sidebar.show {
   z-index: 61;
 }
-.profile-popover {
-  max-width: calc(100vw - 32px);
-  overflow-wrap: anywhere;
-}
 .welcome-row h1 {
   font-size: clamp(28px, 3vw, 36px);
   letter-spacing: -0.04em;
@@ -301,7 +297,6 @@ button svg,
 .hero-action,
 .auth-submit,
 .workspace-panel button,
-.profile-trigger,
 .mobile-menu {
   min-height: 43px;
   height: auto;

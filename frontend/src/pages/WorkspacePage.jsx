@@ -5,8 +5,9 @@ import DriveEligibility from "../components/DriveEligibility";
 import ResumeAnalyzer from "./ResumeAnalyzer";
 import Training from "./Training";
 import SkillTests from "./SkillTests";
-import PortfolioAnalyzer from "./PortfolioAnalyzer";
-import { api } from "../api";
+import LearningLibrary from "./LearningLibrary";
+import QuestionBank from "./QuestionBank";
+import { api, download } from "../api";
 import { RoadmapBar } from "../components/StudentMeters";
 import {
   Alert,
@@ -22,20 +23,12 @@ const roles = [
   "Backend developer",
   "Data analyst",
   "ML engineer",
+  "Full stack developer",
 ];
 const fields = {
   role: roles,
   hours: [5, 10, 15, 20, 30, 40],
   duration: [30, 60, 90],
-  category: [
-    "Quantitative",
-    "Logical",
-    "Verbal",
-    "Python",
-    "SQL",
-    "JavaScript",
-  ],
-  difficulty: ["Easy", "Medium"],
   deadline: "date",
   min_cgpa: "number",
   max_backlogs: "number",
@@ -90,21 +83,6 @@ const configs = {
     "/applications",
     "applications",
     "Review submitted applications and record verified stage changes.",
-  ],
-  Notifications: [
-    "/notifications",
-    "notifications",
-    "Review updates and complete training assigned by the placement office.",
-  ],
-  "Question bank": [
-    "/admin/questions",
-    "questions",
-    "Create a question or review existing answers and explanations.",
-  ],
-  "Learning resources": [
-    "/resources",
-    "resources",
-    "Explore the learning links used in student roadmaps.",
   ],
   "Model versions": [
     "/admin/model-versions",
@@ -251,7 +229,9 @@ export default function WorkspacePage({ page, returnDrive, onPlacementCheck }) {
     "Mock interviews": MockInterviews,
     "Resume analyzer": ResumeAnalyzer,
     "Skill tests": SkillTests,
-    "Portfolio analyzer": PortfolioAnalyzer,
+    "Question bank": QuestionBank,
+    "Learning resources": () => <LearningLibrary admin />,
+    "Learning library": LearningLibrary,
     "Training & skill gaps": Training,
   }[page];
   return Screen ? (
@@ -323,36 +303,11 @@ function Workspace({ page, returnDrive, onPlacementCheck }) {
       {load.pending && <p role="status">Loading…</p>}
       {data && (
         <section className="panel workspace-panel">
-          {page === "Question bank" && (
-            <details>
-              <summary>Add a question</summary>
-              <QuestionEditor action={action} />
-            </details>
-          )}
-          {page === "Notifications" &&
-            data.training?.map((t) => (
-              <article className="workspace-record" key={t.id}>
-                <b>Training assignment</b>
-                <p>{t.title}</p>
-                {t.status === "assigned" ? (
-                  <button
-                    className="button-primary"
-                    disabled={busy}
-                    onClick={() => action("/training/" + t.id, {}, "PATCH")}
-                  >
-                    Mark training complete
-                  </button>
-                ) : (
-                  <p>Completed · self-reported</p>
-                )}
-              </article>
-            ))}
-          {key && records.length === 0 && !data.training?.length && (
+          {key && records.length === 0 && (
             <p>
               {{
                 plans: "Generate a roadmap to see weekly tasks here.",
                 drives: "No drives available.",
-                notifications: "You are up to date.",
                 applications: "No applications yet.",
               }[key] || "No saved entries yet."}
             </p>
@@ -467,36 +422,6 @@ function Workspace({ page, returnDrive, onPlacementCheck }) {
                   )}
                 </>
               )}
-              {key === "notifications" && (
-                <>
-                  <b>{r.message}</b>
-                  <p>{when(r.created_at)}</p>
-                  {!r.read_at && (
-                    <button
-                      disabled={busy}
-                      onClick={() =>
-                        action("/notifications/" + r.id, {}, "PATCH")
-                      }
-                    >
-                      Mark read
-                    </button>
-                  )}
-                </>
-              )}
-              {key === "resources" && (
-                <a href={r.url} target="_blank" rel="noreferrer">
-                  {r.topic} · Learning resource
-                </a>
-              )}
-              {key === "questions" && (
-                <>
-                  <b>{r.question}</b>
-                  <p>
-                    {r.category} · {r.difficulty} · Answer {r.options[r.answer]}
-                  </p>
-                  <p>{r.explanation}</p>
-                </>
-              )}
               {key === "versions" && (
                 <>
                   <b>
@@ -545,9 +470,39 @@ function Plan({ plan, action }) {
           <p>
             {t.exercise} {t.criterion}
           </p>
-          <a href={t.resource} target="_blank" rel="noreferrer">
-            Learning resource
-          </a>
+          {t.resource && (
+            <a href={t.resource} target="_blank" rel="noreferrer">
+              {t.resource_title || "Learning resource"}
+            </a>
+          )}
+          {(t.references || [])
+            .filter((url) => url !== t.resource)
+            .map((url) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer">
+                Additional reference
+              </a>
+            ))}
+          {t.resource_has_pdf && (
+            <button
+              type="button"
+              className="button-secondary"
+              onClick={() =>
+                download(
+                  "/learning-resources/" + t.resource_id + "/pdf",
+                  "learning-material.pdf",
+                ).catch((e) => window.alert(e.message))
+              }
+            >
+              Download lesson PDF
+            </button>
+          )}
+          {!!t.learning_outcomes?.length && (
+            <ul>
+              {t.learning_outcomes.map((o, i) => (
+                <li key={i}>{o}</li>
+              ))}
+            </ul>
+          )}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -576,69 +531,5 @@ function Plan({ plan, action }) {
         </div>
       ))}
     </>
-  );
-}
-
-function QuestionEditor({ action }) {
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        const f = new FormData(e.target);
-        action("/admin/questions", {
-          category: f.get("category"),
-          difficulty: f.get("difficulty"),
-          question: f.get("question"),
-          options: [0, 1, 2, 3].map((i) => f.get("option" + i)),
-          answer: Number(f.get("answer")),
-          explanation: f.get("explanation"),
-        });
-      }}
-    >
-      <h3>Add a question</h3>
-      <div className="workspace-grid">
-        <label>
-          Category
-          <select name="category">
-            {fields.category.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Difficulty
-          <select name="difficulty">
-            {fields.difficulty.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Question
-          <input name="question" required />
-        </label>
-        {[0, 1, 2, 3].map((i) => (
-          <label key={i}>
-            Option {i + 1}
-            <input name={"option" + i} required />
-          </label>
-        ))}
-        <label>
-          Correct option
-          <select name="answer">
-            {[0, 1, 2, 3].map((i) => (
-              <option value={i} key={i}>
-                {i + 1}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Explanation
-          <input name="explanation" required />
-        </label>
-      </div>
-      <button className="button-primary">Add question</button>
-    </form>
   );
 }

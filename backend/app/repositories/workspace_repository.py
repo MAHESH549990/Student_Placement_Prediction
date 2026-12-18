@@ -14,7 +14,7 @@ from .json_store import read_list, write_list
 _lock = RLock()
 COLLECTIONS = {"career_plans", "interview_sessions", "assessment_attempts", "resume_reports",
                "portfolio_reports", "companies", "placement_drives", "applications", "notifications",
-               "training_tasks", "audit_logs", "question_bank"}
+               "training_tasks", "audit_logs", "question_bank", "learning_resources", "learning_completions"}
 
 
 class WorkspaceRepository:
@@ -26,15 +26,16 @@ class WorkspaceRepository:
     def _path(self, name):
         return current_app.config["DATA_DIR"] / (name + ".json")
 
-    def list(self, name, owner=None):
+    def list(self, name, owner=None, exclude=()):
         try:
             coll = self._collection(name)
             query = {"user_id": owner} if owner else {}
             if coll is not None:
                 coll.create_index([("user_id", 1), ("created_at", -1)])
-                return [{k: v for k, v in d.items() if k != "_id"} for d in coll.find(query, {"_id": 0}).sort("created_at", -1).limit(5000)]
+                projection = {"_id": 0, **{key: 0 for key in exclude}}
+                return [{k: v for k, v in d.items() if k != "_id" and k not in exclude} for d in coll.find(query, projection).sort("created_at", -1).limit(5000)]
             rows = read_list(self._path(name))
-            return [r for r in rows if not owner or r.get("user_id") == owner]
+            return [{k: v for k, v in r.items() if k not in exclude} for r in rows if not owner or r.get("user_id") == owner]
         except PyMongoError as exc:
             raise StorageUnavailable() from exc
 
@@ -83,6 +84,21 @@ class WorkspaceRepository:
         except PyMongoError as exc:
             raise StorageUnavailable() from exc
         return row
+
+    def create_many(self, name, entries):
+        """Insert a validated batch with one storage operation."""
+        rows = [dict(entry, id=str(uuid.uuid4()), created_at=datetime.now(timezone.utc).isoformat())
+                for entry in entries]
+        try:
+            coll = self._collection(name)
+            if coll is not None:
+                coll.insert_many([dict(row, _id=row["id"]) for row in rows])
+            else:
+                with _lock:
+                    write_list(self._path(name), [*rows, *read_list(self._path(name))])
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+        return rows
 
     def update(self, name, key, changes, owner=None, expected=None):
         query = {"id": key, **({"user_id": owner} if owner else {}), **(expected or {})}

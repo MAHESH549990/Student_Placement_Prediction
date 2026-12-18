@@ -53,19 +53,46 @@ async function capture(page, info, name) {
     animations: "disabled",
   });
 }
+async function checkHeader(page, info, admin = false) {
+  const role = admin ? "admin" : "student";
+  const header = page.locator(".topbar");
+  const bell = button(header, "Notifications");
+  const profile = button(header, "View profile");
+  const dialog = header.getByRole("dialog");
+  await expect(page.locator(".sidebar")).not.toContainText("Notifications");
+  await bell.click();
+  await expect(dialog).toHaveAccessibleName("Notifications");
+  if (!admin) await expect(dialog).toContainText("You're all caught up");
+  await profile.click();
+  await expect(dialog).toHaveAccessibleName("My profile");
+  await expect(dialog).toContainText(admin ? "Administrator" : "Student");
+  await expect(dialog).toContainText("@example.test");
+  await expect(dialog.locator("code")).not.toBeEmpty();
+  await expect(dialog).toBeInViewport({ ratio: 1 });
+  await capture(page, info, role + "-profile");
+  await button(dialog, "Copy account ID").click();
+  await expect(dialog.getByRole("status")).toHaveText(/Copied|Select the ID/);
+  await page.keyboard.press("Escape");
+  await expect(profile).toBeFocused();
+  await expect(dialog).toHaveCount(0);
+  await profile.click();
+  await header.locator(".crumb").click();
+  await expect(dialog).toHaveCount(0);
+}
+
 test("responsive screens", async ({ page }, info) => {
   await capture(page, info, "login");
   await account(page, info, "layout");
   await capture(page, info, "dashboard");
+  await checkHeader(page, info);
   for (const name of [
     "Resume analyzer",
     "Skill tests",
-    "Portfolio analyzer",
+    "Learning library",
     "Placement check",
     "Career roadmap",
     "Mock interviews",
     "Progress",
-    "Notifications",
     "Career simulator",
     "My applications",
     "Placement drives",
@@ -138,35 +165,11 @@ test("practice and reports", async ({ page, request }, info) => {
   await expect(
     page.getByText("2 of 2 catalog skills", { exact: false }),
   ).toBeVisible();
-  await go(page, "Portfolio analyzer");
-  await page.locator("input[type=url]").fill("https://example.org/invalid");
-  await button(page, "Review portfolio").click();
-  await expect(page.getByRole("alert")).toContainText("github.com");
-  await page.route("**/api/portfolio/analyze", (route) =>
-    route.fulfill({
-      status: 201,
-      json: {
-        url: "https://github.com/example/demo",
-        language: "Python",
-        checks: [
-          {
-            title: "README",
-            tip: "Check setup instructions.",
-            paths: [
-              {
-                name: "README.md",
-                url: "https://github.com/example/demo/blob/main/README.md",
-              },
-            ],
-          },
-        ],
-      },
-    }),
-  );
-  await page.locator("input[type=url]").fill("https://github.com/example/demo");
-  await button(page, "Review portfolio").click();
-  await expect(page.getByText("Check setup instructions.")).toBeVisible();
-  await capture(page, info, "portfolio-report");
+  await go(page, "Learning library");
+  await expect(
+    page.getByRole("heading", { name: "Learning materials" }),
+  ).toBeVisible();
+  await expect(button(page, "Portfolio analyzer")).toHaveCount(0);
   await go(page, "Progress");
   await page
     .locator(".activity-filters")
@@ -283,7 +286,7 @@ test("student progress bars and roadmap", async ({ page }, info) => {
   await expect(page.getByText(/change is hidden/)).toBeVisible();
   await expect(page.getByText(/percentage points since/)).toHaveCount(0);
 });
-test("office and student", async ({ page, browser }, info) => {
+test("office and student", async ({ page, browser, request }, info) => {
   await account(page, info, "learner");
   await go(page, "Placement check");
   const profile = ["7.4", "76", "72", "2", "1", "0"];
@@ -354,6 +357,7 @@ test("office and student", async ({ page, browser }, info) => {
     office.getByText("Regularized Logistic Regression", { exact: true }),
   ).toBeVisible();
   await capture(office, info, "overview");
+  await checkHeader(office, info, true);
   for (const name of [
     "Students",
     "Question bank",
@@ -366,6 +370,68 @@ test("office and student", async ({ page, browser }, info) => {
     await expect(office.locator(".page-content .panel").first()).toBeVisible();
     await capture(office, info, name.replaceAll(" ", "-"));
   }
+  await go(office, "Question bank");
+  await button(office, "Add question").click();
+  const topic = "Data structures " + info.project.name;
+  await office.getByLabel("Topic", { exact: true }).fill(topic);
+  await office.getByLabel("Question group").selectOption("Technical");
+  await office.getByLabel("Question difficulty").selectOption("Hard");
+  await office
+    .getByLabel("Question", { exact: true })
+    .fill("Which structure is FIFO?");
+  for (const [i, value] of ["Queue", "Stack", "Heap", "Tree"].entries())
+    await office.getByLabel("Option " + (i + 1), { exact: true }).fill(value);
+  await office
+    .getByLabel("Explanation")
+    .fill("A queue removes the oldest item first.");
+  await button(office, "Save question").click();
+  await expect(office.getByText("Question saved.")).toBeVisible();
+  await office.getByText("Import questions from CSV").click();
+  const questionCsv = [
+    "category,group,difficulty,question,option1,option2,option3,option4,answer,explanation",
+    "SQL,Technical,Hard,Which statement creates a table?,CREATE TABLE,SELECT,DROP,UPDATE,1,CREATE TABLE creates a table.",
+  ].join("\n");
+  await office.locator('input[type="file"]').setInputFiles({
+    name: "questions.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(questionCsv),
+  });
+  await button(office, "Import CSV").click();
+  await expect(office.getByText("1 question imported.")).toBeVisible();
+  await go(office, "Learning resources");
+  await button(office, "Add resource").click();
+  const lessonTitle = "Full stack API lesson " + info.project.name;
+  await office.getByLabel("Resource title").fill(lessonTitle);
+  await office
+    .getByLabel("Topic", { exact: true })
+    .fill("Full stack development");
+  await office.getByLabel("Roadmap role").selectOption("Full stack developer");
+  await office.getByLabel("Publication status").selectOption("published");
+  await office
+    .getByLabel("Description")
+    .fill("Build an API and connect a browser form.");
+  await office.getByLabel("Learning outcomes").fill("Build a working API");
+  const lesson = await request.get("http://127.0.0.1:5057/sample.pdf");
+  await office.locator("input[type=file]").setInputFiles({
+    name: "lesson.pdf",
+    mimeType: "application/pdf",
+    buffer: await lesson.body(),
+  });
+  await button(office, "Save resource").click();
+  await expect(office.getByText("Learning resource saved.")).toBeVisible();
+  await go(page, "Learning library");
+  const card = page.locator(".library-card").filter({ hasText: lessonTitle });
+  await expect(card).toBeVisible();
+  const download = page.waitForEvent("download");
+  await button(card, "PDF").click();
+  expect((await download).suggestedFilename()).toBe("learning-material.pdf");
+  await button(card, "Mark complete").click();
+  await expect(page.getByText("Learning progress saved.")).toBeVisible();
+  await go(page, "Skill tests");
+  await page.getByRole("radio", { name: topic, exact: true }).check();
+  await button(page, "Start test").click();
+  await expect(page.getByText(/Which structure is FIFO/)).toBeVisible();
+  await go(office, "Training & skill gaps");
   await expect(
     office.getByText("Areas for practice", { exact: true }),
   ).toBeVisible();
@@ -374,10 +440,34 @@ test("office and student", async ({ page, browser }, info) => {
   await office.locator("textarea[name=title]").fill("Practice one SQL join");
   await button(office, "Assign training").click();
   await expect(office.getByText(/Training assigned to/)).toBeVisible();
-  await go(page, "Notifications");
+  await button(page, "Notifications").click();
+  await expect(page.locator(".inbox-badge")).toHaveText("1");
+  await expect(page.getByRole("dialog")).toContainText("Practice one SQL join");
+  await expect(page.getByRole("dialog")).toBeInViewport({ ratio: 1 });
+  await capture(page, info, "student-inbox");
   await button(page, "Mark training complete").click();
   await expect(page.getByText("Completed · self-reported")).toBeVisible();
+  await button(page, "Unread (1)").click();
   await button(page, "Mark read").click();
+  await expect(page.getByText("No unread notifications")).toBeVisible();
+  await expect(page.locator(".inbox-badge")).toHaveCount(0);
+  await button(page, "Training").click();
+  await expect(page.getByText("Completed · self-reported")).toBeVisible();
+  await button(page, "Close notifications").click();
+  await button(office, "Notifications").click();
+  const adminPanel = office.getByRole("dialog");
+  await expect(adminPanel).toContainText("reported completing");
+  await expect(adminPanel).toBeInViewport({ ratio: 1 });
+  await capture(office, info, "office-inbox");
+  await button(adminPanel, "Mark read").first().click();
+  await expect(
+    adminPanel.locator(".inbox-item").first().getByText("Mark read"),
+  ).toHaveCount(0);
+  await button(adminPanel, "Training & skill gaps").first().click();
+  await expect(adminPanel).toHaveCount(0);
+  await expect(office.locator(".assignment").first()).toContainText(
+    "Completed · self-reported",
+  );
   await go(office, "Companies & drives");
   for (const [name, value] of Object.entries({
     title: "Practice " + info.project.name,
@@ -454,7 +544,11 @@ test("office and student", async ({ page, browser }, info) => {
       office.getByText(stage, { exact: true }).first(),
     ).toBeVisible();
   }
-  await go(page, "My applications");
+  await button(page, "Notifications").click();
+  await expect(page.getByRole("dialog")).toContainText("Example · Placed");
+  await capture(page, info, "application-updates");
+  await button(page.getByRole("dialog"), "My applications").first().click();
+  await expect(page.locator(".crumb b")).toHaveText("My applications");
   await expect(page.getByText("Placed", { exact: true })).toBeVisible();
   await go(office, "Training & skill gaps");
   await expect(
@@ -521,10 +615,20 @@ test("other viewport sizes and request failures", async ({ page }, info) => {
     ? [320, 768]
     : [1024, 1280]) {
     await page.setViewportSize({ width, height: 800 });
+    for (const name of ["Notifications", "View profile"]) {
+      await button(page, name).click();
+      const panel = page.getByRole("dialog");
+      await expect(panel).toBeInViewport({ ratio: 1 });
+      await expect(panel).toBeVisible();
+      expect(
+        await panel.evaluate((el) => el.scrollWidth <= el.clientWidth),
+      ).toBe(true);
+      await page.keyboard.press("Escape");
+    }
     for (const name of [
       "My dashboard",
       "Resume analyzer",
-      "Portfolio analyzer",
+      "Learning library",
       "Skill tests",
       "Placement check",
     ]) {
@@ -532,6 +636,16 @@ test("other viewport sizes and request failures", async ({ page }, info) => {
       await capture(page, info, width + "-" + name.replaceAll(" ", "-"));
     }
   }
+  await page.route("**/api/notifications", (route) =>
+    route.fulfill({ status: 503, json: { error: "Inbox unavailable" } }),
+  );
+  await button(page, "Notifications").click();
+  const panel = page.getByRole("dialog");
+  await expect(panel.getByRole("alert")).toContainText("Inbox unavailable");
+  await page.unroute("**/api/notifications");
+  await button(panel, "Retry").click();
+  await expect(panel).toContainText("You're all caught up");
+  await button(page, "Close notifications").click();
   await page.route("**/api/resume-reports", (route) =>
     route.fulfill({ status: 503, json: { error: "Temporary outage" } }),
   );

@@ -1,5 +1,4 @@
 """Integration checks using isolated local storage and synthetic accounts."""
-import base64
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 import os
@@ -36,6 +35,9 @@ class PlatformTests(unittest.TestCase):
             response = cls.client.post("/api/auth/signup", json={"name": f"Demo {n}",
                 "email": f"demo{n}@example.test", "password": "test-password-123"})
             cls.headers.append({"Authorization": "Bearer " + response.json["token"]})
+        officer = cls.client.post("/api/auth/signup", json={"name": "Officer", "email": "officer@example.test",
+            "password": "test-password-123", "admin_code": "test-admin-" * 5})
+        cls.admin = {"Authorization": "Bearer " + officer.json["token"]}
 
     @classmethod
     def tearDownClass(cls):
@@ -118,31 +120,70 @@ class PlatformTests(unittest.TestCase):
             json={"profile": {"skills": ["ML", "scikit-learn", "SQL"]}})
         self.assertEqual(corrected.json["match_percent"], 100)
 
-    @patch("app.services.portfolio_service.github")
-    def test_portfolio(self, github):
-        def analyze(url):
-            return self.client.post("/api/portfolio/analyze", headers=self.headers[0], json={"url": url})
-        for invalid in ("https://example.org/sample", "http://github.com/example", "https://github.com/demo/../file"):
-            self.assertEqual(analyze(invalid).status_code, 400)
-        github.assert_not_called()
-        github.side_effect = [[{"full_name": "example/demo", "private": False}],
-            {"size": 1, "language": "Python", "default_branch": "main"},
-            {"tree": [{"path": p, "type": "blob"} for p in ["README.md", "tests/check.py", "requirements.txt"]]},
-            {"content": base64.b64encode(b"Installation, usage and testing").decode()}]
-        url = analyze("https://github.com/example").json["repositories"][0]
-        report = analyze(url).json
-        self.assertEqual([len(c["paths"]) for c in report["checks"]], [1, 1, 1])
-        self.assertEqual(self.client.get("/api/portfolio-reports", headers=self.headers[1]).json["reports"], [])
-
-    def test_portfolio_provider_errors(self):
-        from urllib.error import HTTPError
-        with patch("app.services.portfolio_service.build_opener") as opener:
-            for exc, status in ((TimeoutError(), 503), (HTTPError("", 404, "", {}, None), 404),
-                                (HTTPError("", 403, "", {}, None), 429)):
-                opener.return_value.open.side_effect = exc
-                response = self.client.post("/api/portfolio/analyze", headers=self.headers[0],
-                                            json={"url": "https://github.com/example/demo"})
-                self.assertEqual(response.status_code, status)
+    def test_managed_learning_and_questions(self):
+        admin = self.admin
+        student, other = self.headers
+        endpoint = "/api/admin/learning-resources"
+        material = {"title": "Full stack basics", "topic": "Full stack development", "role": "Full stack developer",
+                    "description": "Connect a browser to an API.", "outcomes": ["Build a working API"], "status": "draft",
+                    "references": ["https://example.org/guide"]}
+        self.assertEqual(self.client.post(endpoint, headers=student, json=material).status_code, 403)
+        self.assertEqual(self.client.post(endpoint, headers=admin, json={**material, "references": []}).status_code, 400)
+        self.assertEqual(self.client.post(endpoint, headers=admin, json={**material, "url": "https://example.org",
+            "references": ["javascript:alert(1)"]}).status_code, 400)
+        self.assertEqual(self.client.post(endpoint, headers=admin, data={**material, "outcomes": "[]", "references": "[]",
+            "pdf": (BytesIO(b"invalid"), "bad.pdf")}).status_code, 400)
+        with pymupdf.open() as doc:
+            doc.new_page().insert_text((30, 30), "Full stack lesson")
+            response = self.client.post(endpoint, headers=admin, data={**material,
+                "outcomes": '["Build a working API"]', "references": '["https://example.org/guide"]',
+                "pdf": (BytesIO(doc.tobytes()), "lesson.pdf")})
+        self.assertEqual(response.status_code, 201, response.json)
+        resource = response.json
+        self.assertNotIn("pdf_data", resource)
+        self.assertEqual(resource["references"], ["https://example.org/guide"])
+        path = "/api/learning-resources/" + resource["id"]
+        self.assertEqual(self.client.get(path + "/pdf", headers=student).status_code, 404)
+        self.assertEqual(self.client.get("/api/learning-resources", headers=student).json["resources"], [])
+        self.assertEqual(self.client.patch(endpoint + "/" + resource["id"], headers=admin,
+                                           json={"status": "published"}).status_code, 200)
+        self.assertEqual(self.client.get(path + "/pdf", headers=student).mimetype, "application/pdf")
+        self.assertEqual(self.client.patch(path + "/completion", headers=student, json={"completed": True}).status_code, 200)
+        self.assertTrue(self.client.get("/api/learning-resources", headers=student).json["resources"][0]["completed"])
+        self.assertFalse(self.client.get("/api/learning-resources", headers=other).json["resources"][0]["completed"])
+        plan = self.client.post("/api/career-plans", headers=student,
+            json={"role": "Full stack developer", "hours": 5, "duration": 30}).json["plan"]
+        self.assertEqual(plan["tasks"][0]["resource_id"], resource["id"])
+        question = {"category": "Data structures", "group": "Technical", "difficulty": "Hard",
+                    "question": "Which structure uses FIFO?", "options": ["Queue", "Stack", "Heap", "Tree"],
+                    "answer": 0, "explanation": "A queue removes the oldest item first."}
+        self.assertEqual(self.client.post("/api/admin/questions", headers=student, json=question).status_code, 403)
+        created = self.client.post("/api/admin/questions", headers=admin, json=question).json
+        catalog = self.client.get("/api/assessments/catalog", headers=student).json
+        self.assertEqual(catalog["categories"]["Data structures"]["Hard"], 1)
+        attempt = self.client.post("/api/assessments/start", headers=student,
+            json={"category": "Data structures", "difficulty": "Hard", "count": 1}).json
+        self.assertNotIn("answer", attempt["questions"][0])
+        self.assertEqual(self.client.patch("/api/admin/questions/" + created["id"], headers=admin,
+                                           json={"archived": True}).status_code, 200)
+        self.assertNotIn("Data structures", self.client.get("/api/assessments/catalog", headers=student).json["categories"])
+        q = attempt["questions"][0]
+        result = self.client.post("/api/assessments/" + attempt["id"] + "/submit", headers=student,
+                                  json={"answers": {q["id"]: q["options"].index("Queue")}})
+        self.assertEqual(result.json["score"], 1)
+        csv_data = ("category,group,difficulty,question,option1,option2,option3,option4,answer,explanation\n"
+                    "SQL,Technical,Hard,Which command creates a table?,CREATE TABLE,SELECT,DROP,UPDATE,1,CREATE TABLE creates a table.\n")
+        import_path = "/api/admin/questions/import"
+        self.assertEqual(self.client.post(import_path, headers=student,
+            data={"file": (BytesIO(csv_data.encode()), "questions.csv")}).status_code, 403)
+        imported = self.client.post(import_path, headers=admin,
+            data={"file": (BytesIO(csv_data.encode()), "questions.csv")})
+        self.assertEqual(imported.json["imported"], 1)
+        bad = csv_data + "SQL,Technical,Hard,Invalid question,A,B,C,D,9,Invalid answer index.\n"
+        self.assertEqual(self.client.post(import_path, headers=admin,
+            data={"file": (BytesIO(bad.encode()), "bad.csv")}).status_code, 400)
+        questions = self.client.get("/api/admin/questions", headers=admin).json["questions"]
+        self.assertEqual(sum(q["question"] == "Which command creates a table?" for q in questions), 1)
 
     def test_timeout_and_concurrent_grading(self):
         first = self.headers[0]
@@ -337,10 +378,48 @@ class PlatformTests(unittest.TestCase):
             service.students.create({"user_id": owner, "sgpa": 9, "backlogs": 0})
             self.assertEqual(check(first)["missing_fields"], ["cgpa"])
 
+    def test_notification_ownership_and_training(self):
+        path = "/api/notifications"
+        student, other = self.headers
+        self.assertEqual(self.client.get(path).status_code, 401)
+        owner = self.client.get("/api/auth/me", headers=student).json["user"]["id"]
+        profile = self.client.post("/api/students", headers=student, json={"cgpa": 8, "tenth_percentage": 80, "twelfth_percentage": 80,
+            "projects": 2, "internships": 1, "backlogs": 0, "degree": "Computer Science", "technical_skills": "Python"})
+        self.assertEqual(profile.status_code, 201, profile.json)
+        assigned = self.client.post("/api/admin/training", headers=self.admin,
+            json={"user_id": owner, "title": "Practice queries"})
+        self.assertEqual(assigned.status_code, 201, assigned.json)
+        task = assigned.json
+        item, = self.client.get(path, headers=student).json["notifications"]
+        self.assertEqual(item["task_id"], task["id"])
+        self.assertIsNone(item["read_at"])
+        for headers in [other, self.admin]:
+            self.assertEqual(self.client.get(path, headers=headers).json, {"notifications": [], "training": []})
+            self.assertEqual(self.client.patch(f"{path}/{item['id']}", headers=headers).status_code, 404)
+        self.assertTrue(self.client.patch(f"{path}/{item['id']}", headers=student).json["read_at"])
+        complete = f"/api/training/{task['id']}"
+        self.assertEqual(self.client.patch(complete, headers=other).status_code, 404)
+        self.assertEqual(self.client.patch(complete, headers=self.admin).status_code, 403)
+        self.assertEqual(self.client.patch(complete, headers=student).status_code, 200)
+        self.assertEqual(self.client.patch(complete, headers=student).status_code, 404)
+        notice, = self.client.get(path, headers=self.admin).json["notifications"]
+        self.assertEqual(notice["type"], "training_complete")
+        self.assertEqual(self.client.patch(f"{path}/{notice['id']}", headers=student).status_code, 404)
+        self.assertTrue(self.client.patch(f"{path}/{notice['id']}", headers=self.admin).json["read_at"])
+        self.assertTrue(self.client.get(path, headers=self.admin).json["notifications"][0]["read_at"])
+
+        # A failed alert must not lose the assignment or encourage resubmission.
+        with patch("app.controllers.workspace_controller.inbox.repo.create", side_effect=StorageUnavailable()), \
+                self.assertLogs(self.app.logger, level="WARNING"):
+            response = self.client.post("/api/admin/training", headers=self.admin,
+                json={"user_id": owner, "title": "Review SQL"})
+        self.assertEqual(response.status_code, 201)
+        saved = self.client.get(path, headers=student).json
+        self.assertIn(response.json["id"], [task["id"] for task in saved["training"]])
+        self.assertEqual(len(saved["notifications"]), 1)
+
     def test_admin_drive(self):
-        response = self.client.post("/api/auth/signup", json={"name": "Officer", "email": "officer@example.test",
-            "password": "test-password-123", "admin_code": "test-admin-" * 5})
-        admin = {"Authorization": "Bearer " + response.json["token"]}
+        admin = self.admin
         student = self.headers[0]
         self.client.post("/api/students", headers=student, json={"cgpa": 8, "tenth_percentage": 80,
             "twelfth_percentage": 80, "backlogs": 0, "projects": 2, "internships": 1,
@@ -356,6 +435,11 @@ class PlatformTests(unittest.TestCase):
             json={"stage": "Placed"}).status_code, 409)
         self.assertEqual(self.client.patch(f"/api/admin/applications/{application['id']}", headers=admin,
             json={"stage": "Shortlisted"}).status_code, 200)
+        received, = self.client.get("/api/notifications", headers=admin).json["notifications"]
+        self.assertEqual(received["type"], "application")
+        update, = self.client.get("/api/notifications", headers=student).json["notifications"]
+        self.assertIn("Shortlisted", update["message"])
+        self.assertEqual(self.client.get("/api/notifications", headers=self.headers[1]).json["notifications"], [])
         self.assertEqual(self.client.get("/api/admin/reports/assessments.csv", headers=admin).status_code, 200)
 
 

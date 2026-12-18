@@ -1,0 +1,2001 @@
+student_id,cgpa,tenth_percentage,twelfth_percentage,technical_skills,projects,internships,backlogs,degree,placed
+SYN20-0001,7.88,76.4,77.0,React,1,2,0,Mechanical,1
+SYN20-0002,7.61,67.7,68.6,CSS,1,0,0,Mechanical,1
+SYN20-0003,6.01,64.7,69.8,React,0,2,0,Mechanical,0
+SYN20-0004,5.01,64.4,51.7,CSS,4,1,1,Computer Science,0
+SYN20-0005,7.01,62.0,57.3,SQL,3,2,1,Information Technology,0
+SYN20-0006,5.7,72.0,58.8,C++,3,0,1,Information Technology,0
+SYN20-0007,7.26,83.3,76.5,JavaScript,2,0,0,Other,1
+SYN20-0008,9.1,82.9,68.1,C++,3,0,0,Computer Science,1
+SYN20-0009,6.35,70.4,76.0,C++,3,0,0,Information Technology,1
+SYN20-0010,6.39,71.7,58.4,Java,0,0,1,Mechanical,0
+SYN20-0011,7.08,74.0,70.4,C++,2,0,0,Information Technology,0
+SYN20-0012,5.14,65.8,78.3,SQL,6,3,3,Business,0
+SYN20-0013,8.58,95.1,84.3,HTML,4,0,0,Electronics,1
+SYN20-0014,6.68,78.9,81.0,Data Science,7,2,0,Information Technology,1
+SYN20-0015,8.28,79.2,72.5,Python,3,1,0,Business,1
+SYN20-0016,5.24,64.1,79.0,SQL,4,1,0,Computer Science,0
+SYN20-0017,7.54,74.6,80.4,JavaScript,1,2,0,Computer Science,1
+SYN20-0018,6.52,69.7,76.3,React,2,1,0,Business,1
+SYN20-0019,5.47,55.5,53.0,SQL,1,2,1,Computer Science,0
+SYN20-0020,6.74,64.8,88.7,CSS,3,1,0,Electronics,0
+SYN20-0021,6.17,64.1,62.3,HTML,1,0,2,Computer Science,0
+SYN20-0022,7.66,79.3,74.1,Java,3,0,0,Information Technology,1
+SYN20-0023,6.59,72.5,67.8,JavaScript,0,0,0,Information Technology,0
+SYN20-0024,8.91,76.5,87.1,JavaScript,1,3,0,Business Analytics,1
+SYN20-0025,8.22,84.2,87.4,React,2,2,1,Computer Science,1
+SYN20-0026,9.19,86.1,86.0,Python,4,2,0,Computer Science,1
+SYN20-0027,8.86,87.8,85.6,Data Science,2,0,0,Business Analytics,1
+SYN20-0028,9.26,84.0,98.0,Data Science,1,0,0,Computer Science,1
+SYN20-0029,5.2,60.2,56.6,Cybersecurity,4,3,1,Mechanical,1
+SYN20-0030,8.01,72.6,73.2,C++,2,0,0,Computer Science,1
+SYN20-0031,6.75,73.2,76.4,Cybersecurity,4,1,3,Information Technology,0
+SYN20-0032,5.17,65.2,64.8,Data Science,2,0,2,Computer Science,0
+SYN20-0033,6.9,75.2,56.3,C++,2,0,0,Information Technology,0
+SYN20-0034,4.02,54.9,52.6,HTML,0,1,2,Other,0
+SYN20-0035,7.86,87.6,75.4,JavaScript,0,2,0,Information Technology,1
+SYN20-0036,5.3,77.7,69.4,Data Science,7,0,0,Mechanical,0
+SYN20-0037,8.55,85.9,92.3,JavaScript,3,0,0,Mechanical,1
+SYN20-0038,8.53,89.5,87.4,Cybersecurity,1,0,1,Computer Science,1
+SYN20-0039,5.95,56.1,67.4,C++,1,1,1,Electronics,0
+SYN20-0040,7.41,78.1,62.6,React,0,0,1,Other,0
+SYN20-0041,7.05,80.2,72.3,SQL,3,0,0,Information Technology,1
+SYN20-0042,7.71,81.8,86.0,Python,4,3,0,Information Technology,1
+SYN20-0043,6.59,77.8,74.6,SQL,7,3,0,Computer Science,1
+SYN20-0044,7.18,68.6,61.9,Cybersecurity,2,2,1,Electronics,1
+SYN20-0045,6.39,68.5,72.0,Cybersecurity,4,0,0,Business Analytics,1
+SYN20-0046,6.72,66.7,66.0,Cybersecurity,1,1,0,Information Technology,0
+SYN20-0047,9.37,88.2,86.4,Cybersecurity,2,1,0,Computer Science,1
+SYN20-0048,9.19,94.6,99.4,Python,4,2,0,Information Technology,1
+SYN20-0049,7.32,59.4,68.9,Data Science,3,0,3,Other,0
+SYN20-0050,9.98,86.7,87.5,Python,4,1,0,Mechanical,1
+SYN20-0051,4.1,65.6,53.3,CSS,1,0,2,Information Technology,0
+SYN20-0052,7.94,73.0,86.8,Data Science,2,0,0,Information Technology,1
+SYN20-0053,6.11,94.6,71.5,Cybersecurity,2,1,0,Computer Science,0
+SYN20-0054,5.92,59.2,59.2,Java,6,1,0,Other,1
+SYN20-0055,6.72,75.1,78.1,CSS,1,2,0,Computer Science,1
+SYN20-0056,5.95,75.2,64.9,Data Science,6,1,2,Business,1
+SYN20-0057,6.98,77.8,75.2,Cybersecurity,2,2,1,Mechanical,1
+SYN20-0058,7.92,75.8,68.9,Data Science,1,1,0,Business,1
+SYN20-0059,9.85,81.2,90.4,C++,3,1,0,Electronics,0
+SYN20-0060,8.49,89.4,79.1,Cybersecurity,0,2,0,Electronics,1
+SYN20-0061,4.61,66.2,65.5,SQL,3,3,1,Business,0
+SYN20-0062,7.69,77.0,90.3,C++,0,0,0,Computer Science,1
+SYN20-0063,5.19,48.6,58.8,Cybersecurity,3,0,0,Computer Science,0
+SYN20-0064,7.44,77.8,74.1,Java,2,0,0,Computer Science,1
+SYN20-0065,6.62,83.8,67.3,CSS,1,0,0,Other,0
+SYN20-0066,7.45,73.4,90.3,SQL,4,1,0,Information Technology,1
+SYN20-0067,7.1,78.5,91.6,SQL,6,0,0,Information Technology,1
+SYN20-0068,6.8,64.6,70.5,C++,0,0,0,Information Technology,0
+SYN20-0069,4.63,53.7,61.0,Cybersecurity,2,1,2,Information Technology,0
+SYN20-0070,8.67,88.1,86.6,C++,4,0,0,Computer Science,1
+SYN20-0071,5.93,65.9,72.8,C++,3,1,0,Computer Science,0
+SYN20-0072,8.48,80.5,76.7,JavaScript,2,0,0,Other,1
+SYN20-0073,7.48,85.4,85.2,Python,2,0,0,Business Analytics,1
+SYN20-0074,7.38,74.7,71.3,HTML,1,1,2,Business Analytics,1
+SYN20-0075,7.17,67.7,98.8,React,2,0,2,Business Analytics,0
+SYN20-0076,5.55,52.7,45.9,SQL,1,1,3,Computer Science,0
+SYN20-0077,6.64,76.4,53.1,Python,2,3,0,Other,1
+SYN20-0078,6.41,49.9,66.4,Java,2,2,2,Mechanical,0
+SYN20-0079,8.09,75.8,70.6,Cybersecurity,3,0,0,Other,0
+SYN20-0080,7.1,70.7,67.9,Cybersecurity,1,0,0,Mechanical,0
+SYN20-0081,7.86,76.8,74.1,Java,6,1,1,Information Technology,1
+SYN20-0082,8.42,74.9,68.2,Data Science,2,2,0,Business,1
+SYN20-0083,7.91,76.7,65.9,HTML,3,0,0,Business Analytics,0
+SYN20-0084,7.49,80.9,78.8,React,3,0,0,Information Technology,1
+SYN20-0085,5.95,66.6,80.9,Python,1,0,1,Information Technology,0
+SYN20-0086,8.13,93.2,76.9,Python,3,1,0,Information Technology,1
+SYN20-0087,7.09,81.4,75.2,Cybersecurity,2,1,0,Other,1
+SYN20-0088,7.33,83.4,80.2,HTML,3,2,0,Business Analytics,1
+SYN20-0089,7.02,73.8,60.6,SQL,1,0,0,Mechanical,0
+SYN20-0090,8.08,83.3,56.6,JavaScript,3,0,0,Computer Science,1
+SYN20-0091,6.73,77.2,69.5,HTML,3,2,0,Information Technology,1
+SYN20-0092,7.57,75.1,77.1,HTML,5,0,0,Information Technology,1
+SYN20-0093,7.12,72.8,81.2,Data Science,2,2,0,Electronics,1
+SYN20-0094,6.92,68.2,73.2,CSS,4,0,0,Mechanical,1
+SYN20-0095,7.55,73.9,63.7,Cybersecurity,2,1,0,Computer Science,1
+SYN20-0096,8.19,68.1,73.4,Cybersecurity,0,3,1,Computer Science,1
+SYN20-0097,7.64,77.0,72.4,Java,7,1,0,Computer Science,1
+SYN20-0098,8.42,66.6,71.1,Cybersecurity,3,1,1,Computer Science,1
+SYN20-0099,7.95,77.9,86.7,Cybersecurity,0,0,1,Computer Science,1
+SYN20-0100,6.07,78.4,68.2,React,1,1,1,Mechanical,0
+SYN20-0101,7.25,71.0,70.4,SQL,4,0,1,Business Analytics,1
+SYN20-0102,6.43,77.9,65.3,Java,3,3,0,Mechanical,1
+SYN20-0103,7.53,81.1,80.6,Data Science,7,0,2,Business Analytics,1
+SYN20-0104,6.74,70.1,73.3,Python,1,1,0,Electronics,0
+SYN20-0105,5.97,62.6,67.6,React,4,1,0,Information Technology,0
+SYN20-0106,6.41,78.8,72.2,CSS,1,0,1,Business,0
+SYN20-0107,6.97,74.7,81.2,JavaScript,5,0,3,Electronics,0
+SYN20-0108,8.72,83.2,81.1,SQL,1,0,0,Business,1
+SYN20-0109,7.39,70.0,73.3,C++,1,0,1,Business,0
+SYN20-0110,8.1,76.3,69.3,CSS,2,0,0,Computer Science,0
+SYN20-0111,5.4,78.7,65.5,JavaScript,2,1,1,Information Technology,0
+SYN20-0112,6.99,80.1,66.3,Python,3,1,0,Electronics,1
+SYN20-0113,5.66,61.2,54.1,SQL,1,1,2,Mechanical,0
+SYN20-0114,7.73,82.6,71.7,CSS,1,1,2,Information Technology,1
+SYN20-0115,6.78,71.8,68.2,Java,4,1,1,Electronics,1
+SYN20-0116,7.19,79.0,83.6,CSS,8,1,0,Computer Science,1
+SYN20-0117,6.59,64.5,73.3,JavaScript,0,1,0,Business Analytics,1
+SYN20-0118,6.28,77.8,56.1,Python,4,0,0,Information Technology,1
+SYN20-0119,6.62,60.8,61.0,SQL,0,1,1,Business Analytics,0
+SYN20-0120,5.77,77.1,68.2,JavaScript,3,0,0,Information Technology,0
+SYN20-0121,8.19,76.6,73.0,SQL,2,0,0,Information Technology,1
+SYN20-0122,6.19,78.4,71.9,SQL,5,2,0,Computer Science,1
+SYN20-0123,8.12,87.5,87.6,React,1,2,0,Mechanical,1
+SYN20-0124,9.07,83.6,75.4,C++,2,0,0,Computer Science,1
+SYN20-0125,7.65,84.4,68.3,Java,4,1,0,Electronics,1
+SYN20-0126,7.82,73.1,74.6,C++,3,0,1,Mechanical,1
+SYN20-0127,7.92,90.2,79.4,Java,7,2,0,Mechanical,1
+SYN20-0128,5.51,72.7,66.2,Java,3,0,1,Information Technology,0
+SYN20-0129,7.82,85.6,70.8,JavaScript,3,1,0,Information Technology,1
+SYN20-0130,8.19,91.2,79.2,CSS,5,2,1,Computer Science,1
+SYN20-0131,8.45,76.7,83.4,Python,3,0,0,Computer Science,1
+SYN20-0132,9.59,95.2,89.9,Data Science,2,0,0,Computer Science,1
+SYN20-0133,4.81,67.8,67.0,JavaScript,0,1,0,Electronics,0
+SYN20-0134,8.39,80.0,88.0,Data Science,4,2,0,Computer Science,1
+SYN20-0135,6.82,63.4,68.0,Java,3,2,1,Computer Science,0
+SYN20-0136,5.74,50.6,60.9,CSS,4,2,0,Mechanical,1
+SYN20-0137,6.23,57.6,59.0,Cybersecurity,4,1,1,Other,0
+SYN20-0138,7.82,75.6,65.3,JavaScript,7,2,0,Computer Science,1
+SYN20-0139,8.01,79.5,85.7,React,1,0,0,Business,1
+SYN20-0140,6.29,89.8,76.5,JavaScript,1,2,0,Electronics,1
+SYN20-0141,6.31,66.3,64.3,React,1,1,2,Computer Science,0
+SYN20-0142,4.72,63.3,67.3,Data Science,3,0,1,Computer Science,0
+SYN20-0143,8.35,80.1,73.3,Python,1,0,0,Information Technology,0
+SYN20-0144,6.09,68.4,66.3,CSS,2,0,1,Information Technology,1
+SYN20-0145,5.92,67.3,72.3,C++,2,2,1,Computer Science,0
+SYN20-0146,6.71,66.6,72.7,Data Science,4,1,0,Computer Science,1
+SYN20-0147,7.9,79.2,74.8,SQL,2,1,1,Business,1
+SYN20-0148,8.72,73.5,81.4,React,4,0,1,Mechanical,1
+SYN20-0149,7.17,73.7,67.3,SQL,1,1,1,Computer Science,1
+SYN20-0150,7.7,70.2,63.9,Data Science,3,1,0,Electronics,1
+SYN20-0151,6.8,72.1,64.8,Cybersecurity,1,1,0,Electronics,0
+SYN20-0152,6.03,68.0,75.3,Data Science,3,1,1,Other,0
+SYN20-0153,7.29,68.3,72.9,Java,1,0,2,Information Technology,0
+SYN20-0154,6.55,72.2,60.1,React,2,1,1,Computer Science,0
+SYN20-0155,6.79,76.6,78.2,Python,1,1,0,Computer Science,0
+SYN20-0156,6.49,79.0,70.3,CSS,1,0,1,Electronics,0
+SYN20-0157,6.11,78.2,70.9,JavaScript,7,1,1,Business,1
+SYN20-0158,8.12,79.5,81.5,SQL,4,0,1,Business Analytics,1
+SYN20-0159,5.83,61.4,53.8,HTML,2,0,1,Electronics,0
+SYN20-0160,7.63,75.6,74.7,HTML,3,0,0,Information Technology,1
+SYN20-0161,5.95,78.8,72.8,JavaScript,0,1,0,Mechanical,0
+SYN20-0162,5.49,72.7,70.5,Data Science,3,0,0,Information Technology,0
+SYN20-0163,7.32,79.3,73.9,Data Science,5,1,1,Business Analytics,1
+SYN20-0164,8.08,83.6,76.7,SQL,3,1,0,Business,1
+SYN20-0165,6.21,55.5,55.0,Cybersecurity,0,0,1,Electronics,0
+SYN20-0166,6.32,80.8,68.8,Cybersecurity,4,0,0,Electronics,0
+SYN20-0167,7.37,72.8,73.6,React,6,1,1,Information Technology,1
+SYN20-0168,9.95,86.8,86.0,Java,3,2,0,Other,1
+SYN20-0169,6.56,69.4,65.0,SQL,3,0,0,Business Analytics,0
+SYN20-0170,6.44,76.4,67.9,React,3,1,3,Business,0
+SYN20-0171,5.35,62.1,60.5,JavaScript,3,1,2,Business Analytics,0
+SYN20-0172,9.63,94.1,80.1,React,5,1,0,Mechanical,1
+SYN20-0173,8.4,83.0,84.4,Cybersecurity,0,1,0,Business,1
+SYN20-0174,6.81,81.7,69.7,Python,4,0,0,Business,0
+SYN20-0175,9.52,58.9,86.5,React,3,2,0,Information Technology,1
+SYN20-0176,8.46,78.3,68.0,JavaScript,4,0,0,Other,1
+SYN20-0177,9.13,94.1,86.5,Java,1,2,0,Business,1
+SYN20-0178,7.06,75.2,70.8,SQL,4,0,2,Business Analytics,0
+SYN20-0179,6.39,68.8,53.3,React,5,1,2,Computer Science,0
+SYN20-0180,7.06,70.3,72.0,HTML,1,2,0,Computer Science,0
+SYN20-0181,6.69,64.2,65.0,React,2,0,1,Information Technology,0
+SYN20-0182,7.84,79.5,63.4,Cybersecurity,1,1,0,Mechanical,0
+SYN20-0183,8.06,86.8,85.0,Java,1,2,0,Computer Science,1
+SYN20-0184,5.27,70.9,57.2,Java,1,0,0,Mechanical,0
+SYN20-0185,5.86,73.2,73.3,Data Science,0,0,1,Computer Science,0
+SYN20-0186,8.29,92.6,66.8,HTML,2,1,0,Mechanical,1
+SYN20-0187,7.83,91.9,84.0,SQL,5,0,0,Information Technology,1
+SYN20-0188,5.87,69.2,59.9,React,2,1,0,Mechanical,1
+SYN20-0189,6.07,58.0,65.9,Data Science,5,0,0,Business,0
+SYN20-0190,4.55,68.7,52.2,React,2,1,0,Electronics,0
+SYN20-0191,7.15,65.0,69.9,Data Science,0,0,2,Computer Science,0
+SYN20-0192,5.76,65.5,66.8,C++,2,1,0,Computer Science,0
+SYN20-0193,8.29,75.9,81.7,Data Science,0,0,0,Other,0
+SYN20-0194,9.05,78.7,70.8,Data Science,9,0,0,Electronics,1
+SYN20-0195,5.38,63.6,56.5,CSS,1,0,0,Mechanical,0
+SYN20-0196,5.19,61.2,59.6,Cybersecurity,4,2,0,Mechanical,1
+SYN20-0197,9.47,85.9,92.8,HTML,3,0,1,Information Technology,1
+SYN20-0198,7.87,57.0,69.6,JavaScript,2,3,0,Other,1
+SYN20-0199,7.34,64.9,73.8,Data Science,2,1,1,Computer Science,1
+SYN20-0200,7.58,71.3,78.6,CSS,2,0,0,Computer Science,0
+SYN20-0201,7.36,91.2,75.7,React,2,0,0,Business Analytics,1
+SYN20-0202,5.91,75.0,71.5,React,2,1,2,Business,1
+SYN20-0203,6.95,66.3,80.3,React,2,0,0,Computer Science,0
+SYN20-0204,7.93,70.5,75.8,Java,3,1,0,Computer Science,1
+SYN20-0205,7.41,65.6,62.1,Data Science,1,0,2,Computer Science,0
+SYN20-0206,7.26,74.9,80.1,Python,4,1,0,Information Technology,1
+SYN20-0207,8.02,83.3,89.9,SQL,3,0,0,Mechanical,1
+SYN20-0208,7.1,66.0,70.0,JavaScript,2,1,0,Computer Science,1
+SYN20-0209,7.78,67.0,75.8,React,3,1,0,Electronics,1
+SYN20-0210,8.23,79.2,62.3,Data Science,5,2,0,Information Technology,1
+SYN20-0211,7.36,71.4,88.2,CSS,1,2,0,Business Analytics,0
+SYN20-0212,6.28,66.6,76.9,React,1,0,0,Computer Science,0
+SYN20-0213,8.57,82.4,67.6,Data Science,4,1,1,Mechanical,1
+SYN20-0214,3.7,48.6,45.6,Java,0,1,0,Business Analytics,0
+SYN20-0215,9.31,98.1,98.7,React,3,1,0,Computer Science,1
+SYN20-0216,6.43,93.6,67.6,C++,4,1,0,Business Analytics,1
+SYN20-0217,7.15,59.4,68.9,Data Science,0,0,1,Computer Science,0
+SYN20-0218,6.05,89.3,72.2,Data Science,1,2,0,Other,0
+SYN20-0219,7.88,93.2,64.1,Python,3,0,0,Mechanical,1
+SYN20-0220,5.82,55.8,58.6,HTML,1,0,1,Computer Science,0
+SYN20-0221,5.86,62.0,53.3,React,2,1,2,Computer Science,0
+SYN20-0222,9.46,75.0,88.9,C++,6,3,0,Computer Science,1
+SYN20-0223,6.77,58.4,58.6,CSS,2,1,1,Information Technology,0
+SYN20-0224,7.38,84.7,78.4,React,2,0,0,Electronics,1
+SYN20-0225,8.16,65.7,79.6,React,3,2,2,Business,1
+SYN20-0226,7.14,75.3,84.0,Java,4,2,0,Computer Science,1
+SYN20-0227,4.34,58.5,67.0,C++,2,2,0,Business Analytics,1
+SYN20-0228,8.61,86.5,88.4,HTML,2,0,0,Mechanical,1
+SYN20-0229,6.46,80.5,70.3,C++,3,3,0,Business Analytics,1
+SYN20-0230,5.82,78.2,70.6,Cybersecurity,4,1,0,Other,1
+SYN20-0231,4.55,66.9,52.8,Java,1,1,1,Electronics,0
+SYN20-0232,6.46,56.5,58.1,CSS,0,0,2,Computer Science,0
+SYN20-0233,6.19,60.6,57.1,Java,6,1,1,Mechanical,1
+SYN20-0234,7.63,77.5,79.7,SQL,3,0,0,Computer Science,0
+SYN20-0235,7.86,69.1,67.6,Python,0,0,0,Computer Science,0
+SYN20-0236,7.15,68.7,81.2,C++,0,2,1,Electronics,1
+SYN20-0237,8.64,74.5,85.2,Java,6,3,0,Electronics,1
+SYN20-0238,6.17,58.6,71.6,Cybersecurity,1,1,1,Computer Science,0
+SYN20-0239,6.81,77.7,72.0,Cybersecurity,1,0,0,Computer Science,0
+SYN20-0240,6.47,69.5,66.2,Java,1,0,0,Electronics,0
+SYN20-0241,7.33,63.3,59.1,HTML,6,1,1,Business Analytics,1
+SYN20-0242,7.13,70.3,70.5,CSS,2,1,0,Computer Science,1
+SYN20-0243,6.51,56.6,67.5,Java,2,0,2,Computer Science,0
+SYN20-0244,8.17,86.1,75.4,Python,3,0,0,Mechanical,1
+SYN20-0245,7.55,71.1,71.7,SQL,5,1,0,Computer Science,1
+SYN20-0246,5.73,64.4,61.7,HTML,2,0,0,Business,0
+SYN20-0247,7.84,82.3,82.2,Data Science,1,1,0,Information Technology,1
+SYN20-0248,6.8,76.1,79.8,Data Science,2,0,0,Computer Science,1
+SYN20-0249,6.95,58.2,63.5,C++,0,0,0,Electronics,0
+SYN20-0250,6.25,71.9,70.1,Data Science,3,0,1,Mechanical,0
+SYN20-0251,6.4,69.8,53.9,Java,2,2,1,Computer Science,0
+SYN20-0252,6.62,64.5,60.9,React,1,0,1,Information Technology,0
+SYN20-0253,6.68,79.3,64.8,C++,3,2,1,Business Analytics,1
+SYN20-0254,7.87,76.0,82.6,Data Science,5,3,0,Computer Science,1
+SYN20-0255,6.47,87.7,66.3,SQL,3,1,2,Business Analytics,1
+SYN20-0256,5.41,63.6,74.6,CSS,1,1,0,Business Analytics,0
+SYN20-0257,8.56,68.4,80.0,React,2,0,0,Electronics,1
+SYN20-0258,7.73,78.6,87.2,C++,3,1,2,Mechanical,0
+SYN20-0259,6.09,64.9,55.5,SQL,0,2,1,Mechanical,0
+SYN20-0260,7.83,81.4,79.5,JavaScript,2,2,2,Information Technology,1
+SYN20-0261,3.93,58.4,65.9,React,6,1,1,Information Technology,0
+SYN20-0262,7.4,78.8,81.8,Data Science,2,0,1,Computer Science,0
+SYN20-0263,5.87,97.7,73.4,Java,1,1,1,Computer Science,0
+SYN20-0264,7.48,71.0,66.1,Data Science,2,3,1,Computer Science,1
+SYN20-0265,6.32,71.0,73.2,React,3,0,0,Information Technology,0
+SYN20-0266,6.44,73.7,61.9,React,2,0,1,Mechanical,0
+SYN20-0267,7.43,72.5,72.0,SQL,2,1,1,Business Analytics,0
+SYN20-0268,5.49,59.0,57.4,CSS,5,0,2,Information Technology,0
+SYN20-0269,6.44,71.2,71.4,Python,2,0,0,Computer Science,1
+SYN20-0270,8.12,78.8,71.5,Java,4,1,0,Business Analytics,1
+SYN20-0271,6.83,88.8,71.8,Data Science,6,0,0,Information Technology,1
+SYN20-0272,5.77,59.6,62.8,HTML,4,2,0,Computer Science,1
+SYN20-0273,8.49,77.6,80.2,HTML,1,2,1,Computer Science,1
+SYN20-0274,7.82,82.1,70.3,C++,2,1,0,Electronics,1
+SYN20-0275,7.71,70.7,80.9,SQL,3,1,0,Information Technology,1
+SYN20-0276,3.67,81.2,60.5,Data Science,1,0,1,Other,0
+SYN20-0277,7.99,64.4,86.5,Cybersecurity,6,0,0,Computer Science,1
+SYN20-0278,5.93,62.8,54.8,React,3,0,1,Computer Science,0
+SYN20-0279,8.03,71.4,79.0,CSS,2,0,0,Other,0
+SYN20-0280,5.49,64.8,66.1,Java,4,0,2,Business,0
+SYN20-0281,7.41,70.4,66.7,CSS,1,1,0,Information Technology,1
+SYN20-0282,7.88,83.8,76.8,CSS,2,0,0,Computer Science,1
+SYN20-0283,4.94,66.3,58.6,Python,2,0,0,Business Analytics,0
+SYN20-0284,8.38,87.6,90.5,HTML,2,1,0,Computer Science,0
+SYN20-0285,6.52,65.0,63.2,React,1,0,1,Computer Science,0
+SYN20-0286,6.75,77.6,63.1,SQL,1,1,0,Information Technology,0
+SYN20-0287,6.08,61.7,50.6,SQL,3,0,0,Information Technology,0
+SYN20-0288,7.23,69.6,74.0,SQL,3,0,1,Computer Science,0
+SYN20-0289,7.92,81.3,68.8,Java,1,0,0,Mechanical,1
+SYN20-0290,7.19,65.3,74.6,SQL,0,1,0,Computer Science,1
+SYN20-0291,8.77,87.8,66.7,Cybersecurity,4,2,0,Electronics,1
+SYN20-0292,8.88,89.1,73.9,HTML,1,0,0,Business Analytics,1
+SYN20-0293,8.01,90.9,72.0,React,2,1,0,Business Analytics,1
+SYN20-0294,8.71,84.0,78.6,Cybersecurity,5,1,0,Electronics,1
+SYN20-0295,5.47,73.4,69.2,React,3,0,0,Computer Science,1
+SYN20-0296,6.29,55.9,70.0,Java,5,2,0,Electronics,1
+SYN20-0297,8.02,79.0,60.1,SQL,3,0,0,Mechanical,0
+SYN20-0298,7.29,71.9,81.7,React,2,2,0,Mechanical,1
+SYN20-0299,6.51,74.9,68.5,SQL,1,1,2,Information Technology,0
+SYN20-0300,7.7,61.1,72.1,C++,0,2,1,Business,0
+SYN20-0301,8.3,90.0,89.7,HTML,2,2,0,Computer Science,1
+SYN20-0302,6.58,83.8,54.1,SQL,2,1,0,Information Technology,0
+SYN20-0303,8.07,84.1,79.1,CSS,2,0,0,Business Analytics,1
+SYN20-0304,6.28,67.1,75.7,SQL,3,1,3,Information Technology,0
+SYN20-0305,7.38,80.6,74.8,HTML,1,0,0,Mechanical,0
+SYN20-0306,6.78,61.2,64.2,Cybersecurity,3,0,0,Computer Science,0
+SYN20-0307,7.17,84.7,82.4,CSS,8,1,0,Computer Science,1
+SYN20-0308,7.05,58.4,79.3,JavaScript,0,1,2,Business Analytics,0
+SYN20-0309,8.61,84.6,85.2,Python,2,2,0,Computer Science,1
+SYN20-0310,7.52,71.5,87.4,JavaScript,1,1,0,Business Analytics,1
+SYN20-0311,9.16,96.5,82.9,Python,2,2,0,Other,1
+SYN20-0312,5.99,61.4,68.7,Python,4,1,1,Business Analytics,0
+SYN20-0313,7.05,81.3,67.3,CSS,0,0,1,Computer Science,0
+SYN20-0314,7.05,66.7,68.2,Cybersecurity,2,0,0,Information Technology,1
+SYN20-0315,7.17,74.6,56.9,SQL,1,1,2,Mechanical,0
+SYN20-0316,9.44,98.4,86.2,SQL,2,0,0,Computer Science,1
+SYN20-0317,7.48,77.3,87.0,CSS,4,0,0,Electronics,1
+SYN20-0318,8.49,61.0,69.7,C++,4,2,0,Information Technology,1
+SYN20-0319,6.74,71.3,70.5,HTML,2,0,0,Computer Science,0
+SYN20-0320,8.56,74.6,77.7,Cybersecurity,7,3,0,Computer Science,1
+SYN20-0321,7.91,86.5,82.9,JavaScript,2,3,0,Business,1
+SYN20-0322,5.49,56.4,57.0,Java,3,0,0,Business,0
+SYN20-0323,6.71,57.4,61.6,SQL,3,1,1,Computer Science,0
+SYN20-0324,6.56,79.8,77.4,React,0,1,3,Mechanical,0
+SYN20-0325,8.04,74.0,73.6,Data Science,2,2,1,Mechanical,0
+SYN20-0326,8.58,71.8,75.0,C++,3,2,0,Mechanical,1
+SYN20-0327,6.36,72.1,68.2,Cybersecurity,1,0,2,Information Technology,0
+SYN20-0328,6.03,73.1,71.2,Java,3,0,1,Computer Science,0
+SYN20-0329,7.62,79.4,73.2,SQL,2,2,0,Computer Science,1
+SYN20-0330,7.27,59.0,70.0,Cybersecurity,1,2,0,Electronics,1
+SYN20-0331,7.76,73.6,62.5,React,2,2,0,Mechanical,1
+SYN20-0332,7.44,63.0,65.7,CSS,1,1,0,Computer Science,0
+SYN20-0333,5.27,66.6,42.1,CSS,3,1,2,Business Analytics,0
+SYN20-0334,7.41,82.0,89.2,JavaScript,4,1,0,Information Technology,1
+SYN20-0335,8.01,87.4,96.8,C++,4,0,0,Information Technology,1
+SYN20-0336,6.91,92.5,67.1,CSS,3,1,0,Computer Science,1
+SYN20-0337,5.63,63.8,63.7,HTML,1,1,2,Electronics,0
+SYN20-0338,6.41,68.7,58.9,HTML,2,1,2,Information Technology,0
+SYN20-0339,6.26,74.8,72.8,CSS,4,0,0,Electronics,0
+SYN20-0340,7.16,64.8,69.3,Data Science,2,2,0,Mechanical,1
+SYN20-0341,7.89,86.7,81.2,Cybersecurity,1,2,1,Computer Science,0
+SYN20-0342,7.14,63.6,73.1,C++,4,1,2,Business Analytics,0
+SYN20-0343,7.09,79.0,69.8,Data Science,1,1,1,Other,1
+SYN20-0344,8.31,83.3,96.8,Data Science,1,0,0,Electronics,1
+SYN20-0345,5.53,51.6,53.5,React,2,2,1,Electronics,0
+SYN20-0346,8.17,77.6,92.9,Cybersecurity,4,1,0,Information Technology,1
+SYN20-0347,8.18,72.2,72.4,JavaScript,1,0,0,Business Analytics,0
+SYN20-0348,7.67,70.2,93.1,SQL,7,2,0,Computer Science,1
+SYN20-0349,6.94,70.1,74.9,CSS,1,2,1,Computer Science,1
+SYN20-0350,7.7,79.3,73.0,Java,6,0,2,Mechanical,1
+SYN20-0351,9.33,77.5,72.6,SQL,7,1,0,Computer Science,1
+SYN20-0352,7.24,78.6,73.8,Data Science,2,1,0,Other,1
+SYN20-0353,7.98,82.3,68.1,SQL,3,1,0,Computer Science,1
+SYN20-0354,8.34,86.2,73.6,React,2,0,0,Other,0
+SYN20-0355,7.42,67.3,73.5,JavaScript,1,0,0,Computer Science,0
+SYN20-0356,6.1,51.2,58.6,CSS,1,1,1,Business Analytics,0
+SYN20-0357,7.61,77.1,74.9,SQL,1,0,0,Computer Science,1
+SYN20-0358,7.57,76.9,79.3,JavaScript,1,1,0,Computer Science,1
+SYN20-0359,7.48,78.4,67.0,Cybersecurity,2,1,0,Information Technology,1
+SYN20-0360,6.99,87.1,74.3,HTML,0,1,1,Other,0
+SYN20-0361,6.45,59.0,65.6,CSS,1,1,0,Computer Science,0
+SYN20-0362,6.71,70.7,73.2,Java,2,2,0,Computer Science,0
+SYN20-0363,5.49,57.8,69.6,HTML,6,1,1,Computer Science,1
+SYN20-0364,8.95,70.1,79.4,CSS,3,2,0,Business Analytics,1
+SYN20-0365,6.51,63.8,56.7,JavaScript,3,0,1,Computer Science,0
+SYN20-0366,7.57,90.8,93.8,Cybersecurity,1,1,0,Computer Science,1
+SYN20-0367,5.48,73.0,72.5,Data Science,2,1,1,Computer Science,0
+SYN20-0368,8.41,87.9,99.4,C++,2,1,0,Information Technology,1
+SYN20-0369,9.11,92.6,83.5,Python,1,1,0,Computer Science,1
+SYN20-0370,5.56,63.4,73.9,Java,3,0,2,Electronics,0
+SYN20-0371,7.74,77.7,65.9,Java,2,0,0,Computer Science,0
+SYN20-0372,9.2,94.5,85.7,CSS,5,1,0,Electronics,1
+SYN20-0373,7.75,79.9,88.0,React,3,0,0,Business,1
+SYN20-0374,8.56,81.2,81.6,SQL,3,1,0,Computer Science,1
+SYN20-0375,7.38,82.4,73.9,C++,5,2,0,Other,1
+SYN20-0376,6.29,80.0,67.2,JavaScript,3,0,0,Electronics,1
+SYN20-0377,7.51,79.2,72.9,CSS,3,1,0,Business,1
+SYN20-0378,5.03,47.7,44.5,HTML,2,1,3,Computer Science,0
+SYN20-0379,7.06,82.7,75.1,React,5,3,0,Mechanical,1
+SYN20-0380,7.14,69.1,64.3,JavaScript,4,0,1,Computer Science,0
+SYN20-0381,6.41,80.3,72.1,Python,3,0,0,Computer Science,0
+SYN20-0382,8.5,94.1,77.3,Python,8,0,0,Information Technology,1
+SYN20-0383,5.02,57.4,43.2,CSS,1,0,1,Information Technology,0
+SYN20-0384,5.5,50.0,63.4,C++,2,0,1,Business Analytics,0
+SYN20-0385,8.3,85.2,96.8,Cybersecurity,0,1,0,Business,1
+SYN20-0386,7.87,83.0,79.5,Java,3,1,0,Business Analytics,1
+SYN20-0387,8.15,75.7,73.6,Cybersecurity,0,0,0,Other,0
+SYN20-0388,6.77,81.3,67.1,Data Science,4,1,1,Business Analytics,0
+SYN20-0389,5.75,78.1,75.8,Cybersecurity,1,1,1,Other,0
+SYN20-0390,7.01,76.3,81.1,React,5,1,0,Electronics,1
+SYN20-0391,7.32,89.1,78.5,C++,2,0,0,Computer Science,1
+SYN20-0392,7.18,66.8,68.9,Java,1,1,0,Information Technology,0
+SYN20-0393,6.33,63.6,54.1,React,0,0,3,Business Analytics,0
+SYN20-0394,5.78,52.1,65.8,React,1,0,2,Computer Science,0
+SYN20-0395,7.81,83.9,77.7,HTML,0,0,0,Mechanical,0
+SYN20-0396,7.19,70.4,60.9,CSS,3,2,0,Other,1
+SYN20-0397,9.36,91.4,94.8,React,4,1,0,Business Analytics,1
+SYN20-0398,7.45,74.8,67.4,React,2,1,2,Business Analytics,0
+SYN20-0399,7.62,84.4,76.2,SQL,4,0,0,Information Technology,1
+SYN20-0400,4.38,61.5,51.8,React,1,1,0,Business Analytics,0
+SYN20-0401,6.54,84.6,67.7,HTML,1,1,0,Mechanical,0
+SYN20-0402,5.91,67.1,58.8,C++,5,1,0,Computer Science,0
+SYN20-0403,7.18,73.8,86.5,React,3,3,1,Information Technology,1
+SYN20-0404,7.94,80.4,70.8,HTML,4,2,1,Mechanical,1
+SYN20-0405,5.19,51.6,66.1,CSS,2,0,1,Computer Science,0
+SYN20-0406,6.53,69.3,75.6,C++,3,1,0,Computer Science,0
+SYN20-0407,6.69,67.5,71.2,Python,3,2,1,Computer Science,0
+SYN20-0408,7.89,74.2,89.1,HTML,3,0,0,Mechanical,0
+SYN20-0409,6.56,73.9,62.6,HTML,1,0,0,Electronics,0
+SYN20-0410,5.6,72.6,55.6,Cybersecurity,0,1,3,Mechanical,0
+SYN20-0411,6.37,74.9,81.3,CSS,3,0,1,Electronics,0
+SYN20-0412,7.37,69.5,84.8,CSS,1,0,0,Information Technology,1
+SYN20-0413,8.01,71.7,68.1,React,1,0,0,Electronics,1
+SYN20-0414,4.59,75.4,51.5,Java,3,1,3,Information Technology,0
+SYN20-0415,7.39,84.1,82.1,Java,4,0,0,Information Technology,1
+SYN20-0416,5.19,55.5,55.7,Cybersecurity,0,1,2,Business,0
+SYN20-0417,8.86,92.2,87.0,SQL,1,1,0,Computer Science,1
+SYN20-0418,7.13,71.3,48.6,Data Science,0,1,0,Information Technology,0
+SYN20-0419,6.93,58.3,76.1,SQL,1,1,0,Business,1
+SYN20-0420,9.14,95.5,92.5,JavaScript,2,1,1,Mechanical,1
+SYN20-0421,7.44,80.8,63.8,JavaScript,1,2,0,Electronics,1
+SYN20-0422,6.17,69.2,61.6,Data Science,1,0,0,Computer Science,0
+SYN20-0423,5.26,75.1,69.8,CSS,3,1,2,Business,0
+SYN20-0424,5.94,61.6,64.0,CSS,2,0,0,Information Technology,0
+SYN20-0425,4.14,56.0,65.5,CSS,2,0,2,Information Technology,0
+SYN20-0426,7.07,67.6,51.2,React,0,1,0,Information Technology,1
+SYN20-0427,7.26,72.5,53.2,C++,2,0,0,Computer Science,0
+SYN20-0428,6.18,83.2,75.8,CSS,4,0,2,Business,1
+SYN20-0429,7.53,79.1,72.8,Python,0,0,0,Information Technology,0
+SYN20-0430,7.92,82.8,82.3,SQL,1,2,0,Computer Science,1
+SYN20-0431,6.95,79.3,69.7,SQL,6,1,1,Mechanical,1
+SYN20-0432,6.4,74.1,72.7,Python,0,0,1,Computer Science,0
+SYN20-0433,6.35,58.2,60.7,React,2,2,2,Computer Science,0
+SYN20-0434,7.49,67.1,81.1,C++,1,1,0,Mechanical,0
+SYN20-0435,6.7,79.1,72.3,Data Science,3,2,0,Computer Science,1
+SYN20-0436,5.37,63.1,76.5,React,3,0,0,Computer Science,0
+SYN20-0437,5.92,62.4,61.2,SQL,5,0,0,Computer Science,0
+SYN20-0438,8.58,79.9,84.3,HTML,2,0,1,Mechanical,1
+SYN20-0439,7.79,67.9,58.9,CSS,0,2,0,Other,0
+SYN20-0440,8.77,75.1,78.3,Java,4,1,0,Computer Science,1
+SYN20-0441,7.17,62.4,71.3,Data Science,2,1,3,Other,0
+SYN20-0442,8.54,82.7,85.1,Java,2,1,0,Computer Science,1
+SYN20-0443,6.36,68.6,49.7,Data Science,4,0,1,Information Technology,0
+SYN20-0444,6.96,76.4,72.5,CSS,4,0,0,Business Analytics,0
+SYN20-0445,7.3,76.0,78.6,CSS,4,1,3,Business,0
+SYN20-0446,7.88,77.3,86.7,CSS,3,2,1,Computer Science,1
+SYN20-0447,7.13,65.6,89.0,C++,4,0,0,Computer Science,1
+SYN20-0448,6.18,69.2,73.1,CSS,1,1,0,Electronics,0
+SYN20-0449,7.54,75.1,74.7,HTML,0,0,0,Computer Science,0
+SYN20-0450,7.96,65.5,68.2,CSS,6,1,0,Electronics,1
+SYN20-0451,5.9,76.1,62.5,JavaScript,3,2,0,Information Technology,1
+SYN20-0452,6.08,69.7,69.2,JavaScript,3,0,0,Business,1
+SYN20-0453,6.76,69.5,81.7,CSS,1,0,0,Mechanical,0
+SYN20-0454,6.27,86.1,67.5,Cybersecurity,2,3,1,Computer Science,0
+SYN20-0455,7.02,76.9,87.1,SQL,3,1,0,Electronics,1
+SYN20-0456,6.68,75.0,59.9,JavaScript,1,0,0,Computer Science,0
+SYN20-0457,7.16,65.5,71.7,Java,3,2,0,Electronics,1
+SYN20-0458,6.61,71.9,71.6,Cybersecurity,0,0,0,Information Technology,0
+SYN20-0459,6.54,84.7,84.3,Python,0,0,0,Information Technology,0
+SYN20-0460,7.15,79.5,79.2,CSS,0,0,1,Mechanical,0
+SYN20-0461,6.94,74.5,71.9,JavaScript,2,1,1,Business Analytics,1
+SYN20-0462,6.5,71.2,72.1,SQL,2,0,2,Business,0
+SYN20-0463,7.0,72.6,82.4,CSS,1,0,0,Electronics,0
+SYN20-0464,9.4,88.4,80.1,Data Science,8,3,0,Information Technology,1
+SYN20-0465,4.56,61.9,52.4,CSS,1,2,0,Information Technology,0
+SYN20-0466,7.07,67.8,76.1,Python,4,2,0,Computer Science,1
+SYN20-0467,8.51,82.9,88.2,Java,2,1,1,Mechanical,0
+SYN20-0468,7.45,73.0,90.3,C++,4,3,2,Mechanical,0
+SYN20-0469,5.37,68.8,50.3,SQL,1,1,1,Electronics,0
+SYN20-0470,9.42,88.3,90.5,Data Science,1,2,0,Business Analytics,1
+SYN20-0471,8.35,86.9,83.6,SQL,2,0,0,Mechanical,0
+SYN20-0472,6.22,73.6,64.7,React,2,0,1,Business,0
+SYN20-0473,8.36,80.3,77.8,HTML,4,0,0,Electronics,1
+SYN20-0474,7.91,73.7,92.8,JavaScript,4,1,0,Other,1
+SYN20-0475,8.58,88.4,90.8,HTML,4,0,0,Electronics,1
+SYN20-0476,7.34,75.2,52.7,HTML,2,1,0,Computer Science,0
+SYN20-0477,7.12,72.2,73.0,HTML,3,1,2,Other,1
+SYN20-0478,6.33,65.6,59.9,C++,1,1,1,Mechanical,0
+SYN20-0479,5.1,59.5,53.3,Java,2,0,1,Information Technology,0
+SYN20-0480,7.87,89.1,72.5,Cybersecurity,2,0,0,Computer Science,1
+SYN20-0481,7.28,85.9,89.9,HTML,4,2,0,Business Analytics,1
+SYN20-0482,6.37,83.6,79.0,Data Science,2,1,0,Computer Science,1
+SYN20-0483,8.83,83.1,78.9,HTML,0,1,0,Mechanical,1
+SYN20-0484,8.44,88.1,94.2,SQL,1,0,0,Mechanical,1
+SYN20-0485,6.76,65.3,65.8,Cybersecurity,0,0,0,Computer Science,0
+SYN20-0486,4.48,64.3,53.4,Python,4,1,1,Business Analytics,0
+SYN20-0487,6.48,71.7,70.0,React,2,0,0,Mechanical,1
+SYN20-0488,8.25,67.9,72.0,Data Science,1,0,0,Information Technology,1
+SYN20-0489,7.1,64.7,64.2,JavaScript,0,1,0,Computer Science,0
+SYN20-0490,4.41,73.9,63.1,CSS,4,2,1,Computer Science,0
+SYN20-0491,7.66,61.3,67.9,JavaScript,3,2,2,Mechanical,1
+SYN20-0492,7.84,72.5,64.5,SQL,2,0,1,Business,0
+SYN20-0493,8.88,84.7,88.1,SQL,2,1,0,Computer Science,1
+SYN20-0494,8.44,80.5,81.9,JavaScript,1,2,0,Computer Science,1
+SYN20-0495,7.94,94.8,78.0,React,4,1,0,Computer Science,1
+SYN20-0496,7.18,70.9,52.4,SQL,0,0,0,Electronics,0
+SYN20-0497,7.54,71.3,75.2,Cybersecurity,5,2,0,Business Analytics,1
+SYN20-0498,5.29,60.6,47.2,Cybersecurity,1,0,1,Business,0
+SYN20-0499,7.67,80.1,84.0,Python,0,1,1,Information Technology,1
+SYN20-0500,7.87,75.5,66.9,HTML,0,0,1,Computer Science,0
+SYN20-0501,5.3,81.6,52.6,Data Science,0,0,0,Information Technology,0
+SYN20-0502,7.04,78.6,69.8,CSS,0,0,1,Computer Science,0
+SYN20-0503,9.33,97.9,92.7,Data Science,2,1,0,Computer Science,1
+SYN20-0504,7.56,88.5,93.3,SQL,4,1,0,Business Analytics,1
+SYN20-0505,9.31,85.9,80.5,Java,4,1,0,Computer Science,1
+SYN20-0506,8.33,77.7,72.9,C++,1,0,1,Computer Science,1
+SYN20-0507,8.05,90.5,84.5,Python,5,1,0,Computer Science,1
+SYN20-0508,8.11,88.6,85.9,JavaScript,0,1,1,Other,1
+SYN20-0509,5.89,67.1,47.7,React,1,0,0,Computer Science,0
+SYN20-0510,8.98,86.3,95.8,HTML,6,1,0,Computer Science,1
+SYN20-0511,7.72,80.9,77.3,HTML,8,4,0,Business,1
+SYN20-0512,8.39,93.5,84.9,JavaScript,3,1,0,Electronics,1
+SYN20-0513,7.29,82.1,68.9,Python,3,1,0,Business Analytics,1
+SYN20-0514,8.55,89.0,64.4,JavaScript,6,2,0,Business,1
+SYN20-0515,7.14,80.2,74.3,Cybersecurity,3,2,0,Mechanical,1
+SYN20-0516,5.05,52.3,47.8,Cybersecurity,0,1,1,Mechanical,0
+SYN20-0517,6.36,61.1,47.8,JavaScript,6,2,3,Electronics,0
+SYN20-0518,7.29,73.3,73.3,HTML,1,1,0,Computer Science,1
+SYN20-0519,7.63,82.2,77.4,C++,2,0,0,Information Technology,1
+SYN20-0520,6.25,73.0,61.8,Cybersecurity,2,0,0,Other,0
+SYN20-0521,6.21,72.3,47.3,CSS,1,0,0,Mechanical,0
+SYN20-0522,6.8,71.9,72.0,SQL,1,1,0,Business,0
+SYN20-0523,7.77,73.2,69.8,JavaScript,2,0,0,Computer Science,0
+SYN20-0524,6.47,70.4,77.5,Cybersecurity,6,1,0,Electronics,1
+SYN20-0525,7.61,74.4,73.5,Cybersecurity,0,1,1,Business Analytics,1
+SYN20-0526,9.17,68.0,87.4,SQL,1,2,0,Business,1
+SYN20-0527,6.71,66.9,67.4,Data Science,1,2,1,Other,0
+SYN20-0528,9.11,72.4,76.0,Python,5,1,1,Computer Science,1
+SYN20-0529,7.43,74.7,71.7,Data Science,2,3,0,Computer Science,1
+SYN20-0530,7.04,76.0,83.0,CSS,0,0,3,Computer Science,0
+SYN20-0531,8.41,78.1,59.4,React,4,1,3,Information Technology,0
+SYN20-0532,9.16,76.8,94.4,Data Science,3,2,0,Information Technology,1
+SYN20-0533,6.94,77.8,72.1,React,1,1,0,Electronics,1
+SYN20-0534,7.5,81.7,76.9,Java,2,0,1,Electronics,1
+SYN20-0535,5.94,69.3,78.2,SQL,0,2,1,Computer Science,0
+SYN20-0536,4.09,48.8,37.4,CSS,2,0,0,Computer Science,0
+SYN20-0537,7.19,62.2,52.8,C++,1,1,1,Computer Science,0
+SYN20-0538,5.13,67.4,65.2,CSS,3,1,1,Information Technology,0
+SYN20-0539,9.16,67.6,75.3,Data Science,1,1,0,Business,1
+SYN20-0540,8.13,71.5,70.9,SQL,4,1,0,Mechanical,1
+SYN20-0541,6.79,80.5,71.1,JavaScript,5,0,1,Business Analytics,0
+SYN20-0542,7.55,92.9,77.2,Java,7,3,1,Computer Science,1
+SYN20-0543,6.63,60.7,77.3,CSS,0,0,1,Computer Science,0
+SYN20-0544,8.24,83.1,60.4,Cybersecurity,1,1,0,Information Technology,1
+SYN20-0545,7.2,62.5,69.3,HTML,1,0,0,Other,1
+SYN20-0546,7.5,97.7,84.8,Python,2,1,0,Computer Science,1
+SYN20-0547,7.66,62.2,74.0,Python,2,1,0,Business Analytics,1
+SYN20-0548,7.66,77.2,68.8,SQL,4,0,0,Computer Science,1
+SYN20-0549,9.34,87.3,88.5,React,0,0,0,Computer Science,0
+SYN20-0550,9.66,91.8,92.6,CSS,6,0,0,Computer Science,1
+SYN20-0551,6.06,82.5,72.4,C++,3,0,0,Mechanical,0
+SYN20-0552,6.2,55.1,66.2,SQL,3,2,1,Other,1
+SYN20-0553,7.39,69.9,62.1,React,0,0,0,Business Analytics,0
+SYN20-0554,4.92,56.3,66.5,Cybersecurity,3,0,0,Computer Science,0
+SYN20-0555,7.25,74.3,66.9,React,0,2,1,Business Analytics,0
+SYN20-0556,7.05,78.9,70.0,CSS,1,0,0,Computer Science,0
+SYN20-0557,7.74,82.2,67.9,Cybersecurity,0,1,0,Information Technology,0
+SYN20-0558,4.32,62.6,49.8,CSS,1,1,2,Business,0
+SYN20-0559,7.11,60.0,71.6,Python,2,1,0,Business Analytics,0
+SYN20-0560,7.3,70.8,76.5,C++,7,1,1,Business,1
+SYN20-0561,7.69,77.7,68.7,JavaScript,2,1,0,Electronics,0
+SYN20-0562,5.9,80.4,78.5,Python,1,0,0,Information Technology,1
+SYN20-0563,5.81,65.7,62.8,JavaScript,5,1,0,Mechanical,1
+SYN20-0564,9.58,99.3,99.4,Java,4,0,0,Computer Science,1
+SYN20-0565,5.57,70.3,64.1,React,2,0,0,Business,0
+SYN20-0566,7.97,78.9,77.4,Cybersecurity,0,0,0,Business Analytics,1
+SYN20-0567,4.53,49.0,71.2,SQL,3,3,2,Computer Science,0
+SYN20-0568,4.72,70.8,69.4,JavaScript,1,0,1,Information Technology,0
+SYN20-0569,5.98,61.6,76.9,Java,4,2,0,Electronics,1
+SYN20-0570,9.03,98.9,76.2,Python,7,1,0,Mechanical,1
+SYN20-0571,6.95,72.6,53.4,Java,4,1,0,Computer Science,0
+SYN20-0572,4.68,70.8,63.2,Cybersecurity,3,1,2,Computer Science,0
+SYN20-0573,6.21,73.7,60.5,HTML,3,0,1,Other,1
+SYN20-0574,8.92,78.3,95.9,Python,5,0,0,Information Technology,1
+SYN20-0575,7.14,69.0,85.4,HTML,1,0,0,Electronics,0
+SYN20-0576,5.76,88.2,59.6,JavaScript,2,3,0,Computer Science,1
+SYN20-0577,7.65,97.2,72.5,C++,1,2,0,Computer Science,1
+SYN20-0578,7.15,78.4,72.7,Java,3,1,0,Computer Science,1
+SYN20-0579,7.06,75.3,60.5,Java,4,1,1,Electronics,0
+SYN20-0580,6.81,59.6,58.1,React,2,0,0,Mechanical,1
+SYN20-0581,4.44,55.0,61.7,Python,2,1,4,Electronics,0
+SYN20-0582,7.52,75.1,53.6,C++,3,0,1,Mechanical,1
+SYN20-0583,6.11,64.4,65.8,CSS,1,1,1,Information Technology,0
+SYN20-0584,7.23,80.7,69.0,React,2,1,1,Computer Science,0
+SYN20-0585,6.66,83.5,79.6,Python,5,3,2,Computer Science,1
+SYN20-0586,6.65,74.2,85.3,SQL,4,1,0,Business Analytics,1
+SYN20-0587,7.5,82.0,74.2,HTML,4,1,0,Electronics,1
+SYN20-0588,7.25,66.2,80.7,Data Science,3,0,0,Electronics,0
+SYN20-0589,8.42,72.8,81.8,React,6,0,0,Electronics,1
+SYN20-0590,8.09,92.5,64.2,Cybersecurity,2,0,0,Computer Science,0
+SYN20-0591,6.05,77.9,77.6,CSS,3,1,1,Business,0
+SYN20-0592,6.38,61.3,72.9,Cybersecurity,2,0,1,Computer Science,0
+SYN20-0593,6.91,81.2,71.2,CSS,2,2,0,Computer Science,1
+SYN20-0594,7.44,82.3,93.1,Python,2,1,1,Electronics,1
+SYN20-0595,7.73,77.1,90.5,HTML,8,4,1,Computer Science,1
+SYN20-0596,7.96,71.2,74.9,SQL,1,1,0,Computer Science,1
+SYN20-0597,5.08,54.2,53.7,Data Science,1,0,1,Other,0
+SYN20-0598,9.23,93.2,82.6,CSS,5,1,0,Information Technology,1
+SYN20-0599,6.63,85.8,57.5,Cybersecurity,7,2,1,Computer Science,1
+SYN20-0600,6.3,82.7,76.1,Data Science,0,3,1,Business Analytics,1
+SYN20-0601,7.16,67.6,78.0,Data Science,1,2,1,Computer Science,1
+SYN20-0602,9.57,78.7,86.9,Java,6,2,0,Electronics,1
+SYN20-0603,8.17,78.1,72.7,JavaScript,1,1,1,Mechanical,1
+SYN20-0604,4.74,66.4,60.7,Python,1,0,3,Computer Science,0
+SYN20-0605,6.83,75.8,75.4,Data Science,0,1,1,Computer Science,0
+SYN20-0606,7.8,74.0,74.5,Cybersecurity,1,0,0,Electronics,0
+SYN20-0607,7.81,75.5,68.6,C++,2,3,1,Mechanical,1
+SYN20-0608,8.86,85.3,92.0,C++,2,0,0,Computer Science,1
+SYN20-0609,7.89,81.5,72.2,Python,1,0,1,Computer Science,0
+SYN20-0610,6.17,65.2,52.2,CSS,2,1,1,Information Technology,0
+SYN20-0611,7.77,83.1,68.4,JavaScript,1,0,0,Information Technology,0
+SYN20-0612,5.34,62.0,60.5,Python,1,0,2,Mechanical,0
+SYN20-0613,9.16,90.9,89.8,Data Science,1,1,0,Information Technology,1
+SYN20-0614,8.32,92.4,78.6,CSS,3,1,0,Computer Science,1
+SYN20-0615,7.82,93.0,70.7,SQL,0,0,0,Business,1
+SYN20-0616,6.99,76.6,66.3,Cybersecurity,2,0,0,Electronics,0
+SYN20-0617,8.66,78.0,66.5,SQL,3,1,0,Business Analytics,1
+SYN20-0618,8.26,89.8,76.4,Python,2,1,0,Information Technology,1
+SYN20-0619,6.59,61.1,64.5,Python,0,0,0,Electronics,0
+SYN20-0620,5.49,63.0,67.4,Data Science,2,0,2,Computer Science,0
+SYN20-0621,7.17,75.7,82.4,Cybersecurity,2,1,0,Computer Science,1
+SYN20-0622,7.28,77.9,72.0,Java,5,1,1,Electronics,1
+SYN20-0623,8.17,77.8,81.5,Python,6,2,0,Computer Science,1
+SYN20-0624,7.6,78.0,72.3,Cybersecurity,1,0,0,Business,1
+SYN20-0625,9.22,82.9,93.7,SQL,3,1,0,Electronics,1
+SYN20-0626,7.22,74.1,78.2,Cybersecurity,4,0,0,Computer Science,1
+SYN20-0627,7.44,65.8,74.2,HTML,0,0,0,Computer Science,0
+SYN20-0628,8.04,79.5,74.4,JavaScript,3,1,0,Other,1
+SYN20-0629,6.4,72.6,88.1,Cybersecurity,3,2,1,Computer Science,1
+SYN20-0630,8.28,77.2,77.7,Python,4,1,0,Computer Science,1
+SYN20-0631,5.52,72.0,77.4,SQL,0,0,0,Information Technology,0
+SYN20-0632,6.41,59.7,57.6,Data Science,2,2,2,Computer Science,0
+SYN20-0633,6.64,78.4,64.2,SQL,1,1,0,Electronics,0
+SYN20-0634,8.95,74.3,64.0,C++,2,0,0,Business Analytics,1
+SYN20-0635,7.44,69.8,71.3,CSS,0,0,2,Other,0
+SYN20-0636,6.56,74.6,75.2,Cybersecurity,2,1,0,Information Technology,1
+SYN20-0637,5.71,76.7,65.3,SQL,2,0,2,Other,0
+SYN20-0638,6.01,74.5,42.9,Python,1,0,2,Mechanical,0
+SYN20-0639,6.89,84.9,82.6,JavaScript,2,1,1,Computer Science,0
+SYN20-0640,7.54,75.1,73.2,SQL,7,0,0,Electronics,1
+SYN20-0641,6.34,67.1,61.5,Data Science,2,0,0,Mechanical,0
+SYN20-0642,6.08,58.6,55.3,React,1,1,2,Computer Science,0
+SYN20-0643,5.38,60.1,59.8,Python,0,0,0,Computer Science,0
+SYN20-0644,8.75,90.8,82.4,CSS,9,1,0,Information Technology,1
+SYN20-0645,3.78,56.0,44.0,Python,4,0,3,Information Technology,0
+SYN20-0646,5.76,69.8,60.5,Python,4,1,0,Information Technology,1
+SYN20-0647,6.82,67.3,64.0,C++,3,1,1,Electronics,1
+SYN20-0648,7.79,80.9,70.6,HTML,2,1,0,Business Analytics,1
+SYN20-0649,7.78,91.3,70.6,SQL,4,1,1,Other,1
+SYN20-0650,8.06,80.8,66.5,HTML,0,0,1,Mechanical,0
+SYN20-0651,9.15,77.8,77.8,C++,2,0,2,Business,0
+SYN20-0652,6.71,89.7,87.3,Python,1,1,1,Information Technology,1
+SYN20-0653,5.96,82.4,67.6,React,3,0,0,Information Technology,0
+SYN20-0654,5.8,60.5,83.1,HTML,0,0,0,Business,0
+SYN20-0655,6.64,59.1,65.7,JavaScript,1,1,2,Electronics,0
+SYN20-0656,9.62,89.7,91.8,SQL,4,0,0,Electronics,1
+SYN20-0657,5.4,58.0,47.4,Data Science,0,0,1,Other,0
+SYN20-0658,6.39,73.7,56.3,Cybersecurity,3,3,2,Information Technology,1
+SYN20-0659,6.26,81.4,65.5,React,5,2,0,Business Analytics,1
+SYN20-0660,8.49,68.3,88.0,Python,5,0,0,Computer Science,1
+SYN20-0661,5.92,72.4,52.0,Data Science,2,1,2,Computer Science,0
+SYN20-0662,7.07,56.6,65.5,Python,2,1,2,Business,0
+SYN20-0663,5.72,61.1,55.4,Java,1,1,0,Computer Science,0
+SYN20-0664,6.96,63.9,70.6,Cybersecurity,2,0,2,Information Technology,0
+SYN20-0665,8.53,84.5,79.9,Data Science,2,0,0,Business Analytics,1
+SYN20-0666,6.96,70.8,70.3,JavaScript,1,1,0,Business,1
+SYN20-0667,7.83,90.1,73.3,Python,4,2,0,Computer Science,1
+SYN20-0668,6.83,64.3,68.0,Data Science,0,0,1,Information Technology,0
+SYN20-0669,5.32,63.0,61.8,React,2,2,1,Information Technology,0
+SYN20-0670,6.47,77.3,78.4,Cybersecurity,1,0,0,Mechanical,1
+SYN20-0671,9.9,88.3,100.0,JavaScript,1,0,0,Business Analytics,1
+SYN20-0672,6.38,64.2,60.6,JavaScript,6,2,0,Mechanical,1
+SYN20-0673,7.73,84.4,80.9,React,2,1,0,Information Technology,1
+SYN20-0674,6.64,62.7,68.2,Cybersecurity,2,0,1,Information Technology,0
+SYN20-0675,7.58,67.7,80.6,JavaScript,3,0,0,Information Technology,1
+SYN20-0676,7.93,89.2,72.4,C++,4,0,0,Information Technology,1
+SYN20-0677,6.05,68.2,82.8,React,2,0,1,Mechanical,0
+SYN20-0678,7.91,84.0,73.3,JavaScript,4,0,1,Business Analytics,0
+SYN20-0679,8.2,76.9,66.5,JavaScript,2,0,0,Computer Science,1
+SYN20-0680,7.0,77.6,70.0,Python,3,1,2,Information Technology,0
+SYN20-0681,5.52,71.1,65.3,React,3,0,0,Computer Science,0
+SYN20-0682,4.67,65.7,59.8,Cybersecurity,3,1,0,Information Technology,0
+SYN20-0683,7.62,75.5,57.3,Cybersecurity,2,1,0,Information Technology,0
+SYN20-0684,7.81,80.0,77.4,C++,4,0,1,Information Technology,0
+SYN20-0685,7.42,67.2,61.0,HTML,3,0,0,Business Analytics,0
+SYN20-0686,8.79,93.9,84.2,Python,1,1,0,Business,1
+SYN20-0687,5.87,62.7,62.9,CSS,4,1,1,Computer Science,1
+SYN20-0688,6.99,69.9,69.6,SQL,3,2,1,Computer Science,1
+SYN20-0689,8.0,77.1,75.0,SQL,1,2,0,Electronics,1
+SYN20-0690,7.89,64.6,75.5,React,5,2,0,Business Analytics,1
+SYN20-0691,5.1,59.4,60.4,SQL,3,0,0,Electronics,0
+SYN20-0692,6.76,57.0,84.8,Cybersecurity,0,0,3,Information Technology,0
+SYN20-0693,6.38,63.4,71.1,Python,4,0,0,Business Analytics,0
+SYN20-0694,6.27,65.5,52.6,JavaScript,1,1,0,Business,0
+SYN20-0695,6.78,73.7,82.5,Data Science,2,0,0,Business,0
+SYN20-0696,9.5,95.4,93.0,Java,0,3,0,Business Analytics,1
+SYN20-0697,6.75,70.1,70.1,Java,1,1,0,Computer Science,1
+SYN20-0698,7.18,85.6,75.4,C++,3,0,0,Information Technology,1
+SYN20-0699,8.38,85.9,65.0,Python,1,0,0,Information Technology,1
+SYN20-0700,9.19,94.8,88.2,Python,4,2,0,Business,1
+SYN20-0701,6.79,68.0,72.0,CSS,4,1,0,Business Analytics,1
+SYN20-0702,4.97,54.8,61.8,C++,3,0,5,Computer Science,0
+SYN20-0703,5.16,53.9,53.3,CSS,1,1,0,Electronics,0
+SYN20-0704,8.33,73.5,78.9,Cybersecurity,3,1,0,Mechanical,1
+SYN20-0705,7.03,84.1,68.3,Data Science,0,1,0,Computer Science,1
+SYN20-0706,7.78,75.2,82.3,SQL,1,1,0,Computer Science,1
+SYN20-0707,6.31,89.8,77.0,JavaScript,2,3,1,Computer Science,1
+SYN20-0708,9.79,97.7,80.5,Data Science,1,3,0,Computer Science,1
+SYN20-0709,8.14,88.6,80.4,CSS,3,2,0,Mechanical,1
+SYN20-0710,7.38,80.6,71.9,Data Science,1,1,0,Electronics,0
+SYN20-0711,6.61,91.9,83.3,C++,2,1,0,Business,1
+SYN20-0712,5.9,71.3,58.9,Java,3,1,2,Information Technology,0
+SYN20-0713,8.05,70.6,74.2,SQL,3,2,0,Electronics,1
+SYN20-0714,7.78,79.7,84.6,HTML,3,0,0,Other,1
+SYN20-0715,5.44,76.9,62.5,Cybersecurity,3,0,1,Computer Science,0
+SYN20-0716,7.51,70.0,73.7,HTML,3,0,0,Other,1
+SYN20-0717,8.47,83.5,96.2,Python,1,0,0,Mechanical,1
+SYN20-0718,7.67,79.1,70.3,HTML,4,1,2,Business Analytics,1
+SYN20-0719,5.63,67.6,72.2,JavaScript,3,0,1,Computer Science,0
+SYN20-0720,7.84,81.5,74.1,CSS,2,0,0,Business Analytics,0
+SYN20-0721,6.82,55.7,73.0,HTML,1,1,0,Computer Science,0
+SYN20-0722,7.47,88.0,73.5,Python,1,0,1,Other,0
+SYN20-0723,8.37,83.5,77.8,Java,5,0,0,Mechanical,1
+SYN20-0724,6.58,69.4,76.9,Python,5,2,0,Information Technology,1
+SYN20-0725,7.18,62.5,50.5,CSS,0,0,0,Computer Science,0
+SYN20-0726,7.02,69.1,67.0,Java,1,2,0,Electronics,1
+SYN20-0727,6.52,69.8,66.6,CSS,2,0,2,Other,0
+SYN20-0728,6.24,60.4,59.2,JavaScript,1,0,1,Computer Science,0
+SYN20-0729,6.53,67.4,85.1,Python,1,1,0,Business Analytics,0
+SYN20-0730,7.14,73.8,85.2,React,5,0,0,Electronics,0
+SYN20-0731,7.49,68.3,61.0,React,2,2,0,Information Technology,0
+SYN20-0732,6.01,69.9,68.8,Data Science,4,1,0,Electronics,0
+SYN20-0733,6.77,68.9,78.2,Cybersecurity,2,1,0,Computer Science,1
+SYN20-0734,4.92,60.3,45.0,C++,0,1,1,Electronics,0
+SYN20-0735,9.85,100.0,99.4,React,2,1,0,Business,1
+SYN20-0736,7.78,74.7,88.2,CSS,0,1,0,Information Technology,0
+SYN20-0737,9.44,95.3,80.2,React,4,0,0,Information Technology,1
+SYN20-0738,6.54,62.2,67.0,Data Science,1,1,2,Electronics,0
+SYN20-0739,7.1,61.4,55.3,React,2,1,1,Electronics,0
+SYN20-0740,6.04,73.8,73.5,Data Science,0,0,2,Information Technology,0
+SYN20-0741,5.58,63.0,56.2,React,0,0,0,Mechanical,0
+SYN20-0742,7.05,61.5,79.3,Java,1,0,0,Business Analytics,0
+SYN20-0743,6.95,90.3,80.8,React,0,1,1,Computer Science,0
+SYN20-0744,7.16,76.2,73.9,Data Science,0,0,0,Computer Science,1
+SYN20-0745,6.77,77.9,88.1,Python,0,0,0,Information Technology,1
+SYN20-0746,6.59,74.9,68.8,CSS,5,2,1,Computer Science,1
+SYN20-0747,6.68,68.5,62.4,HTML,3,1,0,Business Analytics,0
+SYN20-0748,6.33,77.8,79.6,HTML,2,0,1,Computer Science,0
+SYN20-0749,5.58,63.0,62.8,C++,2,0,2,Information Technology,0
+SYN20-0750,8.9,85.9,77.8,Data Science,3,0,0,Computer Science,1
+SYN20-0751,5.91,59.7,55.8,Java,1,0,1,Business Analytics,0
+SYN20-0752,6.12,67.0,63.6,React,4,0,0,Information Technology,0
+SYN20-0753,8.18,76.3,69.9,Java,0,0,0,Computer Science,1
+SYN20-0754,8.08,69.6,69.1,Cybersecurity,3,2,0,Electronics,1
+SYN20-0755,7.96,72.4,91.0,SQL,5,1,1,Computer Science,1
+SYN20-0756,5.63,70.3,68.2,Java,0,1,1,Computer Science,0
+SYN20-0757,6.66,75.7,56.8,C++,4,0,1,Business Analytics,0
+SYN20-0758,8.32,75.5,70.4,Java,4,0,0,Mechanical,0
+SYN20-0759,6.64,68.6,77.1,Java,1,1,1,Other,1
+SYN20-0760,5.19,73.4,58.4,Data Science,3,2,0,Mechanical,0
+SYN20-0761,8.25,83.5,70.9,C++,1,2,1,Computer Science,1
+SYN20-0762,7.22,84.7,76.3,SQL,6,1,1,Mechanical,1
+SYN20-0763,8.37,73.4,79.4,React,1,1,0,Electronics,1
+SYN20-0764,6.8,71.6,63.6,C++,1,0,0,Electronics,0
+SYN20-0765,6.56,65.6,64.4,React,1,1,1,Information Technology,0
+SYN20-0766,7.6,62.2,75.4,Data Science,4,0,0,Computer Science,1
+SYN20-0767,7.04,61.8,62.6,SQL,1,0,0,Computer Science,0
+SYN20-0768,7.99,81.2,74.0,CSS,2,1,0,Electronics,1
+SYN20-0769,7.24,85.0,63.1,HTML,1,0,0,Business,1
+SYN20-0770,7.26,84.2,61.3,Data Science,4,3,2,Information Technology,1
+SYN20-0771,6.79,82.9,67.1,Data Science,2,1,0,Computer Science,0
+SYN20-0772,7.55,69.5,75.7,CSS,0,1,3,Computer Science,0
+SYN20-0773,8.3,73.1,70.1,Cybersecurity,3,0,0,Business,1
+SYN20-0774,7.86,65.7,64.3,HTML,2,1,1,Computer Science,1
+SYN20-0775,6.52,69.6,84.7,Data Science,3,0,0,Computer Science,1
+SYN20-0776,6.93,72.8,61.7,Data Science,0,0,0,Information Technology,0
+SYN20-0777,4.56,62.4,74.1,SQL,0,1,1,Computer Science,0
+SYN20-0778,7.32,75.8,90.2,Java,1,1,1,Information Technology,0
+SYN20-0779,6.34,64.1,68.4,C++,3,0,3,Electronics,0
+SYN20-0780,6.11,56.8,59.5,Cybersecurity,2,0,0,Information Technology,0
+SYN20-0781,6.76,75.1,82.8,SQL,0,0,0,Information Technology,0
+SYN20-0782,8.52,75.7,65.2,Java,1,0,0,Electronics,1
+SYN20-0783,6.67,73.6,73.1,HTML,4,1,0,Computer Science,0
+SYN20-0784,7.94,60.1,90.9,JavaScript,2,1,1,Business,1
+SYN20-0785,8.64,65.3,79.2,CSS,3,0,0,Business Analytics,1
+SYN20-0786,7.54,78.2,99.4,Python,6,1,0,Business Analytics,1
+SYN20-0787,4.57,62.2,48.8,JavaScript,3,2,2,Computer Science,0
+SYN20-0788,6.8,69.5,68.5,JavaScript,1,1,1,Information Technology,0
+SYN20-0789,7.9,81.7,84.8,React,2,1,0,Business,1
+SYN20-0790,5.2,49.0,56.3,HTML,5,2,1,Computer Science,0
+SYN20-0791,6.72,68.0,66.8,Cybersecurity,2,0,1,Electronics,0
+SYN20-0792,5.45,61.9,64.9,SQL,1,0,2,Computer Science,0
+SYN20-0793,8.79,80.3,73.5,Data Science,5,1,0,Business,1
+SYN20-0794,8.39,87.9,88.7,Python,4,0,0,Computer Science,1
+SYN20-0795,6.16,69.0,72.5,Cybersecurity,3,2,2,Business Analytics,0
+SYN20-0796,8.8,77.0,98.7,C++,0,2,0,Computer Science,1
+SYN20-0797,5.84,68.9,50.2,React,3,1,1,Computer Science,0
+SYN20-0798,5.61,60.5,62.8,Data Science,1,1,0,Mechanical,0
+SYN20-0799,8.54,82.7,78.6,Data Science,4,2,0,Computer Science,1
+SYN20-0800,5.15,83.0,80.1,SQL,5,3,0,Computer Science,1
+SYN20-0801,7.64,81.9,85.7,Data Science,0,0,0,Information Technology,1
+SYN20-0802,3.98,48.4,54.7,Cybersecurity,2,0,1,Electronics,0
+SYN20-0803,6.45,74.8,63.1,HTML,4,0,0,Business Analytics,0
+SYN20-0804,5.6,60.7,65.6,JavaScript,2,1,2,Business Analytics,0
+SYN20-0805,7.67,73.4,86.7,HTML,2,3,0,Computer Science,1
+SYN20-0806,6.57,60.1,60.3,Data Science,1,0,0,Computer Science,0
+SYN20-0807,6.55,69.3,47.7,C++,0,0,0,Computer Science,0
+SYN20-0808,7.95,67.3,74.2,C++,2,0,2,Electronics,0
+SYN20-0809,6.7,74.4,77.3,C++,2,0,0,Other,0
+SYN20-0810,5.29,68.3,62.0,Cybersecurity,1,0,0,Business,0
+SYN20-0811,6.54,66.1,72.5,CSS,5,2,1,Electronics,1
+SYN20-0812,6.07,61.0,52.5,HTML,4,0,1,Business,0
+SYN20-0813,5.65,71.0,67.7,C++,0,0,0,Business Analytics,0
+SYN20-0814,7.39,95.2,72.7,React,5,2,0,Computer Science,1
+SYN20-0815,8.37,91.0,87.9,CSS,0,0,0,Information Technology,1
+SYN20-0816,6.53,77.1,87.9,Data Science,1,3,0,Electronics,0
+SYN20-0817,7.05,70.8,81.8,Java,4,1,1,Computer Science,0
+SYN20-0818,7.66,72.3,59.0,React,1,0,0,Mechanical,1
+SYN20-0819,7.39,75.5,68.0,Java,6,2,0,Business,1
+SYN20-0820,6.55,62.1,59.1,CSS,2,0,2,Business,0
+SYN20-0821,4.21,63.1,66.9,HTML,1,2,0,Information Technology,0
+SYN20-0822,6.92,82.4,66.2,Cybersecurity,2,1,0,Business Analytics,1
+SYN20-0823,6.66,79.0,56.3,Java,2,0,3,Other,1
+SYN20-0824,7.54,77.4,68.3,HTML,3,0,0,Computer Science,1
+SYN20-0825,5.41,59.9,57.6,Cybersecurity,4,1,0,Information Technology,0
+SYN20-0826,5.23,57.1,52.9,SQL,1,2,1,Computer Science,0
+SYN20-0827,6.93,73.7,78.0,Java,4,0,0,Electronics,0
+SYN20-0828,6.48,70.4,73.5,SQL,0,0,1,Other,0
+SYN20-0829,8.75,92.3,84.7,SQL,4,0,0,Information Technology,1
+SYN20-0830,4.56,47.8,48.1,Python,0,0,0,Business,0
+SYN20-0831,5.98,55.1,59.2,JavaScript,1,0,1,Business,0
+SYN20-0832,6.91,72.6,76.2,Java,2,1,0,Mechanical,1
+SYN20-0833,6.29,50.7,72.6,HTML,9,1,0,Electronics,0
+SYN20-0834,3.55,47.8,42.6,Data Science,0,1,2,Information Technology,0
+SYN20-0835,7.7,82.0,57.0,Cybersecurity,5,1,0,Mechanical,1
+SYN20-0836,7.83,75.8,66.5,Java,4,1,0,Computer Science,1
+SYN20-0837,8.12,70.9,70.1,SQL,4,2,0,Business,1
+SYN20-0838,9.58,93.7,81.8,Cybersecurity,5,2,1,Business Analytics,1
+SYN20-0839,5.06,69.0,68.7,Python,1,0,0,Computer Science,0
+SYN20-0840,9.03,83.9,86.8,SQL,4,1,0,Electronics,1
+SYN20-0841,7.9,96.0,75.9,JavaScript,3,1,0,Computer Science,1
+SYN20-0842,6.95,78.3,74.2,Data Science,4,4,0,Information Technology,1
+SYN20-0843,8.05,83.8,81.5,SQL,5,2,0,Information Technology,1
+SYN20-0844,6.99,70.4,61.2,Cybersecurity,1,1,1,Information Technology,0
+SYN20-0845,8.38,62.6,75.9,Java,1,2,1,Computer Science,1
+SYN20-0846,7.26,72.2,70.7,Data Science,3,2,0,Computer Science,1
+SYN20-0847,9.16,91.3,92.4,Java,2,2,0,Computer Science,1
+SYN20-0848,7.03,79.6,65.6,CSS,4,1,0,Electronics,0
+SYN20-0849,5.89,67.7,62.7,C++,1,1,1,Information Technology,0
+SYN20-0850,9.08,93.1,93.7,Python,3,0,0,Computer Science,1
+SYN20-0851,4.79,45.9,53.8,CSS,0,0,1,Business,0
+SYN20-0852,7.39,84.3,78.3,Java,2,0,0,Information Technology,0
+SYN20-0853,6.7,63.4,57.8,Java,8,0,0,Other,0
+SYN20-0854,7.71,81.3,63.7,React,3,1,0,Computer Science,0
+SYN20-0855,6.61,67.2,67.2,C++,1,1,0,Computer Science,0
+SYN20-0856,8.57,85.3,71.4,Data Science,0,0,0,Computer Science,1
+SYN20-0857,5.91,76.1,76.9,Cybersecurity,3,0,0,Information Technology,0
+SYN20-0858,8.04,66.5,78.7,Java,0,1,0,Computer Science,1
+SYN20-0859,9.11,88.0,84.3,Java,1,1,0,Computer Science,1
+SYN20-0860,6.0,64.1,65.8,Python,1,0,2,Mechanical,0
+SYN20-0861,7.32,68.9,68.2,Java,3,0,0,Electronics,0
+SYN20-0862,6.5,81.4,77.4,Cybersecurity,3,0,0,Computer Science,1
+SYN20-0863,3.66,51.1,44.9,Java,2,0,1,Electronics,0
+SYN20-0864,6.03,58.8,65.4,Java,0,1,0,Electronics,0
+SYN20-0865,9.95,98.9,97.3,SQL,4,1,0,Computer Science,1
+SYN20-0866,9.15,91.5,88.9,Java,5,0,0,Business Analytics,1
+SYN20-0867,6.79,59.2,75.1,React,1,0,1,Electronics,0
+SYN20-0868,5.31,67.2,76.7,HTML,3,0,1,Electronics,0
+SYN20-0869,7.66,92.0,87.1,Cybersecurity,5,0,0,Computer Science,1
+SYN20-0870,5.88,58.8,62.3,C++,3,0,1,Computer Science,0
+SYN20-0871,7.64,71.5,73.9,CSS,3,1,0,Computer Science,1
+SYN20-0872,8.62,97.1,78.9,Data Science,2,0,1,Information Technology,1
+SYN20-0873,3.9,59.4,54.7,C++,1,0,1,Computer Science,0
+SYN20-0874,6.16,92.1,75.2,C++,1,1,0,Other,0
+SYN20-0875,8.18,79.3,80.3,Python,1,1,0,Business Analytics,1
+SYN20-0876,4.87,64.8,50.2,React,3,1,0,Mechanical,0
+SYN20-0877,6.67,77.5,67.0,Java,2,2,0,Information Technology,0
+SYN20-0878,6.25,68.4,64.3,React,3,2,1,Electronics,0
+SYN20-0879,6.95,72.6,65.6,Java,0,1,1,Computer Science,0
+SYN20-0880,5.87,65.7,51.9,CSS,3,0,2,Information Technology,0
+SYN20-0881,7.67,72.3,70.4,CSS,3,0,0,Information Technology,1
+SYN20-0882,6.59,78.4,71.7,React,2,2,0,Business,1
+SYN20-0883,3.92,58.2,44.3,Data Science,0,0,1,Information Technology,0
+SYN20-0884,6.37,76.4,67.0,React,4,0,0,Information Technology,0
+SYN20-0885,7.22,82.3,74.5,C++,0,0,1,Business,0
+SYN20-0886,7.03,87.9,71.2,C++,1,0,0,Computer Science,0
+SYN20-0887,7.2,74.8,67.6,Java,2,1,1,Business Analytics,1
+SYN20-0888,8.2,76.6,77.2,C++,0,1,0,Computer Science,1
+SYN20-0889,7.11,86.1,93.5,Data Science,3,2,1,Information Technology,1
+SYN20-0890,5.22,65.6,57.7,React,1,1,1,Business Analytics,0
+SYN20-0891,5.83,71.0,65.4,React,3,1,1,Mechanical,0
+SYN20-0892,8.14,69.7,76.4,Cybersecurity,1,1,0,Business Analytics,1
+SYN20-0893,5.89,56.0,53.4,JavaScript,2,1,0,Electronics,1
+SYN20-0894,7.42,75.7,72.6,Java,4,0,0,Mechanical,1
+SYN20-0895,5.27,70.3,73.1,Data Science,2,0,0,Computer Science,0
+SYN20-0896,7.15,78.8,75.8,C++,1,1,0,Electronics,1
+SYN20-0897,7.78,75.5,79.1,React,2,2,1,Electronics,1
+SYN20-0898,6.26,77.1,64.8,HTML,5,1,2,Computer Science,0
+SYN20-0899,6.46,63.2,63.6,React,2,0,0,Business Analytics,1
+SYN20-0900,8.09,90.2,85.2,CSS,4,0,0,Business,1
+SYN20-0901,8.27,74.5,76.5,HTML,4,0,0,Information Technology,1
+SYN20-0902,5.31,56.8,69.8,HTML,3,1,0,Computer Science,0
+SYN20-0903,9.1,81.0,70.4,Cybersecurity,1,0,1,Information Technology,1
+SYN20-0904,8.25,91.9,79.0,Java,2,1,0,Business Analytics,1
+SYN20-0905,4.85,65.2,81.9,JavaScript,0,3,3,Information Technology,0
+SYN20-0906,7.79,80.3,65.3,JavaScript,4,1,0,Computer Science,1
+SYN20-0907,6.79,78.2,67.0,Data Science,2,1,0,Computer Science,0
+SYN20-0908,8.25,76.8,76.4,C++,1,0,0,Mechanical,0
+SYN20-0909,7.04,81.3,54.4,Cybersecurity,3,1,1,Computer Science,1
+SYN20-0910,7.3,81.8,80.0,C++,2,1,0,Business Analytics,1
+SYN20-0911,7.96,88.9,72.3,Python,2,2,1,Other,1
+SYN20-0912,7.18,70.5,77.8,Data Science,4,1,0,Computer Science,1
+SYN20-0913,8.18,88.6,75.4,Java,3,1,0,Information Technology,1
+SYN20-0914,4.8,55.9,66.2,CSS,4,1,1,Mechanical,0
+SYN20-0915,6.19,64.6,59.6,CSS,2,1,0,Information Technology,0
+SYN20-0916,8.44,77.9,90.2,CSS,2,2,0,Computer Science,1
+SYN20-0917,4.62,55.8,53.2,Cybersecurity,2,0,3,Business Analytics,0
+SYN20-0918,7.98,91.7,76.5,React,3,0,1,Business Analytics,0
+SYN20-0919,5.53,71.3,64.4,C++,2,0,1,Computer Science,0
+SYN20-0920,6.99,78.6,51.1,React,3,3,0,Business,0
+SYN20-0921,5.39,51.4,56.4,CSS,1,3,0,Business,0
+SYN20-0922,6.49,72.3,76.4,Data Science,3,1,0,Electronics,1
+SYN20-0923,5.78,55.7,58.3,CSS,4,0,1,Business Analytics,0
+SYN20-0924,6.64,81.7,86.9,Data Science,1,0,0,Information Technology,0
+SYN20-0925,5.78,62.5,50.8,Data Science,5,2,0,Information Technology,0
+SYN20-0926,7.64,64.0,63.4,CSS,3,2,0,Business Analytics,1
+SYN20-0927,5.19,67.7,68.8,Data Science,0,1,0,Business Analytics,0
+SYN20-0928,7.39,70.8,68.7,Java,3,1,0,Computer Science,1
+SYN20-0929,7.57,79.6,75.6,SQL,5,0,0,Computer Science,1
+SYN20-0930,4.42,66.1,54.1,CSS,1,0,0,Mechanical,0
+SYN20-0931,4.19,58.6,65.9,Java,0,1,1,Mechanical,0
+SYN20-0932,6.98,74.6,65.5,Cybersecurity,2,0,2,Information Technology,0
+SYN20-0933,7.81,80.2,73.4,CSS,2,0,1,Other,0
+SYN20-0934,7.47,68.6,79.3,Data Science,5,1,0,Other,1
+SYN20-0935,5.18,69.9,63.2,Cybersecurity,4,1,1,Business Analytics,0
+SYN20-0936,7.88,76.2,82.2,Data Science,0,1,0,Business,0
+SYN20-0937,7.66,67.4,69.1,Cybersecurity,1,0,1,Computer Science,0
+SYN20-0938,6.74,78.7,81.2,Cybersecurity,1,0,0,Computer Science,0
+SYN20-0939,5.28,76.3,56.9,Cybersecurity,0,0,0,Information Technology,0
+SYN20-0940,8.2,81.2,84.4,CSS,3,0,0,Information Technology,1
+SYN20-0941,7.81,78.2,67.0,Data Science,4,1,0,Information Technology,1
+SYN20-0942,5.37,55.4,55.2,HTML,2,1,1,Computer Science,0
+SYN20-0943,6.93,63.5,69.7,Data Science,1,0,1,Computer Science,0
+SYN20-0944,9.56,83.4,95.5,CSS,2,2,0,Other,1
+SYN20-0945,8.45,89.4,67.2,Java,1,1,0,Electronics,1
+SYN20-0946,7.85,78.5,80.1,CSS,1,1,0,Information Technology,1
+SYN20-0947,6.07,68.5,75.4,React,0,0,0,Computer Science,0
+SYN20-0948,5.69,68.6,60.6,React,3,0,0,Computer Science,0
+SYN20-0949,6.01,69.9,71.8,Java,1,1,0,Electronics,1
+SYN20-0950,6.48,74.9,63.1,Java,2,0,1,Mechanical,0
+SYN20-0951,7.36,77.7,80.8,Python,2,1,0,Computer Science,1
+SYN20-0952,6.85,78.7,79.9,HTML,2,1,0,Mechanical,1
+SYN20-0953,7.03,44.9,53.0,JavaScript,2,0,0,Computer Science,0
+SYN20-0954,5.53,60.2,54.4,HTML,2,0,1,Mechanical,0
+SYN20-0955,7.28,77.6,77.3,Data Science,3,0,0,Mechanical,0
+SYN20-0956,8.44,76.0,79.8,CSS,2,1,0,Mechanical,1
+SYN20-0957,6.22,62.2,65.1,React,4,2,3,Information Technology,0
+SYN20-0958,7.17,71.9,65.1,CSS,2,0,0,Mechanical,1
+SYN20-0959,6.02,64.6,66.9,Java,0,0,0,Information Technology,0
+SYN20-0960,8.36,87.6,76.8,React,2,0,0,Electronics,1
+SYN20-0961,6.13,73.5,58.7,C++,0,0,0,Information Technology,0
+SYN20-0962,7.15,83.5,69.3,JavaScript,1,1,0,Electronics,1
+SYN20-0963,9.3,80.5,86.3,Python,3,1,0,Business,1
+SYN20-0964,6.66,71.7,55.7,Python,3,1,0,Information Technology,0
+SYN20-0965,9.56,94.5,95.3,C++,2,0,0,Business,1
+SYN20-0966,7.67,76.4,76.8,Python,3,0,0,Other,1
+SYN20-0967,5.29,57.0,58.8,HTML,2,0,0,Computer Science,0
+SYN20-0968,7.8,77.7,92.2,SQL,4,2,0,Mechanical,1
+SYN20-0969,6.86,72.3,51.1,Cybersecurity,1,0,0,Other,0
+SYN20-0970,5.5,62.3,45.2,SQL,1,0,0,Business,0
+SYN20-0971,6.76,79.9,76.0,CSS,3,1,1,Computer Science,0
+SYN20-0972,7.44,64.3,67.2,React,2,0,0,Mechanical,0
+SYN20-0973,5.81,72.4,74.5,HTML,4,1,0,Computer Science,1
+SYN20-0974,5.97,69.6,71.9,Python,0,1,1,Business Analytics,0
+SYN20-0975,6.55,69.8,50.6,SQL,4,0,0,Computer Science,0
+SYN20-0976,8.84,96.9,87.6,SQL,0,1,0,Computer Science,1
+SYN20-0977,7.27,64.8,68.1,C++,4,1,0,Business,0
+SYN20-0978,9.37,83.3,85.3,HTML,1,1,0,Computer Science,1
+SYN20-0979,8.45,87.2,76.7,JavaScript,1,0,0,Mechanical,1
+SYN20-0980,6.73,79.9,72.9,Java,3,1,0,Information Technology,1
+SYN20-0981,6.84,68.5,81.6,Cybersecurity,1,0,1,Computer Science,0
+SYN20-0982,9.69,94.0,82.3,CSS,5,2,0,Mechanical,1
+SYN20-0983,6.87,77.7,70.5,Cybersecurity,3,1,0,Business Analytics,1
+SYN20-0984,5.2,76.4,57.0,Cybersecurity,1,0,0,Computer Science,0
+SYN20-0985,7.26,81.1,64.8,Cybersecurity,1,0,1,Information Technology,0
+SYN20-0986,6.97,62.7,65.8,Python,2,3,0,Other,1
+SYN20-0987,6.63,80.3,79.6,Data Science,1,1,1,Information Technology,1
+SYN20-0988,8.14,90.9,78.3,JavaScript,2,0,0,Electronics,0
+SYN20-0989,9.15,93.5,90.7,CSS,2,0,0,Mechanical,1
+SYN20-0990,9.27,88.6,82.6,Data Science,4,0,0,Computer Science,1
+SYN20-0991,7.7,82.4,76.4,Python,3,2,0,Electronics,1
+SYN20-0992,7.68,71.2,68.3,Python,5,2,2,Other,1
+SYN20-0993,8.07,71.0,71.6,JavaScript,1,2,1,Electronics,1
+SYN20-0994,7.28,82.4,84.4,Python,1,1,0,Computer Science,1
+SYN20-0995,5.79,45.4,57.8,Python,2,1,1,Business Analytics,0
+SYN20-0996,7.54,73.3,82.5,React,0,1,0,Computer Science,1
+SYN20-0997,8.27,87.1,84.6,C++,1,0,0,Information Technology,1
+SYN20-0998,7.5,68.4,74.7,SQL,4,2,1,Information Technology,1
+SYN20-0999,7.46,76.1,60.8,Data Science,3,0,0,Mechanical,1
+SYN20-1000,6.69,79.4,75.7,Data Science,2,0,0,Electronics,0
+SYN20-1001,5.62,73.7,48.8,C++,0,1,2,Computer Science,0
+SYN20-1002,5.08,80.9,66.6,HTML,2,1,0,Business Analytics,0
+SYN20-1003,9.2,87.3,89.3,CSS,2,1,0,Computer Science,1
+SYN20-1004,7.02,66.7,70.4,CSS,1,0,1,Other,1
+SYN20-1005,7.07,64.2,64.8,HTML,1,1,2,Information Technology,0
+SYN20-1006,8.79,68.4,54.6,Python,1,1,0,Electronics,1
+SYN20-1007,6.96,64.4,69.2,HTML,3,0,0,Information Technology,0
+SYN20-1008,6.73,72.7,72.1,HTML,1,1,0,Business,0
+SYN20-1009,7.44,73.6,72.1,Data Science,4,0,1,Computer Science,0
+SYN20-1010,8.29,85.1,93.2,React,1,2,0,Computer Science,1
+SYN20-1011,6.88,71.6,65.5,React,1,0,0,Computer Science,0
+SYN20-1012,7.19,80.1,85.5,SQL,3,3,1,Computer Science,1
+SYN20-1013,9.4,85.1,90.4,Java,6,2,0,Information Technology,1
+SYN20-1014,6.84,68.7,66.1,Java,0,1,1,Business,1
+SYN20-1015,5.88,81.0,78.8,Cybersecurity,2,1,0,Business,1
+SYN20-1016,7.71,79.6,78.0,Data Science,1,0,0,Information Technology,1
+SYN20-1017,6.23,63.9,72.4,CSS,1,1,1,Business,0
+SYN20-1018,7.81,76.1,69.6,React,0,2,0,Computer Science,1
+SYN20-1019,8.28,73.9,73.0,CSS,1,0,0,Information Technology,1
+SYN20-1020,5.78,55.3,80.9,Java,4,3,1,Other,1
+SYN20-1021,6.64,68.7,70.7,Cybersecurity,7,1,1,Information Technology,1
+SYN20-1022,5.34,79.7,59.4,Data Science,2,0,1,Information Technology,0
+SYN20-1023,6.43,68.0,51.8,Python,2,0,1,Electronics,0
+SYN20-1024,7.38,75.4,81.1,Cybersecurity,7,1,0,Information Technology,1
+SYN20-1025,8.12,86.4,92.1,JavaScript,1,0,0,Business Analytics,0
+SYN20-1026,6.75,72.4,65.7,SQL,1,0,0,Business,0
+SYN20-1027,6.97,73.9,60.8,React,5,1,1,Other,1
+SYN20-1028,7.17,75.6,72.1,HTML,2,1,0,Business Analytics,1
+SYN20-1029,5.14,47.8,58.7,Data Science,5,3,0,Computer Science,1
+SYN20-1030,5.94,72.0,63.1,SQL,5,0,2,Information Technology,0
+SYN20-1031,6.88,64.3,70.1,Cybersecurity,0,0,2,Other,0
+SYN20-1032,6.73,81.0,65.6,React,5,1,0,Mechanical,1
+SYN20-1033,7.45,86.5,70.0,Cybersecurity,10,2,0,Information Technology,1
+SYN20-1034,6.54,72.5,68.6,Java,1,0,3,Electronics,0
+SYN20-1035,6.21,58.1,58.9,Cybersecurity,1,0,0,Information Technology,0
+SYN20-1036,8.93,70.4,80.0,JavaScript,2,1,0,Computer Science,1
+SYN20-1037,5.5,64.5,62.2,CSS,1,0,0,Mechanical,0
+SYN20-1038,6.49,82.6,69.0,Python,2,2,0,Electronics,1
+SYN20-1039,9.34,98.3,94.4,SQL,4,1,1,Other,1
+SYN20-1040,7.84,91.8,91.7,Java,2,0,0,Electronics,0
+SYN20-1041,7.35,90.5,75.5,C++,4,0,0,Electronics,1
+SYN20-1042,9.37,90.3,92.8,C++,1,0,0,Information Technology,1
+SYN20-1043,8.61,94.6,83.9,Data Science,3,0,1,Business Analytics,1
+SYN20-1044,6.82,63.2,53.4,Java,1,0,0,Information Technology,0
+SYN20-1045,5.15,62.3,51.7,Python,1,3,0,Business Analytics,0
+SYN20-1046,8.76,80.9,83.0,JavaScript,3,0,0,Electronics,1
+SYN20-1047,5.22,64.2,70.5,Cybersecurity,0,2,2,Computer Science,0
+SYN20-1048,7.45,69.9,70.7,CSS,1,0,0,Computer Science,1
+SYN20-1049,6.82,77.5,87.9,HTML,1,0,0,Computer Science,0
+SYN20-1050,8.56,88.9,96.7,Python,2,0,0,Information Technology,1
+SYN20-1051,6.39,78.2,63.7,C++,0,0,0,Computer Science,0
+SYN20-1052,7.44,74.6,76.4,Data Science,2,3,0,Information Technology,1
+SYN20-1053,4.52,58.4,59.0,CSS,1,0,4,Information Technology,0
+SYN20-1054,7.43,62.5,61.3,Java,1,0,0,Business Analytics,0
+SYN20-1055,8.07,81.4,73.0,Python,3,0,0,Other,1
+SYN20-1056,7.4,79.0,93.0,Data Science,2,0,0,Computer Science,0
+SYN20-1057,6.2,67.5,58.0,HTML,4,1,3,Computer Science,0
+SYN20-1058,4.71,48.5,53.1,JavaScript,0,0,0,Electronics,0
+SYN20-1059,8.14,73.0,63.6,Python,5,0,0,Business,1
+SYN20-1060,5.79,75.9,48.6,Cybersecurity,1,2,0,Electronics,0
+SYN20-1061,6.11,73.0,64.7,Cybersecurity,2,2,0,Computer Science,0
+SYN20-1062,8.56,75.0,70.4,C++,2,0,0,Electronics,1
+SYN20-1063,6.85,84.9,75.0,SQL,2,0,0,Computer Science,1
+SYN20-1064,8.25,88.9,70.7,HTML,1,2,0,Computer Science,1
+SYN20-1065,6.28,69.5,76.1,JavaScript,1,0,1,Mechanical,0
+SYN20-1066,5.48,71.1,68.5,React,0,0,0,Computer Science,0
+SYN20-1067,8.38,83.2,83.5,C++,2,0,0,Information Technology,1
+SYN20-1068,5.8,54.1,64.3,Cybersecurity,2,0,1,Business Analytics,0
+SYN20-1069,5.84,61.0,74.6,Java,2,1,0,Computer Science,0
+SYN20-1070,7.0,76.3,59.0,C++,3,0,0,Business,1
+SYN20-1071,6.11,75.0,69.2,SQL,3,0,0,Business Analytics,0
+SYN20-1072,6.74,77.0,75.5,Cybersecurity,0,1,0,Electronics,0
+SYN20-1073,7.31,83.5,73.4,CSS,6,0,0,Computer Science,1
+SYN20-1074,6.54,64.8,79.2,Java,2,0,2,Computer Science,0
+SYN20-1075,9.55,80.0,78.2,Data Science,1,1,0,Electronics,1
+SYN20-1076,5.37,68.6,64.9,Cybersecurity,7,2,0,Information Technology,1
+SYN20-1077,6.34,57.6,57.3,CSS,1,0,0,Computer Science,0
+SYN20-1078,9.55,86.1,91.3,C++,2,0,0,Information Technology,1
+SYN20-1079,9.42,98.0,80.4,HTML,3,1,0,Mechanical,1
+SYN20-1080,8.25,92.4,69.0,Python,2,0,0,Business,1
+SYN20-1081,5.41,58.4,69.7,HTML,2,1,1,Information Technology,0
+SYN20-1082,8.53,84.0,73.1,SQL,1,0,0,Information Technology,1
+SYN20-1083,7.68,76.2,88.3,SQL,0,1,1,Business,0
+SYN20-1084,9.58,95.6,87.9,SQL,2,0,0,Computer Science,1
+SYN20-1085,7.01,80.4,77.4,Python,0,1,1,Computer Science,0
+SYN20-1086,5.43,59.8,49.2,C++,2,0,1,Business Analytics,0
+SYN20-1087,6.52,73.1,56.9,Cybersecurity,6,0,1,Information Technology,0
+SYN20-1088,7.03,75.6,51.1,React,2,0,0,Mechanical,0
+SYN20-1089,5.6,63.9,45.5,Java,2,2,1,Mechanical,0
+SYN20-1090,6.73,82.3,70.6,Cybersecurity,0,0,1,Mechanical,0
+SYN20-1091,6.05,78.7,75.4,Java,1,1,0,Information Technology,1
+SYN20-1092,5.21,65.8,69.1,Cybersecurity,5,2,0,Information Technology,0
+SYN20-1093,8.18,87.4,84.9,React,6,3,0,Information Technology,1
+SYN20-1094,9.47,84.1,77.8,SQL,3,0,0,Computer Science,1
+SYN20-1095,7.92,80.8,79.0,Python,1,0,1,Electronics,1
+SYN20-1096,6.44,74.5,72.4,SQL,2,0,1,Information Technology,0
+SYN20-1097,7.59,65.3,70.4,C++,3,0,0,Electronics,1
+SYN20-1098,7.06,80.4,62.5,Data Science,2,1,0,Computer Science,1
+SYN20-1099,4.96,72.5,56.0,Java,0,0,1,Electronics,0
+SYN20-1100,7.46,74.9,71.1,JavaScript,1,0,0,Business,0
+SYN20-1101,7.37,83.3,70.0,Data Science,2,1,0,Information Technology,1
+SYN20-1102,6.68,70.7,68.8,JavaScript,4,1,1,Information Technology,0
+SYN20-1103,7.11,80.2,61.6,SQL,3,1,1,Business Analytics,1
+SYN20-1104,6.43,75.6,74.5,React,2,2,0,Business Analytics,1
+SYN20-1105,5.36,79.2,66.2,Java,3,2,0,Business Analytics,0
+SYN20-1106,8.16,77.8,79.5,JavaScript,1,0,0,Information Technology,1
+SYN20-1107,5.8,69.5,68.3,SQL,1,2,4,Computer Science,0
+SYN20-1108,7.35,80.2,59.7,CSS,3,2,0,Mechanical,1
+SYN20-1109,6.26,74.2,75.2,Data Science,4,0,2,Electronics,0
+SYN20-1110,4.64,65.2,47.0,Java,0,0,0,Computer Science,0
+SYN20-1111,8.66,83.0,71.9,HTML,2,0,0,Computer Science,1
+SYN20-1112,5.99,64.3,69.2,Cybersecurity,3,1,0,Computer Science,1
+SYN20-1113,6.91,71.6,46.5,JavaScript,1,1,0,Mechanical,0
+SYN20-1114,8.34,83.2,78.3,Python,3,1,0,Information Technology,1
+SYN20-1115,4.46,64.1,60.6,CSS,2,1,1,Other,0
+SYN20-1116,7.18,78.6,80.8,JavaScript,1,0,0,Computer Science,0
+SYN20-1117,5.71,77.3,67.4,SQL,2,0,0,Information Technology,0
+SYN20-1118,7.82,68.5,65.0,Java,0,0,0,Business Analytics,0
+SYN20-1119,6.79,86.2,72.7,React,3,3,1,Mechanical,1
+SYN20-1120,8.8,89.8,80.6,C++,1,3,0,Electronics,1
+SYN20-1121,7.03,70.8,77.0,HTML,2,0,0,Computer Science,0
+SYN20-1122,6.43,79.7,72.5,Python,1,1,1,Information Technology,0
+SYN20-1123,6.33,68.8,65.7,C++,1,0,0,Business Analytics,0
+SYN20-1124,5.48,72.1,56.4,C++,1,0,0,Electronics,0
+SYN20-1125,7.92,79.1,74.2,Data Science,1,1,2,Information Technology,0
+SYN20-1126,7.1,69.8,71.0,JavaScript,3,1,0,Mechanical,1
+SYN20-1127,8.48,93.6,74.8,CSS,4,2,0,Information Technology,1
+SYN20-1128,8.4,78.3,87.9,Python,3,0,1,Information Technology,0
+SYN20-1129,6.87,65.2,70.7,JavaScript,3,1,0,Electronics,0
+SYN20-1130,6.97,70.8,80.4,HTML,2,0,0,Mechanical,1
+SYN20-1131,8.03,76.0,81.5,CSS,1,0,1,Computer Science,1
+SYN20-1132,6.37,75.1,70.2,React,0,0,1,Information Technology,0
+SYN20-1133,5.96,75.2,59.4,HTML,3,2,1,Computer Science,0
+SYN20-1134,5.53,68.7,70.7,SQL,2,0,0,Business Analytics,0
+SYN20-1135,7.98,72.6,87.2,JavaScript,1,0,1,Information Technology,0
+SYN20-1136,5.58,65.9,53.4,SQL,3,0,1,Other,0
+SYN20-1137,7.72,72.1,82.9,JavaScript,2,1,0,Electronics,1
+SYN20-1138,7.52,55.6,67.4,React,0,0,0,Mechanical,0
+SYN20-1139,7.86,89.1,80.2,Java,0,2,0,Other,0
+SYN20-1140,5.73,72.7,75.4,React,2,0,1,Information Technology,0
+SYN20-1141,7.0,75.5,73.1,Java,2,0,0,Computer Science,0
+SYN20-1142,6.69,75.3,73.2,HTML,3,2,0,Computer Science,1
+SYN20-1143,7.52,78.6,75.5,SQL,1,1,2,Information Technology,0
+SYN20-1144,6.47,76.5,69.0,JavaScript,1,1,0,Information Technology,0
+SYN20-1145,6.11,72.8,75.1,CSS,1,0,0,Computer Science,0
+SYN20-1146,4.71,58.3,67.6,Python,2,0,0,Information Technology,0
+SYN20-1147,7.43,72.6,84.4,Data Science,2,1,0,Computer Science,1
+SYN20-1148,8.61,79.7,77.3,C++,1,0,0,Information Technology,1
+SYN20-1149,7.95,76.0,82.2,C++,0,0,0,Computer Science,0
+SYN20-1150,7.37,83.4,81.1,C++,2,0,0,Mechanical,0
+SYN20-1151,8.7,69.2,84.9,C++,2,1,2,Other,1
+SYN20-1152,6.9,79.7,65.3,HTML,0,1,0,Information Technology,1
+SYN20-1153,7.59,89.8,72.3,Java,4,2,0,Computer Science,1
+SYN20-1154,7.86,92.7,84.9,JavaScript,4,0,0,Information Technology,1
+SYN20-1155,7.66,84.9,80.0,SQL,2,0,0,Business Analytics,1
+SYN20-1156,6.83,77.5,86.1,Python,1,2,1,Other,1
+SYN20-1157,8.6,81.0,88.3,SQL,2,0,0,Electronics,1
+SYN20-1158,7.39,83.6,79.6,SQL,2,1,0,Computer Science,1
+SYN20-1159,3.89,78.6,51.7,JavaScript,1,0,0,Computer Science,0
+SYN20-1160,7.55,76.3,70.3,React,10,0,1,Information Technology,1
+SYN20-1161,6.52,78.9,65.6,Python,3,0,0,Business,1
+SYN20-1162,7.48,80.1,71.5,CSS,6,2,0,Mechanical,1
+SYN20-1163,7.16,83.0,85.4,HTML,4,0,1,Computer Science,1
+SYN20-1164,5.86,75.8,61.1,Python,0,1,2,Electronics,0
+SYN20-1165,6.18,68.6,75.4,HTML,2,1,1,Information Technology,0
+SYN20-1166,6.05,70.7,55.1,Python,3,2,2,Mechanical,0
+SYN20-1167,8.05,74.7,57.7,Python,1,0,1,Computer Science,1
+SYN20-1168,7.54,75.1,85.4,CSS,1,1,0,Information Technology,0
+SYN20-1169,6.89,80.3,81.3,Java,5,0,0,Business Analytics,1
+SYN20-1170,5.47,73.9,70.2,Cybersecurity,5,0,0,Computer Science,0
+SYN20-1171,6.21,71.1,63.1,Cybersecurity,4,0,3,Computer Science,0
+SYN20-1172,5.7,63.3,61.6,SQL,1,1,3,Computer Science,0
+SYN20-1173,8.7,71.7,73.8,React,1,0,0,Computer Science,0
+SYN20-1174,6.12,69.2,71.3,Cybersecurity,3,0,1,Mechanical,0
+SYN20-1175,8.01,82.8,74.5,C++,1,1,0,Computer Science,1
+SYN20-1176,5.97,62.0,64.8,JavaScript,1,1,1,Business Analytics,0
+SYN20-1177,5.88,72.0,71.1,C++,0,0,1,Information Technology,0
+SYN20-1178,6.96,65.3,73.3,Python,1,0,0,Electronics,0
+SYN20-1179,6.47,67.7,47.6,React,1,1,1,Business Analytics,0
+SYN20-1180,5.51,64.7,61.4,React,0,0,1,Information Technology,0
+SYN20-1181,7.1,73.4,70.7,HTML,1,1,0,Computer Science,0
+SYN20-1182,6.32,60.5,79.1,SQL,2,3,0,Business,1
+SYN20-1183,8.22,81.7,79.5,Data Science,5,4,0,Computer Science,1
+SYN20-1184,7.1,83.3,82.4,Data Science,4,1,0,Computer Science,1
+SYN20-1185,8.41,80.6,75.8,JavaScript,3,0,0,Information Technology,1
+SYN20-1186,5.69,67.1,65.2,JavaScript,2,1,0,Mechanical,0
+SYN20-1187,7.21,74.9,69.7,Cybersecurity,1,1,1,Mechanical,0
+SYN20-1188,6.78,75.9,76.1,C++,2,0,0,Business Analytics,0
+SYN20-1189,6.9,56.7,63.6,Java,1,1,1,Electronics,1
+SYN20-1190,6.48,64.8,57.8,HTML,4,1,0,Electronics,0
+SYN20-1191,6.89,85.0,71.7,Cybersecurity,1,1,0,Electronics,1
+SYN20-1192,7.49,76.3,81.6,JavaScript,0,2,0,Other,1
+SYN20-1193,9.96,80.3,72.3,JavaScript,0,2,0,Electronics,1
+SYN20-1194,7.21,78.1,77.0,HTML,3,3,1,Business,1
+SYN20-1195,8.69,67.5,87.1,Java,1,2,0,Electronics,1
+SYN20-1196,9.05,89.1,79.8,SQL,4,1,0,Mechanical,1
+SYN20-1197,6.86,81.4,53.2,CSS,2,1,1,Computer Science,0
+SYN20-1198,8.66,78.9,87.5,JavaScript,1,0,0,Computer Science,1
+SYN20-1199,7.58,72.5,68.0,Cybersecurity,0,1,0,Information Technology,1
+SYN20-1200,6.26,78.8,68.8,JavaScript,1,0,0,Electronics,0
+SYN20-1201,6.75,79.3,79.1,JavaScript,2,0,0,Business Analytics,0
+SYN20-1202,7.36,71.0,65.2,C++,1,0,1,Business,0
+SYN20-1203,4.34,56.1,54.0,React,0,0,1,Computer Science,0
+SYN20-1204,8.96,85.0,87.3,CSS,2,0,0,Information Technology,1
+SYN20-1205,7.02,85.1,71.6,C++,3,2,0,Computer Science,1
+SYN20-1206,8.76,77.4,83.7,C++,1,1,0,Information Technology,1
+SYN20-1207,5.91,63.1,71.4,CSS,2,2,0,Information Technology,1
+SYN20-1208,6.11,76.1,63.5,SQL,1,1,0,Business Analytics,0
+SYN20-1209,7.07,69.7,64.6,React,4,2,1,Computer Science,1
+SYN20-1210,5.97,61.4,58.3,SQL,0,1,1,Computer Science,0
+SYN20-1211,6.55,72.1,62.4,Data Science,8,1,0,Business,1
+SYN20-1212,7.25,79.4,79.9,Python,5,0,0,Mechanical,1
+SYN20-1213,5.06,66.5,58.7,Data Science,2,0,1,Computer Science,0
+SYN20-1214,5.41,65.2,46.5,JavaScript,3,0,0,Computer Science,0
+SYN20-1215,6.62,71.7,55.7,Java,6,2,0,Mechanical,1
+SYN20-1216,6.6,72.2,60.4,C++,2,0,0,Other,1
+SYN20-1217,7.72,92.6,86.9,SQL,4,1,2,Electronics,1
+SYN20-1218,6.67,75.0,77.6,HTML,0,1,1,Computer Science,0
+SYN20-1219,5.78,70.9,48.9,Java,2,1,2,Information Technology,0
+SYN20-1220,6.44,72.7,72.1,Python,2,1,0,Mechanical,1
+SYN20-1221,6.52,74.2,69.9,JavaScript,1,0,2,Mechanical,0
+SYN20-1222,6.29,66.7,62.7,Data Science,3,1,0,Electronics,0
+SYN20-1223,6.62,71.1,63.7,Data Science,0,0,0,Business,0
+SYN20-1224,6.13,73.1,71.1,Java,0,0,0,Electronics,0
+SYN20-1225,8.81,75.1,76.5,Data Science,2,1,0,Business Analytics,1
+SYN20-1226,6.7,67.7,68.6,Data Science,4,0,0,Computer Science,1
+SYN20-1227,7.7,76.6,86.3,C++,3,2,0,Mechanical,1
+SYN20-1228,6.35,70.9,65.8,Data Science,3,0,0,Mechanical,1
+SYN20-1229,8.49,74.8,91.4,Java,1,0,0,Electronics,1
+SYN20-1230,7.4,71.2,60.3,CSS,1,2,1,Business,0
+SYN20-1231,6.53,71.5,77.1,JavaScript,1,0,0,Other,0
+SYN20-1232,8.88,91.2,81.7,Python,1,0,0,Information Technology,1
+SYN20-1233,6.42,70.3,62.8,Java,2,0,0,Electronics,0
+SYN20-1234,7.14,80.9,78.0,SQL,2,1,0,Business Analytics,0
+SYN20-1235,5.88,62.4,61.0,SQL,0,1,2,Business,0
+SYN20-1236,8.55,76.6,76.5,CSS,4,1,0,Information Technology,1
+SYN20-1237,8.11,66.7,87.5,Java,2,0,0,Computer Science,0
+SYN20-1238,6.23,84.0,72.7,Python,4,1,0,Electronics,0
+SYN20-1239,6.21,61.0,63.3,Python,0,0,0,Mechanical,0
+SYN20-1240,7.12,82.6,63.9,C++,1,1,0,Electronics,1
+SYN20-1241,9.52,97.6,81.5,JavaScript,1,1,0,Other,1
+SYN20-1242,7.05,72.1,64.8,Python,4,2,0,Business,1
+SYN20-1243,8.53,84.5,59.6,Data Science,0,2,0,Electronics,1
+SYN20-1244,6.18,61.7,71.6,Cybersecurity,1,0,1,Electronics,0
+SYN20-1245,9.16,74.1,77.3,CSS,6,1,0,Mechanical,1
+SYN20-1246,6.58,91.5,82.2,Java,3,0,0,Electronics,0
+SYN20-1247,6.04,70.8,64.3,Data Science,2,1,1,Other,0
+SYN20-1248,6.05,66.0,69.5,React,2,1,0,Business,0
+SYN20-1249,6.78,80.8,72.2,JavaScript,2,2,1,Electronics,1
+SYN20-1250,7.96,91.8,86.9,Data Science,4,1,0,Computer Science,1
+SYN20-1251,3.86,49.6,62.3,C++,5,0,1,Computer Science,0
+SYN20-1252,5.76,61.9,72.3,HTML,0,0,3,Information Technology,0
+SYN20-1253,7.65,88.9,78.0,Cybersecurity,4,0,1,Electronics,1
+SYN20-1254,5.92,59.7,64.2,C++,1,0,0,Mechanical,1
+SYN20-1255,7.67,79.7,84.4,Cybersecurity,0,0,0,Computer Science,0
+SYN20-1256,7.88,85.6,80.7,HTML,0,2,2,Computer Science,0
+SYN20-1257,6.93,83.3,72.2,CSS,4,1,0,Mechanical,1
+SYN20-1258,5.84,67.5,62.7,Data Science,1,3,0,Other,0
+SYN20-1259,5.63,74.6,63.6,C++,3,1,2,Electronics,0
+SYN20-1260,7.78,66.1,61.1,Data Science,0,0,0,Information Technology,0
+SYN20-1261,5.94,61.5,69.9,React,2,0,0,Information Technology,0
+SYN20-1262,7.39,66.6,82.4,SQL,1,0,0,Electronics,1
+SYN20-1263,8.08,80.2,82.2,Data Science,4,3,0,Electronics,1
+SYN20-1264,7.55,79.0,66.1,JavaScript,6,0,1,Mechanical,1
+SYN20-1265,4.89,57.6,61.2,HTML,2,1,1,Electronics,0
+SYN20-1266,6.11,60.4,74.7,Java,5,1,0,Mechanical,1
+SYN20-1267,6.18,56.3,60.8,Java,2,0,0,Business Analytics,0
+SYN20-1268,9.03,73.9,74.9,JavaScript,0,1,1,Electronics,1
+SYN20-1269,7.62,77.6,82.1,CSS,1,1,0,Information Technology,1
+SYN20-1270,8.26,77.2,77.7,Cybersecurity,2,0,0,Other,1
+SYN20-1271,9.19,91.0,85.9,C++,8,2,0,Business Analytics,1
+SYN20-1272,4.62,57.2,66.8,CSS,4,1,3,Computer Science,0
+SYN20-1273,5.25,59.3,59.6,Java,1,1,3,Computer Science,0
+SYN20-1274,6.66,73.6,79.4,Cybersecurity,2,0,0,Computer Science,1
+SYN20-1275,7.23,86.1,71.6,React,8,1,0,Computer Science,1
+SYN20-1276,6.06,65.5,64.0,React,3,2,0,Computer Science,1
+SYN20-1277,6.64,59.9,76.7,HTML,2,0,1,Computer Science,0
+SYN20-1278,6.07,67.9,70.8,C++,4,1,0,Business Analytics,1
+SYN20-1279,4.67,52.3,52.1,JavaScript,3,3,1,Computer Science,0
+SYN20-1280,7.64,81.0,75.8,JavaScript,1,0,0,Business Analytics,1
+SYN20-1281,6.39,70.9,70.6,C++,1,2,3,Computer Science,0
+SYN20-1282,6.16,57.7,62.6,JavaScript,4,0,1,Other,0
+SYN20-1283,8.13,88.3,82.8,CSS,1,1,0,Electronics,1
+SYN20-1284,4.88,66.7,56.1,CSS,1,0,1,Computer Science,0
+SYN20-1285,6.43,74.4,72.1,JavaScript,2,1,1,Information Technology,0
+SYN20-1286,7.91,78.3,78.5,Cybersecurity,1,0,0,Computer Science,0
+SYN20-1287,6.65,77.2,72.2,CSS,3,2,0,Electronics,1
+SYN20-1288,5.14,77.0,67.7,JavaScript,1,0,1,Computer Science,0
+SYN20-1289,8.81,67.3,72.3,JavaScript,0,1,0,Business Analytics,1
+SYN20-1290,6.22,59.3,71.0,Python,0,0,0,Information Technology,0
+SYN20-1291,6.0,64.3,69.4,React,1,1,1,Business Analytics,0
+SYN20-1292,5.48,66.3,57.2,HTML,0,1,1,Electronics,0
+SYN20-1293,5.67,72.1,69.5,Java,0,0,0,Information Technology,0
+SYN20-1294,6.13,67.8,70.3,C++,2,2,1,Business,0
+SYN20-1295,5.16,74.0,71.2,Java,7,0,0,Computer Science,1
+SYN20-1296,5.96,69.9,64.6,SQL,2,0,4,Information Technology,0
+SYN20-1297,6.45,59.9,72.7,Java,1,1,0,Computer Science,1
+SYN20-1298,6.62,80.8,76.6,Python,3,0,0,Information Technology,0
+SYN20-1299,7.49,83.6,69.6,Data Science,1,3,0,Electronics,1
+SYN20-1300,9.22,89.2,70.0,React,3,0,0,Other,1
+SYN20-1301,6.62,74.2,76.6,SQL,0,2,0,Business,0
+SYN20-1302,8.51,69.1,76.3,React,4,1,0,Computer Science,1
+SYN20-1303,6.08,63.6,66.0,Cybersecurity,4,0,0,Business Analytics,1
+SYN20-1304,7.92,76.3,75.6,C++,1,2,0,Electronics,1
+SYN20-1305,7.78,89.1,84.6,C++,2,1,0,Information Technology,1
+SYN20-1306,9.49,88.8,87.9,React,2,3,0,Computer Science,1
+SYN20-1307,8.1,63.0,72.1,JavaScript,3,1,0,Information Technology,0
+SYN20-1308,6.44,67.0,63.0,Python,2,1,0,Business Analytics,1
+SYN20-1309,8.34,73.6,73.0,React,1,0,1,Business,0
+SYN20-1310,6.23,70.5,75.6,React,2,0,1,Business Analytics,0
+SYN20-1311,6.97,73.0,70.2,HTML,1,1,1,Other,0
+SYN20-1312,9.78,88.1,90.9,C++,4,1,0,Business Analytics,1
+SYN20-1313,7.14,74.9,68.2,C++,1,1,0,Computer Science,0
+SYN20-1314,6.85,73.5,80.6,Cybersecurity,1,0,4,Business Analytics,0
+SYN20-1315,5.54,68.1,59.3,Data Science,0,0,1,Computer Science,0
+SYN20-1316,8.64,77.2,94.6,HTML,4,1,0,Computer Science,1
+SYN20-1317,9.31,78.8,83.3,JavaScript,2,1,0,Mechanical,1
+SYN20-1318,7.88,87.8,90.7,C++,4,2,0,Electronics,1
+SYN20-1319,6.7,72.7,76.5,CSS,3,1,0,Information Technology,1
+SYN20-1320,8.83,92.5,91.0,JavaScript,2,2,1,Other,1
+SYN20-1321,7.82,71.7,70.5,Java,3,0,0,Business,1
+SYN20-1322,8.66,94.6,91.0,HTML,1,1,0,Business Analytics,1
+SYN20-1323,6.41,58.0,65.4,Python,3,2,1,Information Technology,1
+SYN20-1324,6.11,78.2,75.5,CSS,2,1,1,Information Technology,0
+SYN20-1325,6.82,82.3,83.2,Cybersecurity,0,1,0,Computer Science,0
+SYN20-1326,6.85,63.9,85.0,HTML,2,0,1,Electronics,0
+SYN20-1327,5.83,55.4,50.7,SQL,3,0,1,Computer Science,0
+SYN20-1328,7.16,67.9,72.2,React,0,0,1,Electronics,0
+SYN20-1329,6.27,77.2,59.2,React,1,2,1,Computer Science,0
+SYN20-1330,5.07,68.2,58.0,HTML,5,0,0,Mechanical,0
+SYN20-1331,6.11,70.5,66.4,C++,0,1,0,Business Analytics,1
+SYN20-1332,7.46,67.0,84.0,HTML,0,1,1,Other,0
+SYN20-1333,6.42,72.6,59.1,SQL,3,1,0,Computer Science,1
+SYN20-1334,9.09,79.0,79.4,React,2,1,0,Electronics,1
+SYN20-1335,6.56,61.1,71.3,SQL,3,1,2,Business,1
+SYN20-1336,6.77,64.0,75.5,JavaScript,1,1,0,Mechanical,0
+SYN20-1337,7.48,69.2,59.9,Data Science,1,2,1,Information Technology,0
+SYN20-1338,7.95,91.9,70.9,HTML,1,1,0,Electronics,0
+SYN20-1339,7.7,84.7,91.9,SQL,6,1,0,Information Technology,1
+SYN20-1340,8.65,85.0,80.6,Python,2,0,1,Information Technology,1
+SYN20-1341,6.77,60.4,72.7,React,1,1,3,Mechanical,1
+SYN20-1342,8.19,78.7,86.2,Cybersecurity,4,1,0,Mechanical,1
+SYN20-1343,6.82,74.7,67.7,Data Science,2,0,0,Other,0
+SYN20-1344,9.37,91.2,84.4,Cybersecurity,1,0,0,Business Analytics,1
+SYN20-1345,7.66,80.3,64.9,HTML,2,3,1,Other,1
+SYN20-1346,6.57,74.4,71.5,HTML,0,0,0,Mechanical,0
+SYN20-1347,7.32,80.3,69.8,Java,3,2,1,Other,0
+SYN20-1348,8.13,74.1,78.6,Data Science,3,0,2,Computer Science,0
+SYN20-1349,4.41,51.5,49.9,SQL,2,2,2,Computer Science,0
+SYN20-1350,5.77,69.9,61.4,SQL,3,0,1,Business Analytics,0
+SYN20-1351,7.3,76.6,70.1,SQL,1,0,1,Business Analytics,0
+SYN20-1352,8.75,86.6,73.9,JavaScript,4,3,0,Electronics,1
+SYN20-1353,6.87,64.8,67.2,C++,2,2,1,Computer Science,1
+SYN20-1354,5.24,55.1,42.1,CSS,2,0,1,Information Technology,0
+SYN20-1355,5.47,58.1,69.4,Python,4,1,0,Mechanical,1
+SYN20-1356,9.3,84.4,79.2,React,2,1,0,Other,1
+SYN20-1357,7.27,77.5,76.3,C++,7,2,1,Information Technology,1
+SYN20-1358,9.0,86.5,80.4,HTML,4,0,0,Computer Science,1
+SYN20-1359,6.8,77.3,82.5,Cybersecurity,1,1,0,Information Technology,1
+SYN20-1360,7.18,72.7,66.5,HTML,4,2,0,Information Technology,1
+SYN20-1361,7.88,77.4,69.5,CSS,0,1,1,Business Analytics,0
+SYN20-1362,6.44,65.9,64.2,Cybersecurity,3,1,0,Mechanical,0
+SYN20-1363,6.85,78.5,72.7,Cybersecurity,6,1,1,Computer Science,1
+SYN20-1364,7.31,89.5,87.4,Java,1,2,0,Information Technology,1
+SYN20-1365,9.76,80.5,97.0,CSS,4,1,0,Mechanical,1
+SYN20-1366,7.47,92.0,85.4,Cybersecurity,2,1,0,Computer Science,1
+SYN20-1367,5.48,67.6,69.3,C++,3,1,0,Computer Science,0
+SYN20-1368,8.5,96.3,90.0,JavaScript,2,0,0,Electronics,1
+SYN20-1369,8.44,99.5,94.9,SQL,3,0,0,Information Technology,1
+SYN20-1370,7.38,73.7,81.6,Python,2,0,0,Business Analytics,0
+SYN20-1371,7.5,79.9,71.3,Java,3,0,0,Computer Science,1
+SYN20-1372,7.06,78.1,83.7,Data Science,1,2,0,Mechanical,1
+SYN20-1373,5.7,71.7,65.7,Data Science,1,0,1,Business,0
+SYN20-1374,7.58,78.5,65.6,SQL,3,2,1,Other,1
+SYN20-1375,4.71,51.6,48.5,HTML,7,1,0,Mechanical,0
+SYN20-1376,8.0,82.8,73.7,C++,3,1,1,Business Analytics,1
+SYN20-1377,8.08,78.0,80.2,SQL,5,2,0,Electronics,1
+SYN20-1378,6.56,74.8,78.1,HTML,1,0,2,Electronics,0
+SYN20-1379,7.63,75.1,74.8,React,7,1,0,Other,1
+SYN20-1380,8.66,63.3,80.7,Python,3,0,0,Computer Science,1
+SYN20-1381,5.95,71.5,63.2,Python,3,0,1,Business,0
+SYN20-1382,6.84,76.5,75.2,Java,5,0,0,Business Analytics,1
+SYN20-1383,8.01,72.2,74.0,SQL,2,0,0,Computer Science,1
+SYN20-1384,6.23,63.4,70.9,Java,0,1,0,Computer Science,1
+SYN20-1385,7.24,64.8,64.9,CSS,0,0,1,Electronics,0
+SYN20-1386,4.21,53.5,45.7,CSS,2,1,1,Computer Science,0
+SYN20-1387,6.3,64.8,66.3,Java,1,0,1,Information Technology,0
+SYN20-1388,7.55,76.3,83.9,JavaScript,5,2,0,Information Technology,1
+SYN20-1389,8.01,84.7,78.3,C++,0,1,0,Computer Science,0
+SYN20-1390,8.7,74.0,65.6,Python,2,0,0,Business,0
+SYN20-1391,8.07,80.2,74.7,Data Science,0,1,0,Electronics,1
+SYN20-1392,6.67,67.1,74.9,JavaScript,1,1,0,Information Technology,0
+SYN20-1393,7.08,71.9,69.1,SQL,4,1,0,Electronics,1
+SYN20-1394,9.0,94.8,86.4,HTML,4,1,0,Business Analytics,1
+SYN20-1395,7.46,71.7,69.8,SQL,1,1,0,Electronics,0
+SYN20-1396,6.66,71.0,74.0,Data Science,5,1,0,Information Technology,1
+SYN20-1397,8.71,70.7,81.5,SQL,1,1,0,Computer Science,1
+SYN20-1398,5.32,64.2,66.2,C++,1,0,0,Other,0
+SYN20-1399,7.3,59.8,80.0,Python,4,1,1,Computer Science,0
+SYN20-1400,6.67,50.0,73.8,Java,0,2,0,Computer Science,0
+SYN20-1401,7.08,66.9,71.4,C++,2,0,0,Business Analytics,0
+SYN20-1402,7.99,79.3,89.3,Python,3,2,0,Computer Science,1
+SYN20-1403,5.8,78.0,59.7,Python,2,0,0,Computer Science,0
+SYN20-1404,5.16,67.3,59.8,SQL,2,0,0,Computer Science,0
+SYN20-1405,5.43,59.6,69.1,HTML,0,0,1,Information Technology,0
+SYN20-1406,8.27,81.9,77.9,Data Science,5,2,0,Computer Science,1
+SYN20-1407,7.09,81.5,74.6,C++,5,1,1,Information Technology,0
+SYN20-1408,8.81,82.6,71.9,HTML,0,1,0,Computer Science,0
+SYN20-1409,7.34,79.0,69.8,Java,1,2,0,Business Analytics,1
+SYN20-1410,8.52,90.9,85.5,Data Science,2,0,0,Business,1
+SYN20-1411,6.41,67.0,71.3,CSS,1,0,0,Computer Science,1
+SYN20-1412,7.05,79.9,64.1,CSS,1,1,0,Mechanical,0
+SYN20-1413,7.48,91.8,94.3,SQL,5,0,0,Information Technology,0
+SYN20-1414,7.35,74.1,44.4,SQL,2,0,1,Computer Science,0
+SYN20-1415,6.6,73.4,75.4,CSS,1,0,0,Business Analytics,1
+SYN20-1416,8.34,92.1,89.6,Java,2,1,0,Business Analytics,1
+SYN20-1417,8.14,74.9,78.3,Data Science,2,2,0,Other,1
+SYN20-1418,6.49,78.6,63.3,Cybersecurity,1,0,1,Electronics,0
+SYN20-1419,5.53,57.1,56.6,C++,3,1,1,Computer Science,0
+SYN20-1420,6.37,78.1,66.5,CSS,1,2,1,Computer Science,0
+SYN20-1421,8.12,88.6,87.8,Java,4,0,0,Mechanical,1
+SYN20-1422,6.89,70.5,81.2,Java,2,2,0,Electronics,0
+SYN20-1423,9.27,92.5,80.9,Python,5,3,0,Electronics,1
+SYN20-1424,7.8,76.1,68.4,Cybersecurity,2,0,1,Information Technology,0
+SYN20-1425,8.27,75.5,75.3,Java,3,0,1,Information Technology,0
+SYN20-1426,8.3,81.9,74.0,Java,5,2,0,Business,1
+SYN20-1427,7.72,78.5,79.7,HTML,3,0,0,Business,1
+SYN20-1428,6.75,66.8,72.2,CSS,0,0,0,Information Technology,0
+SYN20-1429,9.06,76.7,82.2,Python,4,2,0,Information Technology,1
+SYN20-1430,5.79,57.6,65.5,SQL,1,1,1,Computer Science,0
+SYN20-1431,7.11,78.4,67.2,C++,1,0,1,Mechanical,0
+SYN20-1432,4.56,60.8,59.6,SQL,4,1,1,Electronics,0
+SYN20-1433,9.48,81.2,90.0,CSS,2,2,0,Information Technology,1
+SYN20-1434,7.92,83.3,78.7,Data Science,3,0,0,Electronics,1
+SYN20-1435,6.55,71.3,78.6,JavaScript,1,2,0,Computer Science,0
+SYN20-1436,5.19,50.0,52.0,HTML,4,1,0,Information Technology,0
+SYN20-1437,6.11,76.2,62.7,React,1,2,1,Computer Science,0
+SYN20-1438,6.09,71.2,73.5,Python,5,2,0,Information Technology,0
+SYN20-1439,5.86,77.5,68.5,Data Science,1,0,2,Computer Science,0
+SYN20-1440,6.76,60.3,66.6,Cybersecurity,2,1,2,Other,0
+SYN20-1441,5.84,52.4,67.3,C++,3,1,0,Business,0
+SYN20-1442,6.11,82.8,68.7,Java,0,0,0,Mechanical,0
+SYN20-1443,6.85,69.7,62.1,HTML,0,0,0,Information Technology,0
+SYN20-1444,6.92,67.7,80.0,SQL,1,1,1,Business Analytics,0
+SYN20-1445,7.91,82.0,88.7,Java,1,1,0,Mechanical,1
+SYN20-1446,7.2,81.6,80.6,SQL,0,1,0,Business,1
+SYN20-1447,5.53,57.5,74.7,SQL,1,0,0,Computer Science,0
+SYN20-1448,5.42,71.5,70.2,Cybersecurity,2,1,0,Mechanical,0
+SYN20-1449,6.72,69.8,74.4,CSS,2,0,0,Computer Science,0
+SYN20-1450,7.67,92.1,74.2,Python,2,0,0,Computer Science,1
+SYN20-1451,5.36,56.8,58.7,Data Science,5,1,3,Computer Science,0
+SYN20-1452,6.82,73.2,68.6,Data Science,5,1,2,Mechanical,0
+SYN20-1453,9.7,83.1,79.2,CSS,6,2,0,Mechanical,1
+SYN20-1454,7.57,75.8,86.8,Data Science,2,0,0,Information Technology,1
+SYN20-1455,6.53,76.5,76.6,C++,6,2,1,Electronics,0
+SYN20-1456,8.79,88.3,93.1,React,8,3,0,Business,1
+SYN20-1457,5.47,69.3,62.6,Data Science,2,0,0,Computer Science,0
+SYN20-1458,7.05,71.2,78.1,CSS,2,1,2,Mechanical,0
+SYN20-1459,7.22,82.7,77.6,SQL,5,0,2,Business,0
+SYN20-1460,7.46,69.2,67.8,React,2,1,0,Electronics,1
+SYN20-1461,7.46,70.3,71.0,CSS,1,1,0,Electronics,0
+SYN20-1462,7.79,60.3,76.4,CSS,5,1,1,Information Technology,1
+SYN20-1463,9.05,81.0,76.7,Java,3,0,0,Electronics,1
+SYN20-1464,7.21,78.5,75.4,Data Science,1,0,0,Computer Science,0
+SYN20-1465,8.43,88.9,89.0,React,3,1,0,Business Analytics,1
+SYN20-1466,6.86,75.0,68.1,CSS,1,0,3,Computer Science,0
+SYN20-1467,7.42,77.3,83.0,React,5,2,1,Mechanical,1
+SYN20-1468,8.43,83.3,58.7,Python,1,0,0,Electronics,0
+SYN20-1469,5.97,62.1,58.1,Java,4,0,0,Information Technology,0
+SYN20-1470,7.86,67.1,59.5,Cybersecurity,3,0,2,Computer Science,0
+SYN20-1471,6.14,66.5,73.7,CSS,1,1,0,Information Technology,0
+SYN20-1472,6.07,59.7,70.9,Python,0,1,0,Electronics,0
+SYN20-1473,5.94,69.6,62.3,Java,3,1,0,Mechanical,1
+SYN20-1474,7.81,80.8,84.8,JavaScript,3,0,0,Business Analytics,1
+SYN20-1475,7.03,70.3,66.2,Java,3,0,0,Business Analytics,0
+SYN20-1476,7.44,72.7,68.1,Cybersecurity,1,0,0,Business,1
+SYN20-1477,7.61,82.0,74.8,JavaScript,2,1,0,Information Technology,1
+SYN20-1478,8.92,92.4,93.8,Data Science,1,0,0,Business,1
+SYN20-1479,9.14,93.9,86.9,Python,4,0,0,Business Analytics,1
+SYN20-1480,6.49,54.5,79.1,C++,4,0,4,Information Technology,0
+SYN20-1481,7.48,82.9,74.9,Python,3,1,1,Information Technology,1
+SYN20-1482,7.46,81.0,70.7,JavaScript,3,0,0,Computer Science,0
+SYN20-1483,6.54,53.3,59.6,Python,2,0,1,Business Analytics,0
+SYN20-1484,8.4,87.0,69.0,Data Science,2,0,0,Computer Science,0
+SYN20-1485,6.77,76.6,91.5,JavaScript,5,2,0,Information Technology,0
+SYN20-1486,6.91,73.3,87.4,CSS,2,1,1,Computer Science,0
+SYN20-1487,8.22,82.7,71.6,C++,0,1,1,Computer Science,1
+SYN20-1488,7.67,75.5,68.6,Java,2,0,0,Business,0
+SYN20-1489,8.38,68.2,68.0,Java,2,1,0,Business,1
+SYN20-1490,8.2,65.6,50.5,Data Science,2,0,0,Information Technology,1
+SYN20-1491,6.67,74.8,66.5,C++,3,1,1,Other,0
+SYN20-1492,6.66,68.8,64.0,HTML,0,0,0,Electronics,0
+SYN20-1493,6.66,81.6,69.3,React,2,0,1,Computer Science,0
+SYN20-1494,7.16,79.0,72.1,HTML,3,1,1,Information Technology,1
+SYN20-1495,7.3,83.0,91.8,Java,1,2,0,Electronics,1
+SYN20-1496,6.86,70.3,85.3,SQL,1,1,0,Business Analytics,0
+SYN20-1497,6.7,86.7,66.6,HTML,4,1,0,Business Analytics,1
+SYN20-1498,7.7,78.5,90.2,SQL,2,2,0,Computer Science,1
+SYN20-1499,8.14,81.6,80.5,Python,0,1,0,Other,1
+SYN20-1500,7.23,71.7,67.9,Data Science,4,1,2,Computer Science,1
+SYN20-1501,6.2,71.0,66.3,Data Science,1,0,1,Business Analytics,0
+SYN20-1502,6.09,73.7,74.7,SQL,4,2,0,Other,1
+SYN20-1503,7.56,77.6,86.9,HTML,1,1,0,Computer Science,1
+SYN20-1504,6.74,74.1,72.5,HTML,3,2,0,Mechanical,1
+SYN20-1505,7.8,87.4,84.5,HTML,2,2,0,Mechanical,1
+SYN20-1506,8.29,73.9,78.6,React,2,0,0,Business Analytics,1
+SYN20-1507,6.6,79.4,59.2,SQL,0,0,0,Information Technology,0
+SYN20-1508,6.28,60.3,66.9,CSS,2,3,0,Computer Science,1
+SYN20-1509,7.0,71.2,61.1,SQL,2,1,0,Information Technology,0
+SYN20-1510,5.79,61.9,57.2,Cybersecurity,1,1,2,Information Technology,0
+SYN20-1511,9.43,83.6,90.0,Python,2,2,0,Business,1
+SYN20-1512,8.69,89.1,86.7,SQL,1,0,0,Other,1
+SYN20-1513,5.52,61.2,64.7,React,0,0,0,Mechanical,0
+SYN20-1514,6.72,74.4,66.5,JavaScript,1,0,1,Computer Science,0
+SYN20-1515,6.81,57.7,73.6,React,2,2,0,Electronics,1
+SYN20-1516,5.64,62.9,63.6,HTML,3,1,1,Computer Science,0
+SYN20-1517,6.81,53.9,66.1,Python,4,1,1,Computer Science,1
+SYN20-1518,7.46,97.3,84.1,Java,3,2,0,Computer Science,1
+SYN20-1519,6.87,63.8,79.1,React,2,0,0,Information Technology,1
+SYN20-1520,9.35,95.3,96.9,React,1,0,0,Business Analytics,1
+SYN20-1521,7.43,75.0,83.2,Python,2,2,0,Electronics,1
+SYN20-1522,6.73,60.1,82.6,Cybersecurity,3,1,0,Information Technology,1
+SYN20-1523,6.69,83.1,77.9,C++,4,1,0,Information Technology,1
+SYN20-1524,9.52,97.5,93.4,Cybersecurity,5,0,0,Business Analytics,1
+SYN20-1525,9.44,88.9,86.3,Python,1,1,0,Electronics,1
+SYN20-1526,4.77,56.9,56.3,Python,1,1,0,Computer Science,0
+SYN20-1527,5.49,62.4,50.6,Java,0,0,1,Computer Science,0
+SYN20-1528,6.27,75.0,63.6,SQL,2,2,1,Information Technology,1
+SYN20-1529,7.52,89.8,73.0,C++,6,0,0,Business,1
+SYN20-1530,7.32,65.4,63.0,CSS,1,0,1,Computer Science,0
+SYN20-1531,5.02,55.1,59.8,Python,1,0,3,Information Technology,0
+SYN20-1532,7.7,74.3,84.1,Data Science,2,1,0,Business Analytics,1
+SYN20-1533,5.57,56.1,50.5,JavaScript,0,0,2,Information Technology,0
+SYN20-1534,7.83,72.7,82.7,SQL,1,1,2,Mechanical,0
+SYN20-1535,6.33,68.9,69.2,React,1,0,0,Mechanical,0
+SYN20-1536,8.73,74.7,79.4,CSS,3,1,1,Computer Science,1
+SYN20-1537,6.44,58.8,67.7,HTML,7,2,1,Computer Science,1
+SYN20-1538,5.66,72.0,58.0,C++,2,1,0,Business Analytics,0
+SYN20-1539,8.17,84.7,86.7,Data Science,4,3,0,Computer Science,1
+SYN20-1540,7.94,79.0,74.1,C++,3,0,0,Computer Science,1
+SYN20-1541,8.8,90.7,85.8,Python,0,0,0,Computer Science,0
+SYN20-1542,4.66,61.1,63.6,Cybersecurity,1,2,2,Computer Science,0
+SYN20-1543,8.09,86.2,66.2,Java,2,2,0,Business,1
+SYN20-1544,6.67,66.6,81.3,Java,0,1,0,Information Technology,0
+SYN20-1545,6.06,80.4,75.9,CSS,3,0,1,Electronics,0
+SYN20-1546,4.76,61.0,70.7,Python,3,0,3,Information Technology,0
+SYN20-1547,7.36,78.5,87.6,C++,4,1,1,Computer Science,1
+SYN20-1548,8.25,92.2,66.0,JavaScript,1,1,1,Computer Science,1
+SYN20-1549,6.67,69.9,60.6,Python,3,0,1,Computer Science,1
+SYN20-1550,7.75,85.1,69.7,React,3,0,1,Computer Science,1
+SYN20-1551,6.32,67.3,67.8,SQL,3,0,2,Business,0
+SYN20-1552,7.33,60.8,77.5,CSS,5,2,0,Information Technology,1
+SYN20-1553,6.67,71.4,64.1,Java,3,0,0,Information Technology,0
+SYN20-1554,8.21,86.6,71.1,SQL,2,1,0,Electronics,1
+SYN20-1555,6.89,66.5,66.0,CSS,2,1,0,Electronics,1
+SYN20-1556,5.89,64.7,61.7,HTML,2,2,0,Business Analytics,0
+SYN20-1557,6.8,60.8,49.6,Data Science,0,0,0,Mechanical,0
+SYN20-1558,6.75,62.0,72.5,Python,1,0,0,Mechanical,1
+SYN20-1559,4.5,66.8,56.6,Java,4,0,0,Mechanical,0
+SYN20-1560,7.08,86.0,66.9,CSS,1,1,1,Information Technology,1
+SYN20-1561,7.42,69.3,81.7,React,6,0,0,Computer Science,1
+SYN20-1562,7.42,56.5,56.0,Cybersecurity,3,0,2,Information Technology,0
+SYN20-1563,9.39,89.7,71.7,Java,1,0,0,Computer Science,1
+SYN20-1564,7.57,68.6,73.2,Python,1,1,0,Business Analytics,0
+SYN20-1565,6.7,60.0,78.5,Python,3,0,1,Electronics,1
+SYN20-1566,6.38,67.0,71.1,React,0,0,3,Other,0
+SYN20-1567,6.23,76.2,76.5,Java,1,0,1,Business,1
+SYN20-1568,7.46,78.0,73.9,Cybersecurity,4,0,1,Information Technology,1
+SYN20-1569,6.13,68.0,72.7,Java,3,1,1,Business Analytics,0
+SYN20-1570,8.8,80.6,87.0,JavaScript,3,0,0,Computer Science,1
+SYN20-1571,7.0,69.3,58.5,C++,0,0,2,Electronics,0
+SYN20-1572,8.25,74.7,78.0,Python,0,1,0,Computer Science,1
+SYN20-1573,8.62,80.9,92.7,Data Science,5,1,0,Business,1
+SYN20-1574,6.03,68.3,59.2,C++,0,0,0,Computer Science,0
+SYN20-1575,6.62,63.3,66.7,JavaScript,4,0,0,Computer Science,0
+SYN20-1576,6.47,56.4,66.5,React,3,0,1,Information Technology,0
+SYN20-1577,7.01,75.8,66.9,Cybersecurity,1,0,1,Business,0
+SYN20-1578,8.07,63.4,74.2,Cybersecurity,2,0,0,Business Analytics,1
+SYN20-1579,6.77,78.4,61.0,Java,4,0,0,Business,0
+SYN20-1580,7.18,66.5,66.8,JavaScript,4,1,1,Computer Science,1
+SYN20-1581,6.81,77.7,79.0,CSS,1,0,1,Information Technology,0
+SYN20-1582,7.42,84.8,77.2,Cybersecurity,4,2,0,Computer Science,1
+SYN20-1583,7.09,85.3,65.4,Cybersecurity,3,0,0,Mechanical,0
+SYN20-1584,6.35,62.8,85.3,Python,0,0,1,Electronics,0
+SYN20-1585,5.31,68.3,52.7,JavaScript,3,1,1,Business Analytics,0
+SYN20-1586,6.85,65.7,68.5,Data Science,1,2,0,Information Technology,1
+SYN20-1587,5.9,76.7,61.3,React,1,1,1,Mechanical,0
+SYN20-1588,6.84,78.0,73.1,Java,0,0,1,Information Technology,0
+SYN20-1589,9.05,74.9,83.8,Data Science,0,1,0,Computer Science,1
+SYN20-1590,9.44,72.2,70.5,SQL,1,0,0,Computer Science,1
+SYN20-1591,7.82,68.1,67.3,Cybersecurity,4,3,1,Computer Science,1
+SYN20-1592,4.88,67.2,74.9,CSS,3,2,1,Electronics,0
+SYN20-1593,9.05,84.0,80.4,CSS,1,2,0,Business,1
+SYN20-1594,6.64,74.4,63.8,C++,1,2,1,Business Analytics,0
+SYN20-1595,7.29,70.7,73.0,CSS,1,0,0,Computer Science,0
+SYN20-1596,7.25,84.0,75.7,Cybersecurity,0,2,1,Information Technology,0
+SYN20-1597,7.73,82.4,83.2,JavaScript,1,0,0,Mechanical,0
+SYN20-1598,7.16,70.8,82.8,Cybersecurity,2,0,1,Computer Science,0
+SYN20-1599,4.87,65.3,71.6,Java,2,1,0,Mechanical,0
+SYN20-1600,8.11,87.6,77.3,Data Science,1,1,0,Business Analytics,1
+SYN20-1601,7.19,80.0,71.0,C++,1,1,1,Information Technology,0
+SYN20-1602,6.02,68.7,54.9,CSS,3,1,0,Business Analytics,0
+SYN20-1603,9.27,84.4,85.8,Data Science,2,1,0,Business,1
+SYN20-1604,7.1,81.6,70.4,SQL,3,2,1,Computer Science,0
+SYN20-1605,7.68,78.3,85.5,React,4,0,0,Information Technology,1
+SYN20-1606,4.73,51.0,50.6,C++,1,1,1,Information Technology,0
+SYN20-1607,5.81,60.9,65.4,Java,2,0,2,Information Technology,0
+SYN20-1608,7.03,67.8,70.4,Data Science,3,1,0,Business Analytics,1
+SYN20-1609,4.45,55.0,58.7,Data Science,0,0,4,Other,0
+SYN20-1610,6.78,65.8,60.2,Java,4,1,0,Information Technology,0
+SYN20-1611,5.85,69.0,73.4,HTML,0,0,2,Business,0
+SYN20-1612,4.94,52.2,50.1,Cybersecurity,1,1,1,Electronics,0
+SYN20-1613,6.88,75.0,71.5,Java,1,1,0,Business Analytics,1
+SYN20-1614,6.86,63.9,73.9,React,0,0,0,Business Analytics,0
+SYN20-1615,8.29,88.7,76.0,Data Science,5,1,1,Electronics,1
+SYN20-1616,6.14,85.5,62.1,JavaScript,4,2,1,Business Analytics,0
+SYN20-1617,9.11,82.3,83.6,C++,1,1,0,Other,1
+SYN20-1618,7.42,66.9,82.7,Cybersecurity,2,0,2,Business Analytics,0
+SYN20-1619,8.27,77.3,70.5,HTML,1,1,1,Computer Science,1
+SYN20-1620,6.37,63.8,57.8,HTML,1,0,0,Information Technology,0
+SYN20-1621,7.82,80.7,72.6,Data Science,1,0,0,Computer Science,1
+SYN20-1622,7.15,66.6,69.6,Java,3,1,0,Other,0
+SYN20-1623,8.03,71.0,83.3,Cybersecurity,3,0,0,Information Technology,1
+SYN20-1624,7.44,56.9,66.1,Python,2,1,1,Computer Science,0
+SYN20-1625,6.97,74.6,75.3,JavaScript,7,1,0,Computer Science,1
+SYN20-1626,7.45,74.8,75.0,SQL,1,1,2,Business,0
+SYN20-1627,7.83,72.1,70.3,C++,1,0,0,Computer Science,0
+SYN20-1628,6.27,64.7,72.9,CSS,2,2,0,Computer Science,1
+SYN20-1629,7.12,68.8,75.8,CSS,4,0,1,Other,1
+SYN20-1630,5.34,61.7,60.7,Java,3,0,2,Computer Science,0
+SYN20-1631,8.25,79.9,81.2,C++,4,1,0,Electronics,1
+SYN20-1632,6.66,79.9,97.1,Cybersecurity,5,0,0,Computer Science,1
+SYN20-1633,5.79,83.0,74.0,Cybersecurity,1,1,0,Computer Science,1
+SYN20-1634,7.55,86.4,87.2,Cybersecurity,2,0,0,Other,1
+SYN20-1635,7.32,86.0,74.5,Data Science,2,2,1,Information Technology,0
+SYN20-1636,8.65,87.2,77.1,SQL,0,1,0,Information Technology,1
+SYN20-1637,7.77,92.7,67.0,SQL,0,0,1,Electronics,0
+SYN20-1638,7.4,84.5,78.7,Cybersecurity,0,1,2,Information Technology,0
+SYN20-1639,6.97,69.3,71.0,JavaScript,0,0,1,Business,0
+SYN20-1640,6.14,84.8,71.3,HTML,2,1,2,Other,0
+SYN20-1641,5.15,49.5,71.3,React,1,0,2,Information Technology,0
+SYN20-1642,7.01,65.4,70.9,React,2,2,1,Computer Science,1
+SYN20-1643,6.55,68.1,61.0,HTML,2,0,1,Electronics,0
+SYN20-1644,4.88,66.4,63.1,React,5,2,0,Computer Science,1
+SYN20-1645,8.41,81.0,79.1,HTML,1,1,0,Mechanical,0
+SYN20-1646,5.9,66.7,60.8,HTML,1,0,1,Business,0
+SYN20-1647,7.07,73.9,49.3,React,2,2,0,Mechanical,0
+SYN20-1648,9.53,87.3,74.8,React,3,3,0,Computer Science,1
+SYN20-1649,8.88,82.1,72.2,C++,3,2,0,Computer Science,1
+SYN20-1650,7.68,75.7,80.7,Python,1,0,0,Electronics,0
+SYN20-1651,4.99,62.0,45.3,CSS,1,0,4,Computer Science,0
+SYN20-1652,7.64,70.9,68.2,CSS,0,0,1,Information Technology,0
+SYN20-1653,6.77,68.3,78.6,CSS,0,1,2,Computer Science,0
+SYN20-1654,7.51,70.9,84.8,Java,2,0,1,Information Technology,0
+SYN20-1655,5.64,79.1,71.2,C++,1,1,1,Mechanical,0
+SYN20-1656,7.15,90.8,80.1,Python,2,0,0,Electronics,1
+SYN20-1657,6.03,64.2,82.2,React,1,1,1,Electronics,0
+SYN20-1658,6.73,67.9,61.7,Data Science,1,0,0,Electronics,0
+SYN20-1659,7.49,83.7,78.5,JavaScript,1,1,0,Mechanical,1
+SYN20-1660,6.29,79.6,67.6,React,2,1,1,Electronics,1
+SYN20-1661,7.2,81.8,79.6,JavaScript,0,2,1,Business Analytics,1
+SYN20-1662,5.13,69.6,68.9,HTML,5,1,2,Business,0
+SYN20-1663,8.24,68.8,67.9,Java,2,0,3,Computer Science,0
+SYN20-1664,6.4,62.8,76.0,Java,1,0,2,Information Technology,0
+SYN20-1665,9.47,87.0,91.2,C++,3,3,0,Business,1
+SYN20-1666,6.09,70.8,66.0,HTML,4,1,2,Business Analytics,0
+SYN20-1667,6.99,78.3,65.7,C++,3,2,0,Computer Science,1
+SYN20-1668,5.76,79.3,64.4,React,2,0,1,Other,0
+SYN20-1669,6.0,74.7,54.1,React,5,1,1,Business,0
+SYN20-1670,5.06,72.1,62.8,Cybersecurity,1,0,0,Computer Science,0
+SYN20-1671,7.39,66.6,86.2,Java,2,1,0,Computer Science,0
+SYN20-1672,7.27,73.0,74.0,C++,7,1,0,Business,1
+SYN20-1673,7.12,60.7,83.5,React,4,0,1,Electronics,1
+SYN20-1674,7.86,72.5,70.4,Data Science,2,0,1,Information Technology,0
+SYN20-1675,7.58,70.9,85.9,C++,1,1,0,Computer Science,1
+SYN20-1676,6.8,72.6,73.9,CSS,1,0,0,Computer Science,0
+SYN20-1677,6.35,65.5,63.3,SQL,3,0,0,Computer Science,0
+SYN20-1678,7.53,82.7,78.8,SQL,2,0,0,Computer Science,0
+SYN20-1679,7.57,80.6,69.3,SQL,1,0,0,Computer Science,1
+SYN20-1680,7.18,77.1,78.8,Java,2,0,0,Business Analytics,0
+SYN20-1681,7.05,87.1,87.9,Data Science,3,0,1,Mechanical,0
+SYN20-1682,7.39,53.5,81.7,CSS,2,1,1,Business Analytics,0
+SYN20-1683,9.25,76.0,73.3,Python,0,1,1,Computer Science,1
+SYN20-1684,6.28,73.5,64.7,CSS,0,0,1,Business Analytics,0
+SYN20-1685,6.34,64.2,53.8,SQL,3,2,0,Business Analytics,1
+SYN20-1686,6.36,74.5,74.2,Cybersecurity,1,0,0,Computer Science,0
+SYN20-1687,7.08,66.8,79.9,CSS,5,0,1,Business Analytics,0
+SYN20-1688,8.51,86.3,66.3,Cybersecurity,4,2,0,Electronics,1
+SYN20-1689,8.58,76.3,74.8,SQL,1,2,0,Computer Science,1
+SYN20-1690,8.25,91.5,83.9,Python,4,1,0,Computer Science,1
+SYN20-1691,6.82,73.1,71.7,JavaScript,9,0,1,Mechanical,1
+SYN20-1692,7.32,73.5,77.3,JavaScript,3,1,0,Mechanical,1
+SYN20-1693,9.28,76.6,87.0,Python,3,0,0,Information Technology,1
+SYN20-1694,6.05,73.2,73.3,SQL,3,1,0,Computer Science,1
+SYN20-1695,6.75,78.9,83.7,Python,5,2,0,Mechanical,1
+SYN20-1696,7.15,79.8,66.0,JavaScript,0,2,1,Electronics,0
+SYN20-1697,9.58,86.7,84.3,Cybersecurity,0,2,0,Other,1
+SYN20-1698,5.92,66.0,72.2,CSS,3,1,0,Information Technology,1
+SYN20-1699,8.23,71.4,85.1,JavaScript,1,1,0,Other,1
+SYN20-1700,6.0,74.7,69.1,Python,0,0,2,Electronics,0
+SYN20-1701,7.13,68.5,79.0,SQL,0,0,0,Computer Science,0
+SYN20-1702,6.19,68.3,61.1,Java,1,3,0,Information Technology,0
+SYN20-1703,6.85,74.1,68.3,Data Science,1,0,0,Information Technology,0
+SYN20-1704,7.57,82.8,87.6,Cybersecurity,1,0,1,Business Analytics,0
+SYN20-1705,8.32,93.9,68.5,React,1,2,0,Information Technology,1
+SYN20-1706,8.43,94.0,91.0,SQL,5,2,0,Computer Science,1
+SYN20-1707,4.86,55.2,61.3,HTML,2,0,0,Business Analytics,0
+SYN20-1708,6.53,76.5,65.6,Java,4,4,0,Mechanical,1
+SYN20-1709,4.93,52.3,82.9,React,2,1,1,Electronics,0
+SYN20-1710,5.45,57.2,50.5,SQL,2,0,0,Mechanical,0
+SYN20-1711,7.21,83.4,67.4,HTML,1,0,1,Information Technology,0
+SYN20-1712,8.24,83.0,68.7,C++,1,0,0,Business,1
+SYN20-1713,5.34,73.5,59.5,SQL,0,0,0,Electronics,0
+SYN20-1714,8.89,71.2,80.2,Data Science,1,1,0,Mechanical,0
+SYN20-1715,6.41,88.3,61.9,Java,3,0,0,Information Technology,0
+SYN20-1716,6.35,62.6,88.9,SQL,1,0,0,Computer Science,0
+SYN20-1717,8.32,73.8,77.5,HTML,6,4,1,Mechanical,1
+SYN20-1718,8.41,76.4,77.8,C++,9,2,0,Computer Science,1
+SYN20-1719,7.21,61.0,71.2,SQL,2,1,0,Computer Science,0
+SYN20-1720,8.55,88.8,91.4,React,2,0,0,Business Analytics,1
+SYN20-1721,5.91,61.6,83.7,HTML,0,0,0,Information Technology,0
+SYN20-1722,6.5,66.6,75.4,HTML,4,1,1,Electronics,1
+SYN20-1723,8.06,76.7,79.5,Python,0,1,0,Business Analytics,1
+SYN20-1724,7.38,79.1,61.6,HTML,4,0,0,Electronics,0
+SYN20-1725,6.26,70.2,72.6,HTML,3,1,0,Computer Science,0
+SYN20-1726,6.48,60.3,59.4,React,4,2,0,Computer Science,1
+SYN20-1727,7.79,74.1,78.4,Cybersecurity,3,2,0,Computer Science,1
+SYN20-1728,5.66,66.6,62.1,SQL,2,0,1,Computer Science,0
+SYN20-1729,8.43,77.8,93.2,HTML,3,1,0,Computer Science,1
+SYN20-1730,8.03,78.6,78.1,JavaScript,3,0,0,Mechanical,1
+SYN20-1731,4.35,54.7,49.1,HTML,0,1,0,Electronics,0
+SYN20-1732,5.9,96.6,78.2,SQL,1,0,0,Business Analytics,0
+SYN20-1733,7.82,73.5,60.5,C++,3,0,3,Computer Science,1
+SYN20-1734,6.33,79.7,85.1,C++,0,0,1,Business,0
+SYN20-1735,6.65,66.6,80.1,C++,4,0,0,Business Analytics,0
+SYN20-1736,5.31,63.8,51.8,Cybersecurity,2,0,1,Computer Science,0
+SYN20-1737,6.38,66.4,62.1,Data Science,5,0,2,Computer Science,0
+SYN20-1738,6.62,75.0,77.7,Python,7,2,1,Computer Science,1
+SYN20-1739,6.51,69.0,54.3,Java,1,0,0,Information Technology,0
+SYN20-1740,7.34,57.1,67.4,C++,6,1,0,Information Technology,1
+SYN20-1741,6.47,68.7,58.6,Cybersecurity,3,1,2,Electronics,0
+SYN20-1742,4.66,55.6,49.9,JavaScript,1,0,1,Business Analytics,0
+SYN20-1743,6.7,74.8,79.2,Data Science,2,0,0,Computer Science,1
+SYN20-1744,6.19,67.0,70.9,SQL,2,0,1,Electronics,0
+SYN20-1745,4.69,61.5,53.5,React,1,1,2,Mechanical,0
+SYN20-1746,6.37,60.5,65.9,C++,0,0,0,Information Technology,0
+SYN20-1747,7.97,80.1,79.9,Data Science,2,0,0,Computer Science,1
+SYN20-1748,5.86,65.5,62.7,React,7,0,3,Information Technology,0
+SYN20-1749,5.48,63.0,62.8,Java,1,0,2,Mechanical,0
+SYN20-1750,5.21,58.7,60.8,JavaScript,0,1,1,Mechanical,0
+SYN20-1751,9.08,99.3,88.1,CSS,5,2,0,Information Technology,1
+SYN20-1752,6.82,77.3,78.6,Java,0,0,0,Computer Science,0
+SYN20-1753,6.05,76.0,56.5,Java,2,0,0,Information Technology,0
+SYN20-1754,6.72,80.0,71.8,CSS,4,0,0,Business,1
+SYN20-1755,6.56,74.3,51.0,React,5,1,1,Computer Science,1
+SYN20-1756,8.47,68.5,81.7,HTML,3,0,0,Other,1
+SYN20-1757,6.22,70.1,77.0,HTML,2,2,0,Electronics,1
+SYN20-1758,7.7,66.2,84.1,React,1,0,0,Business Analytics,1
+SYN20-1759,7.65,73.0,62.3,CSS,2,1,1,Information Technology,1
+SYN20-1760,7.47,82.7,86.4,React,1,2,0,Business Analytics,0
+SYN20-1761,5.85,59.1,63.7,Java,2,0,0,Other,0
+SYN20-1762,5.0,57.2,52.7,C++,4,1,1,Computer Science,0
+SYN20-1763,4.66,45.1,49.1,React,3,2,0,Information Technology,0
+SYN20-1764,7.31,89.0,74.1,Java,2,2,1,Business,1
+SYN20-1765,6.5,60.5,54.0,Java,3,0,2,Electronics,0
+SYN20-1766,7.82,84.1,70.6,Data Science,3,1,2,Computer Science,1
+SYN20-1767,6.73,84.5,59.1,HTML,2,0,0,Computer Science,0
+SYN20-1768,7.36,62.0,72.9,CSS,2,0,0,Computer Science,0
+SYN20-1769,8.29,85.8,81.7,React,4,0,0,Computer Science,1
+SYN20-1770,7.22,64.2,83.5,SQL,4,2,0,Computer Science,1
+SYN20-1771,9.5,99.0,93.2,JavaScript,3,1,0,Computer Science,1
+SYN20-1772,8.65,88.1,78.8,HTML,1,1,0,Computer Science,1
+SYN20-1773,7.72,80.6,82.7,SQL,0,1,0,Electronics,0
+SYN20-1774,8.2,64.5,70.0,Python,2,0,0,Computer Science,1
+SYN20-1775,7.66,77.4,85.8,Cybersecurity,1,0,1,Information Technology,0
+SYN20-1776,5.47,61.3,65.3,CSS,0,0,1,Computer Science,0
+SYN20-1777,6.44,73.6,72.0,HTML,2,0,0,Business,0
+SYN20-1778,6.07,62.5,45.3,Python,1,0,3,Computer Science,0
+SYN20-1779,6.16,73.9,63.8,C++,4,0,0,Computer Science,0
+SYN20-1780,7.4,88.5,80.3,HTML,0,2,0,Information Technology,0
+SYN20-1781,6.95,85.3,71.2,JavaScript,3,2,0,Information Technology,1
+SYN20-1782,8.06,68.4,68.5,Python,2,0,0,Computer Science,1
+SYN20-1783,6.46,64.2,57.9,CSS,1,0,1,Mechanical,0
+SYN20-1784,7.56,84.3,85.4,React,3,1,0,Mechanical,1
+SYN20-1785,6.65,72.8,67.4,Java,2,3,0,Business Analytics,1
+SYN20-1786,5.44,67.9,81.4,Python,2,1,0,Mechanical,1
+SYN20-1787,5.28,67.5,71.4,HTML,0,2,2,Computer Science,0
+SYN20-1788,8.18,84.2,68.2,Data Science,1,1,1,Information Technology,1
+SYN20-1789,5.7,64.9,50.3,Data Science,4,1,1,Computer Science,0
+SYN20-1790,6.14,69.1,64.1,React,1,0,0,Business Analytics,0
+SYN20-1791,7.84,71.9,81.6,React,5,0,0,Information Technology,1
+SYN20-1792,7.14,77.1,86.2,Data Science,2,0,0,Computer Science,0
+SYN20-1793,6.97,70.1,65.3,Data Science,1,2,0,Business Analytics,1
+SYN20-1794,7.62,78.0,96.5,C++,1,0,0,Business,1
+SYN20-1795,7.04,70.1,77.3,C++,0,0,0,Computer Science,0
+SYN20-1796,8.66,89.4,72.7,C++,1,3,0,Information Technology,1
+SYN20-1797,7.41,68.5,85.4,SQL,1,1,0,Computer Science,1
+SYN20-1798,6.53,64.2,70.2,React,4,0,0,Information Technology,1
+SYN20-1799,6.64,66.3,65.7,HTML,3,1,0,Electronics,0
+SYN20-1800,6.52,65.6,49.2,Data Science,1,1,1,Business,0
+SYN20-1801,8.73,82.4,85.6,Cybersecurity,3,2,0,Electronics,1
+SYN20-1802,8.33,79.7,85.4,Python,3,0,0,Other,1
+SYN20-1803,6.54,59.4,69.5,Data Science,0,2,0,Business Analytics,1
+SYN20-1804,6.09,72.5,81.7,C++,1,1,1,Business Analytics,1
+SYN20-1805,6.94,74.3,62.6,HTML,2,2,1,Computer Science,0
+SYN20-1806,6.38,75.4,77.7,SQL,3,0,0,Electronics,1
+SYN20-1807,6.53,76.8,69.8,C++,5,0,0,Business Analytics,0
+SYN20-1808,7.08,54.6,64.3,Cybersecurity,2,0,1,Computer Science,0
+SYN20-1809,6.59,73.0,77.5,Python,3,1,0,Information Technology,0
+SYN20-1810,7.77,71.9,81.0,React,2,0,0,Mechanical,1
+SYN20-1811,7.11,63.4,96.3,JavaScript,3,2,0,Electronics,1
+SYN20-1812,8.14,82.6,75.0,SQL,0,0,0,Mechanical,1
+SYN20-1813,9.32,87.1,86.4,JavaScript,2,1,0,Business Analytics,1
+SYN20-1814,4.59,63.0,51.6,HTML,1,2,0,Computer Science,0
+SYN20-1815,5.02,54.2,51.1,React,1,1,2,Business,0
+SYN20-1816,7.56,67.5,70.9,C++,4,0,0,Mechanical,1
+SYN20-1817,7.17,81.3,80.3,JavaScript,2,0,1,Computer Science,0
+SYN20-1818,7.29,74.7,56.4,Cybersecurity,2,1,1,Mechanical,0
+SYN20-1819,6.15,77.1,60.9,Python,5,1,0,Business,1
+SYN20-1820,6.01,68.8,68.9,C++,0,2,0,Computer Science,0
+SYN20-1821,5.75,67.7,72.3,SQL,1,0,1,Business Analytics,0
+SYN20-1822,7.8,91.4,75.2,Cybersecurity,4,2,1,Computer Science,1
+SYN20-1823,7.49,74.6,75.9,React,5,1,1,Computer Science,1
+SYN20-1824,6.82,83.5,65.9,SQL,1,1,0,Computer Science,0
+SYN20-1825,7.03,80.5,70.5,CSS,0,1,0,Computer Science,1
+SYN20-1826,6.23,57.6,58.7,CSS,0,1,1,Computer Science,0
+SYN20-1827,5.61,58.0,39.6,Data Science,2,1,3,Information Technology,0
+SYN20-1828,6.71,66.1,77.7,C++,3,0,2,Computer Science,0
+SYN20-1829,7.51,84.2,78.9,Cybersecurity,4,2,0,Mechanical,1
+SYN20-1830,6.47,74.0,79.7,React,0,0,1,Business,0
+SYN20-1831,5.94,57.7,60.9,Java,5,1,0,Electronics,1
+SYN20-1832,5.07,62.3,54.4,HTML,0,0,1,Business,0
+SYN20-1833,5.56,49.8,63.1,React,2,1,1,Information Technology,0
+SYN20-1834,6.27,88.1,81.0,React,2,0,0,Computer Science,0
+SYN20-1835,7.06,74.9,72.4,Data Science,2,0,0,Mechanical,1
+SYN20-1836,7.2,87.6,80.0,HTML,3,0,0,Computer Science,1
+SYN20-1837,5.76,58.7,72.5,CSS,0,0,1,Computer Science,0
+SYN20-1838,4.54,60.6,75.4,Java,1,0,2,Other,0
+SYN20-1839,6.68,58.2,61.6,SQL,1,0,1,Electronics,0
+SYN20-1840,6.76,80.7,74.0,JavaScript,2,1,0,Business Analytics,1
+SYN20-1841,8.43,83.1,74.5,JavaScript,1,1,0,Computer Science,1
+SYN20-1842,8.04,89.7,81.2,C++,3,0,0,Computer Science,1
+SYN20-1843,7.92,88.8,84.6,SQL,3,2,0,Business Analytics,1
+SYN20-1844,5.05,65.3,57.7,Data Science,1,1,1,Information Technology,0
+SYN20-1845,6.14,70.0,58.9,SQL,1,2,1,Other,0
+SYN20-1846,6.45,76.0,84.6,Java,0,0,0,Other,0
+SYN20-1847,6.84,76.2,69.4,Java,1,0,0,Computer Science,0
+SYN20-1848,6.17,70.9,68.9,Python,5,2,1,Business,0
+SYN20-1849,7.03,65.0,73.2,JavaScript,2,1,0,Electronics,1
+SYN20-1850,7.5,84.9,56.8,Python,4,1,1,Mechanical,0
+SYN20-1851,7.88,73.2,82.4,Data Science,2,1,0,Computer Science,1
+SYN20-1852,4.88,56.4,64.9,Data Science,0,0,0,Computer Science,0
+SYN20-1853,8.8,93.6,87.1,CSS,1,0,1,Information Technology,1
+SYN20-1854,5.3,66.0,58.3,Cybersecurity,3,0,2,Information Technology,0
+SYN20-1855,8.51,83.7,76.6,Data Science,1,0,1,Computer Science,0
+SYN20-1856,5.83,79.2,61.4,HTML,9,0,1,Computer Science,1
+SYN20-1857,5.83,59.8,73.2,CSS,7,1,0,Information Technology,1
+SYN20-1858,5.77,65.0,60.2,Python,2,2,0,Mechanical,0
+SYN20-1859,6.87,72.4,78.5,Data Science,4,1,0,Business Analytics,1
+SYN20-1860,7.47,79.5,85.3,SQL,3,1,0,Computer Science,1
+SYN20-1861,5.31,65.5,51.8,Cybersecurity,2,1,0,Computer Science,0
+SYN20-1862,5.82,71.6,62.4,React,2,2,1,Business Analytics,0
+SYN20-1863,5.18,56.2,58.8,Java,2,0,0,Computer Science,0
+SYN20-1864,8.05,80.5,79.1,SQL,2,0,0,Computer Science,1
+SYN20-1865,9.61,85.1,94.7,React,3,2,1,Electronics,1
+SYN20-1866,7.49,71.3,83.4,CSS,4,1,0,Other,1
+SYN20-1867,7.13,85.1,70.6,Cybersecurity,0,1,0,Electronics,1
+SYN20-1868,4.03,56.9,48.9,CSS,1,0,2,Computer Science,0
+SYN20-1869,7.85,72.8,74.8,JavaScript,4,1,0,Business,1
+SYN20-1870,5.64,60.1,74.8,Java,2,0,2,Business,0
+SYN20-1871,6.62,73.5,89.3,HTML,2,1,2,Computer Science,0
+SYN20-1872,6.66,74.3,58.4,CSS,0,0,0,Computer Science,0
+SYN20-1873,7.37,67.6,86.2,Cybersecurity,2,1,0,Information Technology,1
+SYN20-1874,7.72,77.8,71.6,CSS,4,2,0,Mechanical,1
+SYN20-1875,9.99,98.3,89.6,SQL,2,0,0,Information Technology,1
+SYN20-1876,6.51,72.1,74.2,HTML,2,2,2,Computer Science,0
+SYN20-1877,7.44,78.9,57.5,Java,0,1,0,Business,1
+SYN20-1878,9.01,94.1,77.4,React,3,1,0,Other,1
+SYN20-1879,7.08,73.0,66.3,Python,4,2,0,Electronics,1
+SYN20-1880,7.98,77.7,81.2,Java,0,0,0,Business Analytics,0
+SYN20-1881,5.71,56.7,54.9,Python,0,0,0,Mechanical,0
+SYN20-1882,7.07,71.5,88.4,HTML,1,1,0,Business Analytics,1
+SYN20-1883,6.72,74.5,83.8,React,5,1,1,Computer Science,1
+SYN20-1884,8.38,86.5,70.3,Python,1,0,1,Mechanical,0
+SYN20-1885,6.65,59.0,79.7,C++,2,0,0,Electronics,1
+SYN20-1886,6.04,63.9,56.4,React,2,3,1,Information Technology,1
+SYN20-1887,7.62,73.1,74.3,Cybersecurity,2,1,1,Electronics,0
+SYN20-1888,6.12,45.5,59.8,C++,4,0,0,Computer Science,0
+SYN20-1889,6.58,69.8,60.4,Java,0,0,0,Mechanical,0
+SYN20-1890,5.89,67.7,67.0,Java,3,1,0,Information Technology,0
+SYN20-1891,6.32,76.8,74.0,SQL,2,0,0,Electronics,0
+SYN20-1892,8.6,90.1,82.3,JavaScript,1,2,0,Business Analytics,1
+SYN20-1893,7.74,67.8,85.4,JavaScript,2,1,0,Mechanical,1
+SYN20-1894,7.51,65.1,72.8,Python,2,3,1,Electronics,1
+SYN20-1895,7.9,74.1,74.7,Java,4,0,0,Mechanical,1
+SYN20-1896,9.28,94.3,80.1,C++,2,2,0,Business,1
+SYN20-1897,6.99,66.2,62.1,React,1,0,0,Other,0
+SYN20-1898,8.64,86.6,89.5,CSS,4,0,0,Information Technology,1
+SYN20-1899,8.62,80.8,82.0,HTML,2,1,1,Mechanical,1
+SYN20-1900,7.52,94.3,82.6,JavaScript,4,1,0,Business,1
+SYN20-1901,7.7,78.0,81.8,CSS,3,0,0,Computer Science,1
+SYN20-1902,4.26,45.6,45.8,Python,2,0,0,Computer Science,0
+SYN20-1903,5.59,64.8,85.3,JavaScript,4,1,0,Electronics,1
+SYN20-1904,6.86,64.4,82.1,HTML,2,1,0,Business Analytics,1
+SYN20-1905,4.44,57.4,63.3,React,1,0,1,Information Technology,0
+SYN20-1906,6.23,74.0,61.9,Data Science,2,2,1,Computer Science,0
+SYN20-1907,7.07,85.6,85.0,SQL,2,0,0,Information Technology,1
+SYN20-1908,8.4,86.6,67.8,Java,4,1,0,Electronics,1
+SYN20-1909,7.93,67.2,65.1,SQL,1,0,1,Business Analytics,0
+SYN20-1910,8.84,82.6,90.7,HTML,4,0,0,Information Technology,1
+SYN20-1911,6.86,66.3,62.1,CSS,2,2,0,Information Technology,1
+SYN20-1912,7.16,63.2,87.1,CSS,2,2,0,Electronics,1
+SYN20-1913,9.1,82.1,79.1,HTML,3,1,0,Mechanical,1
+SYN20-1914,7.17,78.0,76.9,React,1,2,2,Information Technology,0
+SYN20-1915,8.34,81.5,94.2,Java,3,1,0,Information Technology,1
+SYN20-1916,5.54,57.1,68.0,CSS,0,1,0,Information Technology,0
+SYN20-1917,7.54,75.2,66.4,Cybersecurity,1,2,0,Other,1
+SYN20-1918,8.48,94.0,87.2,CSS,0,0,0,Information Technology,0
+SYN20-1919,6.16,72.1,64.3,HTML,3,0,1,Electronics,0
+SYN20-1920,7.25,62.8,80.2,React,1,2,0,Information Technology,1
+SYN20-1921,6.65,74.8,76.3,Cybersecurity,3,2,0,Computer Science,0
+SYN20-1922,9.83,91.3,88.7,Data Science,1,0,1,Business,1
+SYN20-1923,7.4,86.8,75.4,CSS,3,1,1,Information Technology,0
+SYN20-1924,6.54,65.4,62.8,CSS,3,2,2,Information Technology,0
+SYN20-1925,7.56,68.2,94.1,Cybersecurity,4,2,0,Information Technology,1
+SYN20-1926,5.37,78.4,76.9,Java,2,1,1,Information Technology,0
+SYN20-1927,7.58,75.5,69.7,Cybersecurity,6,0,0,Computer Science,0
+SYN20-1928,4.98,59.4,77.7,HTML,1,0,0,Business Analytics,0
+SYN20-1929,7.13,71.5,84.8,HTML,1,2,0,Electronics,0
+SYN20-1930,7.47,92.9,78.7,Cybersecurity,3,0,0,Information Technology,1
+SYN20-1931,6.93,73.2,80.8,JavaScript,2,1,0,Information Technology,0
+SYN20-1932,7.32,81.8,75.9,CSS,3,2,0,Business,1
+SYN20-1933,8.21,77.9,67.4,Cybersecurity,1,2,0,Business,1
+SYN20-1934,7.55,77.5,74.5,React,3,0,2,Computer Science,0
+SYN20-1935,6.26,95.6,77.1,C++,8,1,0,Information Technology,1
+SYN20-1936,7.21,86.2,85.7,Cybersecurity,1,1,0,Computer Science,1
+SYN20-1937,6.37,64.8,60.1,Data Science,3,1,0,Information Technology,0
+SYN20-1938,8.65,88.8,83.3,HTML,1,0,0,Information Technology,0
+SYN20-1939,7.84,78.4,67.0,Cybersecurity,1,1,0,Information Technology,1
+SYN20-1940,7.28,73.4,73.3,HTML,5,2,0,Other,1
+SYN20-1941,7.59,76.6,72.0,Java,4,0,0,Business,0
+SYN20-1942,7.14,66.5,75.9,Data Science,1,4,0,Other,1
+SYN20-1943,8.46,86.5,78.2,CSS,0,0,0,Business,1
+SYN20-1944,6.75,82.4,68.7,Python,2,2,0,Mechanical,1
+SYN20-1945,6.36,64.0,61.5,Data Science,2,1,1,Computer Science,0
+SYN20-1946,7.2,70.3,64.9,Data Science,1,2,0,Business,1
+SYN20-1947,5.68,72.3,66.5,Data Science,4,2,0,Business,0
+SYN20-1948,5.96,62.9,59.5,HTML,2,2,2,Computer Science,0
+SYN20-1949,8.22,89.9,85.2,SQL,6,0,0,Information Technology,1
+SYN20-1950,5.76,64.1,74.3,React,1,0,1,Other,0
+SYN20-1951,8.18,66.6,91.0,Cybersecurity,4,1,0,Computer Science,1
+SYN20-1952,6.86,84.6,78.2,Data Science,5,1,0,Computer Science,0
+SYN20-1953,6.3,58.4,83.0,HTML,4,1,0,Electronics,1
+SYN20-1954,7.84,82.9,67.1,React,2,2,0,Information Technology,1
+SYN20-1955,5.92,78.3,60.4,C++,4,2,2,Computer Science,0
+SYN20-1956,7.4,76.2,84.5,Java,1,0,1,Information Technology,0
+SYN20-1957,7.54,68.9,77.5,React,2,0,1,Computer Science,0
+SYN20-1958,6.63,77.5,61.8,Data Science,3,0,1,Information Technology,1
+SYN20-1959,9.83,90.3,76.8,Java,8,3,0,Business Analytics,1
+SYN20-1960,7.47,96.7,83.5,CSS,2,3,0,Business,1
+SYN20-1961,7.4,53.5,65.3,Cybersecurity,1,0,1,Computer Science,0
+SYN20-1962,5.34,57.6,58.2,Python,3,0,1,Business Analytics,0
+SYN20-1963,6.97,76.1,73.2,Data Science,1,0,1,Information Technology,0
+SYN20-1964,7.25,80.0,79.3,Python,4,0,0,Electronics,1
+SYN20-1965,8.16,88.3,82.8,Data Science,3,0,0,Computer Science,1
+SYN20-1966,6.22,64.6,55.8,Python,1,1,0,Computer Science,0
+SYN20-1967,5.96,72.9,76.3,React,3,1,0,Information Technology,0
+SYN20-1968,8.1,74.9,80.3,Java,2,0,1,Information Technology,1
+SYN20-1969,5.97,71.7,64.0,JavaScript,1,0,0,Other,0
+SYN20-1970,5.56,77.5,69.3,HTML,3,1,1,Computer Science,1
+SYN20-1971,5.23,72.1,64.5,Cybersecurity,3,1,1,Computer Science,0
+SYN20-1972,6.8,84.9,55.9,JavaScript,1,0,0,Mechanical,0
+SYN20-1973,7.48,60.5,82.7,C++,0,1,1,Information Technology,0
+SYN20-1974,4.69,53.7,56.1,JavaScript,3,1,1,Mechanical,0
+SYN20-1975,7.16,70.8,58.8,Python,2,0,1,Information Technology,0
+SYN20-1976,9.25,90.6,92.0,C++,4,0,0,Electronics,1
+SYN20-1977,6.15,64.3,59.5,Cybersecurity,1,0,2,Mechanical,0
+SYN20-1978,8.92,85.6,76.2,CSS,1,0,0,Electronics,1
+SYN20-1979,6.24,80.9,80.2,C++,1,0,0,Other,0
+SYN20-1980,5.59,67.5,60.0,Python,3,0,1,Electronics,0
+SYN20-1981,5.81,67.8,55.9,JavaScript,2,0,1,Electronics,0
+SYN20-1982,6.93,80.3,75.9,Python,4,0,0,Information Technology,0
+SYN20-1983,8.1,74.7,81.7,Data Science,3,2,0,Business Analytics,1
+SYN20-1984,7.69,66.8,83.3,Data Science,2,0,0,Electronics,1
+SYN20-1985,6.23,74.3,64.7,C++,1,1,1,Business Analytics,0
+SYN20-1986,6.71,97.5,81.2,Cybersecurity,1,1,0,Information Technology,1
+SYN20-1987,5.8,82.4,69.1,SQL,3,0,1,Computer Science,0
+SYN20-1988,6.14,64.0,67.2,Data Science,0,0,2,Other,0
+SYN20-1989,7.91,82.3,75.3,Cybersecurity,3,0,1,Other,0
+SYN20-1990,8.18,82.3,76.8,CSS,2,0,0,Computer Science,1
+SYN20-1991,8.0,75.4,87.7,React,3,0,0,Computer Science,0
+SYN20-1992,7.51,61.1,56.1,Cybersecurity,3,1,1,Computer Science,1
+SYN20-1993,7.75,88.1,88.5,Data Science,1,1,1,Information Technology,0
+SYN20-1994,5.55,67.6,63.5,C++,4,3,0,Computer Science,1
+SYN20-1995,5.12,53.3,62.3,Java,2,1,2,Business,0
+SYN20-1996,6.28,77.9,62.9,React,1,0,0,Computer Science,0
+SYN20-1997,5.54,66.1,61.0,React,0,3,3,Electronics,0
+SYN20-1998,7.64,84.8,75.7,SQL,4,1,0,Computer Science,1
+SYN20-1999,5.95,64.1,67.5,Python,5,2,1,Other,0
+SYN20-2000,6.7,77.7,72.7,SQL,2,0,2,Computer Science,1

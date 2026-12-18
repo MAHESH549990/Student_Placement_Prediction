@@ -1,0 +1,31 @@
+"""Deliver inbox updates only after the underlying action succeeds."""
+from flask import current_app
+
+from ..repositories.user_repository import UserRepository
+from ..repositories.workspace_repository import WorkspaceRepository
+from .errors import StorageUnavailable
+
+
+class NotificationService:
+    def __init__(self):
+        self.repo = WorkspaceRepository()
+
+    def send(self, owner, kind, message, **details):
+        if owner:
+            try:
+                self.repo.create("notifications", {"user_id": owner, "type": kind, "message": message,
+                                                   "read_at": None, **details})
+            except (StorageUnavailable, OSError):
+                # A failed secondary write must not prompt a duplicate submission.
+                current_app.logger.warning("Could not save %s notification", kind)
+
+    def application(self, application, applicant=None):
+        try:
+            drive = self.repo.get("placement_drives", application["drive_id"]) or {}
+            title = " · ".join(filter(None, [drive.get("title"), drive.get("company")])) or "Placement drive"
+            if applicant:
+                self.send(UserRepository().admin_id(), "application", f"{applicant} applied for {title}.")
+            else:
+                self.send(application["user_id"], "stage", f"{title} · {application['stage']}")
+        except (StorageUnavailable, OSError):
+            current_app.logger.warning("Could not prepare application notification")

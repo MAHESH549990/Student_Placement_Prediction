@@ -14,6 +14,7 @@ ROLES = {
     "Backend developer": ["Python", "HTTP", "SQL", "Flask", "Testing", "Docker"],
     "Data analyst": ["SQL", "Excel", "Python", "Pandas", "Statistics", "Visualization"],
     "ML engineer": ["Python", "Statistics", "Pandas", "Scikit-learn", "Testing", "Docker"],
+    "Full stack developer": ["HTML", "CSS", "JavaScript", "React", "Python", "HTTP", "SQL", "Testing"],
 }
 RESOURCES = {
     "HTML": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
@@ -80,14 +81,27 @@ class CareerService:
         known = str(rows[0].get("technical_skills", "") if rows else "").lower()
         skills = ROLES[role]
         gaps = [s for s in skills if s.lower() not in known]
+        materials = [r for r in self.repo.list("learning_resources", exclude=("pdf_data",))
+                     if r.get("status") == "published"]
         weeks = math.ceil(duration / 7)
         tasks = []
         for i in range(weeks):
             skill = (gaps or skills)[i % len(gaps or skills)]
+            focused = [r for r in materials if r.get("topic", "").casefold() == skill.casefold()
+                       and (not r.get("role") or r.get("role") == role)]
+            general = [r for r in materials if r.get("role") == role or r.get("topic", "").casefold() == role.casefold()]
+            relevant = focused or general
+            material = relevant[(i // len(gaps or skills) if focused else i) % len(relevant)] if relevant else None
             tasks.append({"id": str(i+1), "week": i+1, "skill": skill, "hours": hours,
-                          "title": f"Practice {skill}", "exercise": f"Study {skill} and build a small {role.lower()} exercise. Document what you learned.",
-                          "criterion": "Submit a working example and a short explanation.",
-                          "resource": RESOURCES[skill], "status": "pending", "evidence": "", "verification": "self-reported"})
+                          "title": f"Practice {skill}", "exercise": (material["description"] if material else f"Study {skill} and build a small {role.lower()} exercise. Document what you learned."),
+                          "criterion": ("; ".join(material.get("outcomes", [])) if material and material.get("outcomes") else "Submit a working example and a short explanation."),
+                          "resource": (material.get("url") or next(iter(material.get("references", [])), "")) if material else RESOURCES[skill],
+                          "references": material.get("references", []) if material else [],
+                          "resource_id": material["id"] if material else None,
+                          "resource_title": material["title"] if material else None,
+                          "resource_has_pdf": bool(material and material.get("pdf_name")),
+                          "learning_outcomes": material.get("outcomes", []) if material else [],
+                          "status": "pending", "evidence": "", "verification": "self-reported"})
         return self.repo.create("career_plans", {"user_id": user["id"], "target_role": role, "weekly_hours": hours,
             "duration": duration, "tasks": tasks, "skill_gaps": gaps, "version": "1", "assessment_id": rows[0]["id"] if rows else None})
 

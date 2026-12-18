@@ -31,6 +31,17 @@ class UserRepository:
             return db.users.find_one({"email": email})
         return next((row for row in read_list(current_app.config["USERS_PATH"]) if row.get("email") == email), None)
 
+    def admin_id(self):
+        db = self._db()
+        if db is not None:
+            try:
+                row = db.users.find_one({"role": "admin"}, {"id": 1, "_id": 0})
+            except PyMongoError as exc:
+                raise StorageUnavailable() from exc
+        else:
+            row = next((r for r in read_list(current_app.config["USERS_PATH"]) if r.get("role") == "admin"), None)
+        return row.get("id") if row else None
+
     def admin_exists(self):
         db = self._db()
         if db is not None:

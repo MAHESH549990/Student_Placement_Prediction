@@ -50,7 +50,11 @@ export default function App() {
     );
   if (!user) return <AuthPage onAuth={setUser} />;
   const admin = user.role === "admin";
-  function navigate(next) {
+  function navigate(next, { reload = false } = {}) {
+    if (reload && next === page) {
+      setRefresh((n) => n + 1);
+      window.scrollTo(0, 0);
+    }
     setAssessmentDrive(null);
     setPage(next);
   }
@@ -62,7 +66,7 @@ export default function App() {
             <AdminDashboard page={page || "Overview"} setPage={setPage} />
           </React.Suspense>
         ) : (
-          <WorkspacePage key={page} page={page} />
+          <WorkspacePage key={page + refresh} page={page} />
         )
       ) : page === "Progress" ? (
         <StudentProgress setPage={navigate} />
@@ -71,7 +75,7 @@ export default function App() {
       ) : !["My dashboard", "Placement check", "Career plan"].includes(page) &&
         page ? (
         <WorkspacePage
-          key={page}
+          key={page + refresh}
           page={page}
           returnDrive={assessmentDrive}
           onPlacementCheck={(drive) => {

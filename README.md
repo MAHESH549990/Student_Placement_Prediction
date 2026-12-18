@@ -18,7 +18,8 @@ Students need to know which skills to develop and whether they qualify for a par
 | --- | --- |
 | Placement check | Save an assessment, review feature contributions and compare hypothetical changes without altering the original profile. |
 | Career preparation | Follow a 30, 60 or 90-day roadmap, take timed tests, practice interviews and download a progress report. |
-| Resume and portfolio | Compare a PDF resume with a role or job description, correct extracted skills and review public GitHub projects. |
+| Learning library | Officers publish PDF lessons and reference links, set learning outcomes and manage practice questions. Students browse materials, mark completion and take timed tests. |
+| Resume | Compare a PDF resume with a role or job description and correct extracted skills. |
 | Placement drives | Check eligibility, apply once per drive and track the application through each stage. |
 | Officer dashboard | Review unique students and skill gaps, assign training, record outcomes, export CSV reports and manage model versions. |
 
@@ -76,7 +77,7 @@ The page identifies skill matches from the primary skill and latest saved resume
 | Interface | React, JavaScript, Vite, CSS, Lucide React and Recharts |
 | Backend and security | Python, Flask, JWT, password hashing, role checks and rate limits |
 | Data and machine learning | MongoDB, PyMongo, pandas, NumPy, scikit-learn and joblib |
-| Resume and portfolio | PyMuPDF and the GitHub REST API |
+| Documents | PyMuPDF for resume processing and learning PDFs |
 | Testing and hosting | Python unittest, Playwright, Render, Waitress and Redis |
 
 React sends requests to Flask. [Controllers](backend/app/controllers) handle requests, [services](backend/app/services) run predictions and eligibility checks, and [repositories](backend/app/repositories) store records.
@@ -84,11 +85,12 @@ React sends requests to Flask. [Controllers](backend/app/controllers) handle req
 ## PBL demonstration
 
 1. Save a placement check, explain the estimate and simulate an extra project.
-2. Generate a 60-day roadmap, take a skill test and review a resume match.
-3. Check a drive's requirements, apply and open **My applications**.
-4. As an officer, update the application stage. Return as the student and download the readiness report from **Progress**.
+2. Publish a lesson in **Admin → Learning resources**, then open it in **Student → Learning library**. Create a question in **Admin → Question bank** and take the corresponding skill test as a student.
+3. Generate a 60-day roadmap and review a resume match.
+4. Check a drive's requirements, apply and open **My applications**.
+5. As an officer, update the application stage. Return as the student and download the readiness report from **Progress**.
 
-**Local verification on 16 December 2026** · 12 backend tests passed, 14 browser tests passed across phone and laptop layouts, and the production build succeeded.
+See the verification commands below for backend, browser and production build checks.
 
 ## Conclusion and future scope
 

@@ -5,6 +5,9 @@ import {
   BriefcaseBusiness,
   CheckCircle2,
   Clock3,
+  BookOpen,
+  ClipboardList,
+  FileCheck2,
   GraduationCap,
   MessageSquare,
   Sparkles,
@@ -12,6 +15,7 @@ import {
   Route,
 } from "lucide-react";
 import { Alert, useLoad } from "../components/WorkspaceTools";
+import WorkspaceShortcuts from "../components/WorkspaceShortcuts";
 import {
   asPercent,
   completion,
@@ -152,6 +156,38 @@ export function StudentDashboard({ user, setPage }) {
           )}
         </article>
       </div>
+      <WorkspaceShortcuts
+        title="Continue your preparation"
+        onNavigate={setPage}
+        items={[
+          {
+            page: "Learning library",
+            title: "Learning library",
+            detail: "Explore lessons and PDFs",
+            icon: BookOpen,
+          },
+          {
+            page: "Skill tests",
+            title: "Skill tests",
+            detail: "Practice and review answers",
+            icon: ClipboardList,
+            tone: "blue",
+          },
+          {
+            page: "Resume analyzer",
+            title: "Resume analyzer",
+            detail: "Review role skill coverage",
+            icon: FileCheck2,
+            tone: "gold",
+          },
+          {
+            page: "Career roadmap",
+            title: "Career roadmap",
+            detail: "Plan your weekly goals",
+            icon: Route,
+          },
+        ]}
+      />
       <section className="panel student-history">
         <div className="panel-head">
           <div>

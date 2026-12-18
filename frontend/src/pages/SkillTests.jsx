@@ -192,6 +192,20 @@ export default function SkillTests() {
   const categories = catalog.data?.categories || {},
     available = Math.min(10, categories[category]?.[difficulty] || 0),
     size = Math.min(count, available);
+  useEffect(() => {
+    const topics = catalog.data?.categories;
+    if (!topics) return;
+    const topic = topics[category] ? category : Object.keys(topics)[0];
+    if (!topic) return;
+    if (topic !== category) setCategory(topic);
+    if (!topics[topic][difficulty])
+      setDifficulty(Object.keys(topics[topic])[0]);
+  }, [catalog.data, category, difficulty]);
+  function chooseCategory(topic) {
+    setCategory(topic);
+    const levels = Object.keys(categories[topic] || {});
+    if (!levels.includes(difficulty)) setDifficulty(levels[0] || "Easy");
+  }
   function show(value) {
     setCurrent(value);
     setError("");
@@ -253,9 +267,14 @@ export default function SkillTests() {
                           {Object.keys(categories)
                             .filter(
                               (k) =>
-                                ["Quantitative", "Logical", "Verbal"].includes(
-                                  k,
-                                ) === !i,
+                                (catalog.data?.groups?.[k] ||
+                                  ([
+                                    "Quantitative",
+                                    "Logical",
+                                    "Verbal",
+                                  ].includes(k)
+                                    ? "Aptitude"
+                                    : "Technical")) === name,
                             )
                             .map((k) => (
                               <label key={k}>
@@ -263,7 +282,7 @@ export default function SkillTests() {
                                   type="radio"
                                   name="topic"
                                   checked={category === k}
-                                  onChange={() => setCategory(k)}
+                                  onChange={() => chooseCategory(k)}
                                 />
                                 {k}
                               </label>

@@ -8,12 +8,15 @@ from ..services.analytics_service import training_summary
 from ..services.career_service import CareerService
 from ..services.practice_service import PracticeService
 from ..services.preparation_service import PreparationService
-from ..services.portfolio_service import analyze
 from ..services.placement_service import PlacementService, TRANSITIONS
+from ..services.learning_service import LearningService
+from ..services.notification_service import NotificationService
 from ..services.errors import ValidationError
 
 workspace = Blueprint("workspace", __name__, url_prefix="/api")
 career, practice, prep, placement = CareerService(), PracticeService(), PreparationService(), PlacementService()
+learning = LearningService()
+inbox = NotificationService()
 repo = career.repo
 
 
@@ -40,11 +43,7 @@ def start_test():
 @workspace.get("/assessments/catalog")
 @require_user("student")
 def test_catalog():
-    counts = {}
-    for question in practice.bank().values():
-        category, difficulty = question[:2]
-        counts.setdefault(category, {})[difficulty] = counts.get(category, {}).get(difficulty, 0) + 1
-    return jsonify({"categories": counts})
+    return jsonify(practice.catalog())
 
 
 @workspace.post("/assessments/<key>/submit")
@@ -85,12 +84,6 @@ def correct_resume(key):
     return jsonify(prep.correct_resume(g.user, key, payload().get("profile")))
 
 
-@workspace.get("/portfolio-reports")
-@require_user("student")
-def portfolio_reports():
-    return jsonify({"reports": repo.list("portfolio_reports", g.user["id"])})
-
-
 @workspace.route("/interviews", methods=["GET", "POST"])
 @require_user("student")
 @limiter.limit("60 per hour", methods=["POST"])
@@ -106,15 +99,6 @@ def interviews():
 def answer(key):
     data = payload()
     return jsonify(prep.answer(g.user, key, data.get("answer"), data.get("question_index")))
-
-
-@workspace.post("/portfolio/analyze")
-@require_user("student")
-@limiter.limit("15 per hour")
-def portfolio():
-    data = payload()
-    result = analyze(g.user, data.get("url"), data.get("contribution", ""))
-    return jsonify(result), 200 if "repositories" in result else 201
 
 
 @workspace.route("/drives", methods=["GET", "POST"])
@@ -152,7 +136,9 @@ def eligibility(key):
 @workspace.post("/drives/<key>/apply")
 @require_user("student")
 def apply(key):
-    return jsonify(placement.apply(g.user, key)), 201
+    application = placement.apply(g.user, key)
+    inbox.application(application, applicant=g.user["name"])
+    return jsonify(application), 201
 
 
 @workspace.get("/applications")
@@ -176,7 +162,9 @@ def applications():
 @workspace.patch("/admin/applications/<key>")
 @require_user("admin")
 def stage(key):
-    return jsonify(placement.stage(g.user, key, payload().get("stage")))
+    application = placement.stage(g.user, key, payload().get("stage"))
+    inbox.application(application)
+    return jsonify(application)
 
 
 @workspace.get("/progress")
@@ -236,19 +224,20 @@ def training():
     if not any(r.get("user_id") == owner for r in career.students.list_for_user(g.user, 5000)):
         raise ValidationError("Student not found in assessments.", 404)
     task = repo.create("training_tasks", {"user_id": owner, "title": title.strip(), "status": "assigned", "assigned_by": g.user["id"]})
-    repo.create("notifications", {"user_id": owner, "type": "training", "message": title.strip(), "read_at": None})
+    inbox.send(owner, "training", task["title"], task_id=task["id"])
     return jsonify(task), 201
 
 
 @workspace.get("/notifications")
-@require_user("student")
+@require_user()
 def notifications():
-    return jsonify({"notifications": repo.list("notifications", g.user["id"]),
-                    "training": repo.list("training_tasks", g.user["id"])})
+    owner = g.user["id"]
+    tasks = repo.list("training_tasks", owner) if g.user["role"] == "student" else []
+    return jsonify({"notifications": repo.list("notifications", owner), "training": tasks})
 
 
 @workspace.patch("/notifications/<key>")
-@require_user("student")
+@require_user()
 def read_notification(key):
     row = repo.update("notifications", key, {"read_at": datetime.now(timezone.utc).isoformat()}, g.user["id"])
     if not row:
@@ -262,6 +251,8 @@ def complete_training(key):
     row = repo.update("training_tasks", key, {"status": "self-reported complete"}, g.user["id"], {"status": "assigned"})
     if not row:
         raise ValidationError("Assigned task not found.", 404)
+    inbox.send(row.get("assigned_by"), "training_complete",
+               f"{g.user['name']} reported completing “{row['title']}”.")
     return jsonify(row)
 
 
@@ -277,8 +268,76 @@ def resources():
 def questions():
     if request.method == "POST":
         return jsonify(practice.add_question(payload())), 201
-    return jsonify({"questions": [{"id": i, "category": q[0], "difficulty": q[1], "question": q[2],
-        "options": q[3], "answer": q[4], "explanation": q[5]} for i, q in practice.bank().items()]})
+    return jsonify({"questions": practice.admin_questions()})
+
+
+@workspace.patch("/admin/questions/<key>")
+@require_user("admin")
+def edit_question(key):
+    return jsonify(practice.edit_question(key, payload()))
+
+
+@workspace.post("/admin/questions/import")
+@require_user("admin")
+@limiter.limit("20 per hour")
+def import_questions():
+    return jsonify(practice.import_questions(request.files.get("file"))), 201
+
+
+def learning_payload():
+    if request.mimetype == "multipart/form-data":
+        import json
+        data = request.form.to_dict()
+        for field in ("outcomes", "references"):
+            if field in data:
+                try:
+                    data[field] = json.loads(data[field])
+                except (ValueError, TypeError) as exc:
+                    raise ValidationError(f"Invalid {field}.") from exc
+        return data, request.files.get("pdf")
+    return payload(), None
+
+
+@workspace.get("/learning-resources")
+@require_user()
+def learning_resources():
+    return jsonify({"resources": learning.list(g.user, g.user["role"] == "admin")})
+
+
+@workspace.route("/admin/learning-resources", methods=["POST"])
+@require_user("admin")
+@limiter.limit("60 per hour")
+def create_learning_resource():
+    data, pdf = learning_payload()
+    return jsonify(learning.save(data, pdf)), 201
+
+
+@workspace.patch("/admin/learning-resources/<key>")
+@require_user("admin")
+@limiter.limit("120 per hour")
+def update_learning_resource(key):
+    data, pdf = learning_payload()
+    return jsonify(learning.save(data, pdf, key))
+
+
+@workspace.get("/learning-resources/<key>/pdf")
+@require_user()
+@limiter.limit("120 per hour")
+def learning_pdf(key):
+    import base64
+    from io import BytesIO
+    from flask import send_file
+    row = learning.resource(key, g.user["role"] == "admin")
+    if not row.get("pdf_data"):
+        raise ValidationError("PDF not found.", 404)
+    return send_file(BytesIO(base64.b64decode(row["pdf_data"])), mimetype="application/pdf",
+                     download_name="learning-material.pdf", as_attachment=True, max_age=0)
+
+
+@workspace.patch("/learning-resources/<key>/completion")
+@require_user("student")
+def learning_completion(key):
+    return jsonify(learning.complete(g.user, key, payload().get("completed")))
 
 
 @workspace.get("/admin/reports/assessments.csv")

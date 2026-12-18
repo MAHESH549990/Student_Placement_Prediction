@@ -1,9 +1,8 @@
 import React from "react";
 import {
-  Bell,
   ClipboardList,
   FileCheck2,
-  Github,
+  BookOpen,
   Mic,
   LayoutDashboard,
   SlidersHorizontal,
@@ -17,13 +16,13 @@ import {
   Menu,
   Settings2,
   ShieldCheck,
-  UserRound,
   Users,
   X,
 } from "lucide-react";
+import HeaderActions from "./HeaderActions";
+
 export default function AppLayout({ user, page, setPage, onLogout, children }) {
-  const [open, setOpen] = React.useState(false),
-    [profileOpen, setProfileOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
   const admin = user.role === "admin";
   const nav = admin
     ? [
@@ -43,19 +42,17 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
         ["Career simulator", SlidersHorizontal],
         ["Career roadmap", Compass],
         ["Skill tests", ClipboardList],
+        ["Learning library", BookOpen],
         ["Resume analyzer", FileCheck2],
         ["Mock interviews", Mic],
-        ["Portfolio analyzer", Github],
         ["Placement drives", BriefcaseBusiness],
         ["My applications", NotebookTabs],
         ["Progress", ChartNoAxesCombined],
-        ["Notifications", Bell],
       ];
   React.useEffect(() => {
     const escape = (e) => {
       if (e.key === "Escape") {
         setOpen(false);
-        setProfileOpen(false);
       }
     };
     window.addEventListener("keydown", escape);
@@ -148,57 +145,7 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
             <span>/</span>
             <b>{page}</b>
           </div>
-          <div className="header-actions">
-            <div className="top-role">
-              <span className="online-dot" />
-              {admin ? "Admin workspace" : "Student workspace"}
-            </div>
-            <div className="profile-menu-wrap">
-              <button
-                className={`profile-trigger ${profileOpen ? "is-open" : ""}`}
-                aria-label="View profile"
-                aria-expanded={profileOpen}
-                onClick={() => setProfileOpen(!profileOpen)}
-              >
-                <UserRound size={17} />
-              </button>
-              {profileOpen && (
-                <>
-                  <button
-                    className="profile-dismiss"
-                    aria-label="Close profile details"
-                    onClick={() => setProfileOpen(false)}
-                  />
-                  <section className="profile-popover">
-                    <div className="profile-popover-head">
-                      <span className="profile-large-avatar">
-                        {user.name.slice(0, 1).toUpperCase()}
-                      </span>
-                      <span>
-                        <b>{user.name}</b>
-                        <small>{user.email}</small>
-                      </span>
-                    </div>
-                    <div className="profile-detail">
-                      <span>ACCOUNT TYPE</span>
-                      <b
-                        className={`role-badge ${admin ? "admin-role" : "student-role"}`}
-                      >
-                        {admin ? "Administrator" : "Student"}
-                      </b>
-                    </div>
-                    <div className="profile-detail">
-                      <span>ACCOUNT ID</span>
-                      <code title={user.id}>{user.id || "—"}</code>
-                    </div>
-                    <button className="profile-signout" onClick={onLogout}>
-                      <LogOut size={15} /> Sign out
-                    </button>
-                  </section>
-                </>
-              )}
-            </div>
-          </div>
+          <HeaderActions user={user} setPage={setPage} onLogout={onLogout} />
         </header>
         <div className="page-content">
           {children}

@@ -13,12 +13,26 @@ GradPath helps students review placement estimates, explore hypothetical changes
 - Older uploaded models that require manual scores must be retrained by an officer. The original bundled demo artifact without a feature list is upgraded on use. Other active versions remain in place until an officer trains or activates a model. Existing saved records remain available.
 - Explanations estimate original feature contributions by averaging marginal changes over permutations and a sample of training records. The contributions sum to the difference from the reference estimate, subject to rounding. They describe model associations, not causal effects. Legacy models without a reference sample require retraining for explanations.
 - The simulator uses the baseline's saved model version. Changes are hypothetical and do not create assessments. Range warnings use fitted numeric ranges where available and otherwise the sampled reference and cannot detect every unusual profile.
-- Roadmaps use a versioned role catalog and weekly exercises. Students can mark tasks complete and attach HTTPS evidence. Completion is self-reported. Generate a new plan to refresh after a new assessment. Earlier plans remain available.
-- Skill tests use a server-side question bank, randomized selection, expiry and one submission per attempt. Confirmed results retain their assessment provenance in history. Interviews use keyword coverage for practice feedback, with role questions for technical sessions.
+- Roadmaps use a role catalog and weekly exercises. Published admin resources linked to a role or matching skill topic are included in newly generated plans. Students can mark tasks complete and attach HTTPS evidence. Completion is self-reported. Earlier plans remain available.
+- Skill tests use a server-side question bank, randomized selection, expiry and one submission per attempt. Officers can create, edit, archive and restore questions with custom topics and Easy, Medium or Hard difficulty. Attempts retain their question snapshot. Confirmed results retain their assessment provenance in history. Interviews use keyword coverage for practice feedback.
 - Resume analysis processes a consenting student's PDF in memory, compares catalog terms with a role or pasted description and stores short evidence excerpts. Students can correct extracted profile sections. Scanned PDFs require OCR before upload. Raw files are not retained.
-- Portfolio analysis reads public GitHub profiles, repository metadata, recursive file paths and root README keywords through the GitHub API. It never executes code. Public API rate limits can prevent analysis.
+- Portfolio Analyzer has been removed from the workspace. Existing portfolio reports remain in storage.
+
+### Publishing learning materials
+
+Open **Admin → Learning resources → Add resource**. Enter the title, topic, description, outcomes and level. Upload an unencrypted PDF up to 4 MB, provide HTTPS references, or both. Set the status to Published to make the material visible under **Student → Learning library**. Draft and archived resources remain visible to admins. An optional roadmap role links the lesson to newly generated roadmaps. Students can mark lessons complete in their own accounts.
+
+In **Admin → Question bank**, add, edit, archive or restore questions. Custom topics and three difficulty levels are supported. Use **Import questions from CSV** to download a template and import up to 250 validated rows at a time. Answer numbers are 1–4. Existing test attempts retain their original questions.
 - Officers create drives with academic eligibility limits. Students see individual checks and can register eligible applications. Officers record permitted stage transitions. A placed stage is an officer recorded outcome. Training assignments and in-app notifications are available.
 - Progress uses saved records and offers a personal PDF. Admin analytics distinguish saved predictions, unique assessed students and application stages. The verified rate uses distinct students with a Placed or Rejected stage as its denominator. Lists and analytics currently cap retrieval at 5,000 records.
+
+### Notifications and profile
+
+Open the bell beside the profile icon to see all updates or only unread ones. Students can complete assigned tasks in **Training**, including older assignments, and open **My applications** from a stage update. Officers receive alerts for new applications and self-reported training completions. These alerts start with new activity. Existing assignments and messages remain available.
+
+The bell refreshes when opened, when the tab becomes visible and every minute while visible. Reading a notification and completing a task are separate actions. Both roles use `GET /api/notifications` and `PATCH /api/notifications/<id>`, scoped to the signed-in account. Only students can submit their own training completions through `PATCH /api/training/<id>`. A new optional `task_id` links assignments to alerts without a migration.
+
+The profile menu shows the signed-in name, role, email and account ID. Copy the ID or sign out there. Press Escape to close either menu.
 
 ### Checking placement drive eligibility
 
@@ -36,7 +50,7 @@ The training service compares regularized logistic probabilities with sigmoid-ca
 
 ## Storage and security
 
-Existing users and student records remain in place. New MongoDB collections contain career plans, assessment attempts, interview sessions, resume and portfolio reports, drives, applications, training tasks, notifications, question bank entries, model versions and an active model pointer. Local development uses JSON and trusted local model files. Production requires MongoDB, a Redis-compatible rate limit URL, strong JWT and admin bootstrap secrets and an allowed frontend origin. Production model artifacts are stored in MongoDB. Only server-trained artifacts and existing trusted local artifacts are loaded. Back up the database before migration.
+Existing users and student records remain in place. MongoDB collections contain career plans, assessment attempts, interview sessions, resume and legacy portfolio reports, drives, applications, training tasks, notifications, question bank entries, learning resources, lesson completions, model versions and an active model pointer. Local development uses JSON and trusted local model files. Production requires MongoDB, a Redis-compatible rate limit URL, strong JWT and admin bootstrap secrets and an allowed frontend origin. Production model artifacts are stored in MongoDB. Only server-trained artifacts and existing trusted local artifacts are loaded. Back up the database before migration.
 
 ## Local setup
 
@@ -71,7 +85,7 @@ npm run build
 npm run test:e2e
 ```
 
-Tests use temporary local storage and synthetic accounts. MongoDB, Redis, GitHub API availability and Render deployment require separate environment checks.
+Tests use temporary local storage and synthetic accounts. MongoDB, Redis and Render deployment require separate environment checks.
 
 ## Deployment and rollback
 
@@ -83,4 +97,4 @@ Administrators can reactivate a stored model version. For application rollback, 
 
 ## Limitations
 
-The question bank is small and interview feedback measures keyword coverage. Role catalogs and resources are maintained in code. Email notifications, live job feeds, voice transcription, cohort validation, independent verification of roadmap evidence and production load testing remain future work. The admin question editor adds questions. Editing existing questions, full pagination, drive editing and richer reporting filters remain to be implemented. GitHub profile selection is limited to 30 recently updated public repositories. No deployment has been performed by this implementation.
+The bundled question bank is small. Officers can expand it in the website. Interview feedback measures keyword coverage. Role definitions and fallback links are maintained in code, while officers manage library materials in the website. Email notifications, live job feeds, voice transcription, cohort validation, independent verification of roadmap evidence, full pagination and production load testing remain future work. No deployment has been performed by this implementation.

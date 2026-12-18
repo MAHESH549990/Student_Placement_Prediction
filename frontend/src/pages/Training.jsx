@@ -190,7 +190,7 @@ export default function Training() {
                 )}
                 <p>
                   {people.size
-                    ? "The student will receive the task in Notifications."
+                    ? "The student can open the header bell to see and complete this task."
                     : "Students are available after their first placement check."}
                 </p>
               </form>

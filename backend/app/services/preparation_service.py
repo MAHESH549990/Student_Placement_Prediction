@@ -26,6 +26,7 @@ ROLE_QUESTIONS = {
     "Backend developer": ("How would you secure an API endpoint?", ["authentication", "authorization", "validation"]),
     "Data analyst": ("How would you investigate missing data?", ["missing", "bias", "impute"]),
     "ML engineer": ("How would you detect data leakage?", ["train", "test", "feature"]),
+    "Full stack developer": ("How would you connect a React form to a secure API?", ["request", "validation", "response"]),
 }
 ADVANCED = {
     "technical": ("How would you diagnose a production regression?", ["metrics", "logs", "rollback"]),
