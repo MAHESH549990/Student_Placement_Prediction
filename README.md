@@ -150,4 +150,3 @@ Deploy the frontend as a static site from `frontend` with `npm ci && npm run bui
 3. Rohit Singh Rawat
 4. Bhawesh Panda
 
-**Contact** · sr25102019@gmail.com
