@@ -22,6 +22,10 @@ Students often lack a clear view of their readiness and the steps they can take 
 | **Learning library and progress** · Complete lessons, review history and download a readiness report. | **Data and models** · Upload training CSVs, review metrics and activate a saved model version. |
 | **Placement drives and applications** · Check eligibility, apply and follow the application stage. | **Reports** · Export assessment data and review recorded outcomes. |
 
+Students can also take fixed **Skill certificate** assessments, review code-reading exercises, build daily streaks, maintain a career portfolio and schedule interview practice. Job recommendations use published drives and recorded eligibility. Officers can grant cohort-scoped recruiter and faculty access and review paginated readiness reports.
+
+Certificate records require 8 of 10 correct answers and are unproctored. Public verification matches a supplied name and code without disclosing the name. Records do not establish identity or external accreditation. Recruiters see opted-in portfolios, while faculty receive limited cohort aggregates.
+
 Both workspaces include responsive navigation, a profile menu and a notification bell. Students receive application updates and training assignments. Officers receive alerts for new applications and self-reported training completions.
 
 ## How it works
@@ -133,8 +137,8 @@ Deploy the frontend as a static site from `frontend` with `npm ci && npm run bui
 ## Limitations and future scope
 
 - Validate predictions on representative, consented historical cohorts and assess calibration and fairness.
-- Expand interview feedback beyond keyword coverage and grow the question bank.
-- Add OCR for scanned resumes, email reminders and optional voice practice.
+- Validate interview feedback beyond text cues and grow the question banks.
+- Add isolated code execution, OCR for scanned resumes, email delivery and optional voice practice. Email preferences currently create previews only.
 - Improve pagination, reporting filters and production load testing.
 
 ## Documentation

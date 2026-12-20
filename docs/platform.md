@@ -106,6 +106,44 @@ on Windows.
 
 Administrators can reactivate a stored model version. For application rollback, redeploy the previous known working commit and retain the database. New collections are additive. Legacy assessments remain readable and need a new check for explanations and simulations.
 
+## Readiness workflows
+
+Students can take a separate **Skill certificates** assessment in Python, SQL or JavaScript. The server selects 10 questions, shuffles choices, enforces a 20-minute limit and requires 8 correct answers. Ordinary skill tests and coding practice cannot issue records. One record is issued per student, topic and policy version. If issuance is interrupted after submission, the owner can recover the passing record from the certificates page. Retrying the same submission is safe. A record is an **unproctored GradPath assessment record**, without external accreditation or identity verification. The question bank can be learned. It does not prove professional competence.
+
+The public verification form requires the random record code and claimed holder name. A match returns only the topic, issue date and policy. Incorrect names and codes receive the same response. The endpoint is rate limited. Matching a supplied name still cannot establish identity. Both verification forms clear results on edits and before retries.
+
+Coding practice is a code-reading exercise with server-graded choices. No code is executed. Daily challenges use UTC dates and count consecutive correct days. Career portfolios combine unproctored records with clearly marked self-reported learning and roadmap progress. Interview schedules are personal practice reminders. Reminders are created when the inbox is checked within 24 hours of the planned time. Job recommendations rank published drives by recorded eligibility and skill matches.
+
+Administrators can assign an existing student account to a cohort as a member, recruiter or faculty viewer under **Staff access**. Recruiters see only names and certificate topics/dates of members who opted into sharing. Faculty see cohort counts and practice-topic aggregates when at least three members have results for a topic. Revoking a grant or membership, or withdrawing sharing, takes effect on the next request. Administrative reports are paginated and omit student identities. Placement estimates remain separate from verified outcomes.
+
+Mock interview feedback uses token-based practice cues and flags possible negation or low context. The interface shows the method and limitations. It cannot assess correctness or reliably detect contradictions. There is no AI evaluation or voice processing. The email preference creates generic private previews for new notifications when enabled. Delivery is disabled and no email is sent.
+
+### New API examples
+
+Requests require a bearer token except public verification. Student endpoints enforce ownership and staff views recheck active grants on every request.
+
+| Method and path | Example request or response |
+| --- | --- |
+| `POST /api/certificates/start` | `{"topic":"Python"}` returns an attempt ID and ten questions without answers. |
+| `POST /api/certificates/<id>/submit` | `{"answers":{"question-id":0,...}}` returns the score and an optional record. |
+| `POST /api/certificates/<id>/recover` | Empty body returns the owner’s completed result. |
+| `POST /api/certificates/verify` | `{"code":"record-code","holder":"claimed name"}` returns `match` and, on a match, topic/date/policy. |
+| `GET, POST /api/coding-practice` | POST `{"language":"Python","exercise":0,"choice":1}`. |
+| `GET, POST /api/daily-challenge` | POST `{"choice":1}` once per UTC day. |
+| `GET /api/career-portfolio`, `GET, POST /api/career-sharing` | POST `{"enabled":true}` to opt in. |
+| `GET, POST /api/admin/staff-grants` | Admin POST `{"user_id":"id","role":"recruiter","cohort":"A","active":true}`. Use `member` or `faculty` as needed. |
+| `GET /api/staff/dashboard` | Returns only currently granted cohort views. |
+| `GET /api/job-recommendations`, `GET /api/learning-starters` | Return published drives or curated reference links. |
+| `GET, POST /api/interview-schedule` | POST `{"role":"Data analyst","starts_at":"2030-01-01T12:00:00+00:00"}`. Cancel with `POST /api/interview-schedule/<id>/cancel`. |
+| `GET, POST /api/notification-preferences` | POST `{"email_opt_in":true}`. Delivery remains disabled. |
+| `GET /api/admin/readiness-report`, `GET /api/admin/prediction-report` | Admin only. Use `?page=1&size=25`, with size at most 100. |
+
+### Storage and concurrency
+
+New collections include certificate attempts and records, coding attempts, daily challenges, cohort memberships, staff grants, sharing preferences, interview schedules and email previews. They are additive. MongoDB is required in production and uses unique document IDs and conditional updates. MongoDB and Redis integration must be tested against the intended services before deployment.
+
+JSON storage is for a single process on a local disk only. A process lease prevents a second local process from opening the same demo directory. Windows uses a retained named-object handle, so the lease does not depend on the lifetime of the acquiring thread. POSIX closes inherited lease descriptors in forked children, and a forked application refuses requests. Preloaded workers and multi-process JSON deployments are unsupported. The lease does not protect separate hosts or network filesystems. Use MongoDB for those environments.
+
 ## Limitations
 
-The bundled question bank is small. Officers can expand it in the website. Interview feedback measures keyword coverage. Role definitions and fallback links are maintained in code, while officers manage library materials in the website. Email notifications, live job feeds, voice transcription, cohort validation, independent verification of roadmap evidence, full pagination and production load testing remain future work. No deployment has been performed by this implementation.
+The bundled question banks are small. Officers can expand ordinary skill tests and publish learning materials in the website. Certificate and code-reading banks, role definitions and fallback links are maintained in code. Secure execution of submitted code requires a separately isolated sandbox and is unimplemented. AI interview evaluation, external credential verification, email delivery, live job feeds, voice transcription, independent verification of roadmap evidence, broader pagination and production load testing remain unimplemented. No real-world predictive validation or deployment has been performed by this implementation.

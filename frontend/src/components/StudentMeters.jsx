@@ -7,6 +7,7 @@ import {
   Clock3,
 } from "lucide-react";
 import { when } from "./WorkspaceTools";
+import PredictionNotice, { isSynthetic } from "./PredictionNotice";
 
 export function asPercent(probability) {
   return Number.isFinite(probability) && probability >= 0 && probability <= 1
@@ -182,15 +183,16 @@ export function PlacementRow({ record, previous }) {
     value != null && prior != null && comparable
       ? Number((value - prior).toFixed(1))
       : null;
-  const synthetic = record.demo_model || /synthetic/i.test(record.data_source);
+  const synthetic = isSynthetic(record);
   const date = when(record.created_at) || "Undated check";
   return (
     <ScoreRow
       title={date + " · " + (record.prediction || "Saved check")}
-      subtitle={`${synthetic ? "Synthetic demo" : record.data_source || "Source unknown"} · ${version ? "Model " + version.slice(0, 8) : "Legacy model"}`}
+      subtitle={`${synthetic ? "Synthetic demo" : record.data_source || "Source unknown"} · Real-world accuracy unverified · ${version ? "Model " + version.slice(0, 8) : "Legacy model"}`}
       label={"Placement estimate on " + date}
       value={value}
     >
+      <PredictionNotice record={record} compact />
       <div className="score-facts">
         <span>
           {record.cgpa != null

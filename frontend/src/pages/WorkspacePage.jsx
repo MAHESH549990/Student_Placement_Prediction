@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { BookOpen, BriefcaseBusiness, Settings2 } from "lucide-react";
 import MockInterviews from "./MockInterviews";
 import DriveEligibility from "../components/DriveEligibility";
@@ -9,6 +9,7 @@ import LearningLibrary from "./LearningLibrary";
 import QuestionBank from "./QuestionBank";
 import { api, download } from "../api";
 import { RoadmapBar } from "../components/StudentMeters";
+import PredictionNotice from "../components/PredictionNotice";
 import {
   Alert,
   Heading,
@@ -91,17 +92,13 @@ const configs = {
   ],
 };
 export function Simulator() {
-  const [baseline, setBaseline] = useState(null),
-    [changes, setChanges] = useState({}),
+  const history = useLoad("/students?limit=1");
+  const baseline = history.data?.students?.[0];
+  const [changes, setChanges] = useState({}),
     [result, setResult] = useState(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const keys = ["cgpa", "projects", "internships", "backlogs"];
-  useEffect(() => {
-    api("/students?limit=1")
-      .then((d) => setBaseline(d.students[0] || null))
-      .catch((e) => setError(e.message));
-  }, []);
   async function compare(e) {
     e.preventDefault();
     setBusy(true);
@@ -129,8 +126,9 @@ export function Simulator() {
         </div>
       </div>
       <section className="panel workspace-panel">
-        {error && <p className="inline-error">{error}</p>}
-        {baseline ? (
+        <Alert message={history.error} retry={history.reload} />
+        {error && <p className="inline-error" role="alert">{error}</p>}
+        {history.pending ? <p role="status">Loading your latest check…</p> : history.error ? null : baseline ? (
           <form onSubmit={compare}>
             <div className="workspace-grid">
               {keys.map((k) => (
@@ -177,12 +175,13 @@ export function Simulator() {
             </h2>
             <p>
               Change {result.difference_pp} percentage points · Model{" "}
-              {result.model_version.slice(0, 8)}
+              {result.model_version?.slice(0, 8) || "unknown"}
             </p>
             <p>
               {result.demo_model ? "Synthetic demo model · " : ""}
               {result.data_source}
             </p>
+            <PredictionNotice record={result} />
             {Object.entries(result.changed).map(([key, v]) => (
               <p key={key}>
                 {label(key)} · {v.before} → {v.after}
@@ -194,6 +193,7 @@ export function Simulator() {
             <p>Hypothetical changes are not saved to your profile.</p>
           </div>
         )}
+        {!result && <PredictionNotice record={baseline} />}
       </section>
     </>
   );

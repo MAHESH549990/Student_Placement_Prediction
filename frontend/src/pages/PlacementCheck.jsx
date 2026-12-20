@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { api } from "../api";
 import { asPercent, ProgressBar } from "../components/StudentMeters";
+import PredictionNotice, { isSynthetic } from "../components/PredictionNotice";
 
 const skills = [
   "Python",
@@ -196,7 +197,7 @@ export default function PlacementCheck({
           {result ? (
             <>
               <span className="eyebrow">
-                {result.demo_model ? "SYNTHETIC DEMO" : "YOUR ESTIMATE"}
+                {isSynthetic(result) ? "SYNTHETIC DEMO" : "YOUR ESTIMATE"}
               </span>
               <h2>{result.prediction}</h2>
               {returnDrive && (
@@ -235,19 +236,14 @@ export default function PlacementCheck({
                   )}
                 </div>
               )}
-              {result.demo_model && (
-                <p className="model-warning">
-                  This is a demonstration with simulated data. Your real
-                  placement chances are unknown.
-                </p>
-              )}
+              <PredictionNotice record={result} />
               {result.warnings?.map((w) => (
                 <p className="model-warning" key={w}>
                   {w}
                 </p>
               ))}
               <p>
-                {result.model} · Version {result.model_version.slice(0, 8)} ·{" "}
+                {result.model || "Model unavailable"} · Version {result.model_version?.slice(0, 8) || "unknown"} ·{" "}
                 {new Date(result.created_at).toLocaleDateString()}
               </p>
               <div className="model-caption">
@@ -319,6 +315,7 @@ export default function PlacementCheck({
                 Complete the form to see your estimate, its contributing factors
                 and suggested next steps.
               </p>
+              <PredictionNotice />
               <button
                 className="button-secondary"
                 onClick={() => setPage("Skill tests")}

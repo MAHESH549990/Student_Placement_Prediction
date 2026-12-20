@@ -188,8 +188,11 @@ class PlatformTests(unittest.TestCase):
     def test_timeout_and_concurrent_grading(self):
         first = self.headers[0]
         def start():
-            return self.client.post("/api/assessments/start", headers=first,
-                json={"category": "Quantitative", "difficulty": "Medium", "count": 1}).json
+            fixture = {"fixture": ("Quantitative", "Medium", "What is 2/5 of 100?",
+                                  ["20", "40", "60", "80"], 1, "Two fifths of 100 is 40.")}
+            with patch("app.services.practice_service.PracticeService.bank", return_value=fixture):
+                return self.client.post("/api/assessments/start", headers=first,
+                    json={"category": "Quantitative", "difficulty": "Medium", "count": 1}).json
         def submit(attempt):
             q = attempt["questions"][0]
             with self.app.test_client() as client:

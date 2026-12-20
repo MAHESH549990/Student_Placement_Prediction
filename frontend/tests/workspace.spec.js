@@ -47,11 +47,25 @@ async function capture(page, info, name) {
     .soft(overflow[0], name + " horizontal overflow")
     .toBeLessThanOrEqual(overflow[1]);
   await expect.soft(page.locator("body")).not.toContainText("NaN");
-  await page.screenshot({
+  const options = {
     path: info.outputPath(name + ".png"),
-    fullPage: true,
     animations: "disabled",
-  });
+  };
+  try {
+    await page.screenshot({ ...options, fullPage: true });
+  } catch (error) {
+    if (!String(error).includes("Unable to capture screenshot")) throw error;
+    // Low-memory Windows hosts can reject a full-page capture.
+    try {
+      await page.screenshot(options);
+    } catch (fallbackError) {
+      if (!String(fallbackError).includes("Unable to capture screenshot"))
+        throw fallbackError;
+      console.warn(
+        `Screenshot unavailable for ${name}; layout assertions completed.`,
+      );
+    }
+  }
 }
 async function checkHeader(page, info, admin = false) {
   const role = admin ? "admin" : "student";
@@ -146,17 +160,18 @@ test("responsive screens", async ({ page }, info) => {
 test("practice and reports", async ({ page, request }, info) => {
   await account(page, info, "practice");
   await go(page, "Skill tests");
+  await page.getByRole("radio", { name: "Quantitative", exact: true }).check();
   await button(page, "Medium").click();
-  await expect(
-    page.getByRole("combobox", { name: "Questions" }).locator("option"),
-  ).toHaveCount(1);
+  await page.getByRole("combobox", { name: "Questions" }).selectOption("1");
   await button(page, "Start test").click();
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(
     page.getByRole("meter", { name: "Questions answered" }),
   ).toHaveAttribute("aria-valuenow", "0");
   await capture(page, info, "test-active");
-  await page.getByRole("radio", { name: "40", exact: true }).check();
+  const question = await page.locator(".test-question").innerText();
+  const answer = question.includes("3/5") ? "40" : "25%";
+  await page.getByRole("radio", { name: answer, exact: true }).check();
   await expect(
     page.getByRole("meter", { name: "Questions answered" }),
   ).toHaveAttribute("aria-valuenow", "100");
@@ -167,6 +182,7 @@ test("practice and reports", async ({ page, request }, info) => {
   await capture(page, info, "test-review");
   await button(page, "New test").click();
   await button(page, "Easy").click();
+  await page.getByRole("combobox", { name: "Questions" }).selectOption("2");
   await button(page, "Start test").click();
   await expect(page.locator(".answer input:checked")).toHaveCount(0);
   await expect(page.locator(".test-question")).toHaveCount(2);
@@ -372,9 +388,7 @@ test("office and student", async ({ page, browser, request }, info) => {
     .getByRole("button", { name: /Interviews/ })
     .click();
   await page.locator(".score-row summary").first().click();
-  await expect(
-    page.getByRole("meter", { name: "Interview keyword coverage" }),
-  ).toBeVisible();
+  await expect(page.getByText("Practice feedback · Text cues")).toBeVisible();
   await expect(page.locator(".score-details")).toBeVisible();
   const pdf = page.waitForEvent("download");
   await button(page, "Download readiness report").click();
@@ -408,11 +422,17 @@ test("office and student", async ({ page, browser, request }, info) => {
     "Model versions",
     "Data & models",
     "Training & skill gaps",
+    "Readiness reports",
   ]) {
     await go(office, name);
     await expect(office.locator(".page-content .panel").first()).toBeVisible();
     await capture(office, info, name.replaceAll(" ", "-"));
   }
+  await go(office, "Readiness reports");
+  await office.getByLabel("Report type").selectOption("Placement checks");
+  await expect(
+    office.getByText(/not verified placement outcomes/),
+  ).toBeVisible();
   await go(office, "Question bank");
   await button(office, "Add question").click();
   const topic = "Data structures " + info.project.name;
@@ -652,6 +672,286 @@ test("office and student", async ({ page, browser, request }, info) => {
   await go(page, "Career roadmap");
   await expect(page.getByText(/1\/9 tasks complete/)).toBeVisible();
 });
+test("polished simulator and shared styles", async ({ page }, info) => {
+  await account(page, info, "simulator-polish");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await skip.focus();
+  await expect(skip).toBeInViewport();
+  await skip.press("Enter");
+  await expect(page.locator("#workspace-content")).toBeFocused();
+
+  await page.route(/\/api\/students\?limit=1$/, (route) =>
+    route.fulfill({ status: 503, json: { error: "Checks unavailable" } }),
+  );
+  await go(page, "Career simulator");
+  await expect(page.getByRole("alert")).toContainText("Checks unavailable");
+  await page.unroute(/\/api\/students\?limit=1$/);
+  await button(page, "Retry").click();
+  await expect(
+    page.getByText("Complete a placement check to start."),
+  ).toBeVisible();
+
+  await go(page, "Placement check");
+  for (const [i, value] of ["7.4", "76", "72", "2", "1", "0"].entries())
+    await page.locator(".check-form input").nth(i).fill(value);
+  await page
+    .locator(".check-form select")
+    .first()
+    .selectOption("Computer Science");
+  await page.locator(".check-form select").last().selectOption("Python");
+  await button(page, "Get estimate").click();
+  await expect(
+    page.locator(".estimate-panel .prediction-notice"),
+  ).toContainText("not been validated on real placement records");
+  await go(page, "Career simulator");
+  await expect(page.getByLabel("Projects")).toHaveValue("2");
+  await expect(page.locator(".prediction-notice")).toContainText(
+    "Synthetic demo",
+  );
+  await page.getByLabel("Projects").fill("4");
+  const response = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/api/simulations") && r.request().method() === "POST",
+  );
+  await button(page, "Compare scenario").click();
+  const scenario = await (await response).json();
+  expect(scenario.demo_model).toBe(true);
+  expect(scenario.model_version).toBeTruthy();
+  expect(scenario.changed.projects).toEqual({ before: 2, after: 4 });
+  await expect(page.getByText(/percentage points/)).toBeVisible();
+  await expect(
+    page.locator(".workspace-result .prediction-notice"),
+  ).toContainText("not been validated on real placement records");
+  await capture(page, info, "polished-simulator");
+  await button(page, "Reset").click();
+  await expect(page.getByLabel("Projects")).toHaveValue("2");
+  await expect(page.locator(".workspace-result")).toHaveCount(0);
+  await go(page, "My dashboard");
+  await expect(page.locator(".student-history .score-row")).toHaveCount(1);
+  await expect(page.locator(".student-stats .prediction-notice")).toContainText(
+    "Synthetic demo",
+  );
+  await go(page, "Resume analyzer");
+  await expect(page.locator(".drop-area")).toBeVisible();
+  await capture(page, info, "polished-resume");
+  await go(page, "Skill tests");
+  await expect(page.locator(".topic-grid label").first()).toBeVisible();
+  await capture(page, info, "polished-skill-tests");
+});
+
+test("readiness tools and verification retries", async ({ page }, info) => {
+  const verifyRoute = "**/api/certificates/verify";
+  let fail = false;
+  let hold = false;
+  let pendingRoute;
+  await page.route(verifyRoute, (route) => {
+    if (hold) {
+      pendingRoute = route;
+      return;
+    }
+    return fail
+      ? route.fulfill({
+          status: 503,
+          json: { error: "Verification unavailable" },
+        })
+      : route.fulfill({
+          json: {
+            match: true,
+            topic: "Python",
+            issued_at: "2026-01-01T00:00:00Z",
+            notice: "Unproctored assessment record",
+          },
+        });
+  });
+  await button(page, "Verify a certificate record").click();
+  await page.getByLabel("Record code").fill("a".repeat(32));
+  await page.getByLabel("Claimed holder name").fill("Demo Student");
+  await button(page, "Verify record").click();
+  await expect(page.getByText(/Match · Python/)).toBeVisible();
+  await page.getByLabel("Claimed holder name").fill("Other Student");
+  await expect(page.getByText(/Match · Python/)).toHaveCount(0);
+  await button(page, "Verify record").click();
+  await expect(page.getByText(/Match · Python/)).toBeVisible();
+  hold = true;
+  await button(page, "Verify record").click();
+  await expect.poll(() => Boolean(pendingRoute)).toBe(true);
+  await expect(page.getByText(/Match · Python/)).toHaveCount(0);
+  await pendingRoute.fulfill({
+    status: 503,
+    json: { error: "Verification unavailable" },
+  });
+  hold = false;
+  await expect(page.getByRole("alert")).toContainText(
+    "Verification unavailable",
+  );
+  fail = true;
+  await button(page, "Verify record").click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Verification unavailable",
+  );
+  await expect(page.getByText(/Match · Python/)).toHaveCount(0);
+  await button(page, "Back to sign in").click();
+  await account(page, info, "readiness");
+  for (const name of [
+    "Skill certificates",
+    "Coding practice",
+    "Daily challenge",
+    "Career portfolio",
+    "Job recommendations",
+    "Interview schedule",
+    "Email preferences",
+  ]) {
+    await go(page, name);
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+    await capture(page, info, "new-" + name.replaceAll(" ", "-"));
+  }
+  await go(page, "Skill certificates");
+  await button(page, "Start certificate assessment").click();
+  await expect(page.locator(".test-question")).toHaveCount(10);
+  await button(page, "Leave assessment").click();
+  await page.getByLabel("Record code").fill("b".repeat(32));
+  await page.getByLabel("Claimed holder name").fill("Demo Student");
+  fail = false;
+  await button(page, "Verify record").click();
+  await expect(page.getByText(/Match · Python/)).toBeVisible();
+  await page.getByLabel("Record code").fill("c".repeat(32));
+  await expect(page.getByText(/Match · Python/)).toHaveCount(0);
+  await button(page, "Verify record").click();
+  await expect(page.getByText(/Match · Python/)).toBeVisible();
+  hold = true;
+  pendingRoute = null;
+  await button(page, "Verify record").click();
+  await expect.poll(() => Boolean(pendingRoute)).toBe(true);
+  await expect(page.getByText(/Match · Python/)).toHaveCount(0);
+  await pendingRoute.fulfill({
+    status: 503,
+    json: { error: "Verification unavailable" },
+  });
+  hold = false;
+  await expect(page.getByRole("alert")).toContainText(
+    "Verification unavailable",
+  );
+  await expect(page.getByText(/Match · Python/)).toHaveCount(0);
+  await go(page, "Mock interviews");
+  await button(page, "Start interview").click();
+  await page
+    .locator("textarea")
+    .fill("http server response http server response");
+  await button(page, "Submit answer").click();
+  await expect(
+    page.getByText("Method · Lexical practice cues v2"),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Topic coverage withheld for this answer."),
+  ).toBeVisible();
+  await expect(page.getByText("Review flags")).toBeVisible();
+});
+
+test("practice, schedule and preferences persist", async ({ page }, info) => {
+  await account(page, info, "readiness-flow");
+  await go(page, "Coding practice");
+  await page.locator(".test-question input").first().check();
+  await button(page, "Check answer").click();
+  await expect(page.getByRole("status")).toContainText(
+    /Correct|Review this answer/,
+  );
+  await go(page, "Daily challenge");
+  await page.locator(".test-question input").first().check();
+  await button(page, "Submit challenge").click();
+  await expect(page.locator(".workspace-result")).toBeVisible();
+  await go(page, "Interview schedule");
+  const future = new Date(Date.now() + 3 * 86400000);
+  const local = new Date(future.getTime() - future.getTimezoneOffset() * 60000);
+  await page
+    .getByLabel("Local date and time")
+    .fill(local.toISOString().slice(0, 16));
+  await button(page, "Save schedule").click();
+  await expect(button(page, "Cancel session")).toBeVisible();
+  await button(page, "Cancel session").click();
+  await expect(page.getByText(/cancelled/)).toBeVisible();
+  await go(page, "Email preferences");
+  await page.getByRole("checkbox", { name: /Opt in to email updates/ }).check();
+  await expect(
+    page.getByRole("checkbox", { name: /Opt in to email updates/ }),
+  ).toBeChecked();
+  await go(page, "Career portfolio");
+  await expect(
+    page.getByRole("heading", { name: "Assessment records" }),
+  ).toBeVisible();
+});
+
+test("staff access respects sharing and revocation", async ({
+  page,
+  request,
+}, info) => {
+  const base = "http://127.0.0.1:5057/api";
+  const officer = {
+    email: "officer@example.test",
+    password: "temporary-only-123",
+  };
+  let login = await request.post(base + "/auth/login", { data: officer });
+  if (!login.ok())
+    login = await request.post(base + "/auth/signup", {
+      data: {
+        ...officer,
+        name: "Officer",
+        admin_code: "browser-test-".repeat(4),
+      },
+    });
+  expect(login.ok()).toBeTruthy();
+  const admin = { Authorization: "Bearer " + (await login.json()).token };
+  await account(page, info, "staff");
+  const staffToken = await page.evaluate(() =>
+    localStorage.getItem("placement_token"),
+  );
+  const me = await request.get(base + "/auth/me", {
+    headers: { Authorization: "Bearer " + staffToken },
+  });
+  const staffId = (await me.json()).user.id;
+  const member = await request.post(base + "/auth/signup", {
+    data: {
+      name: "Shared Student",
+      email: "shared-" + info.project.name + "@example.test",
+      password: "temporary-only-123",
+    },
+  });
+  expect(member.ok()).toBeTruthy();
+  const memberData = await member.json();
+  const cohort = "Test " + info.project.name;
+  const grant = (user_id, role, active) =>
+    request.post(base + "/admin/staff-grants", {
+      headers: admin,
+      data: { user_id, role, cohort, active },
+    });
+  expect((await grant(staffId, "recruiter", true)).ok()).toBeTruthy();
+  expect((await grant(staffId, "faculty", true)).ok()).toBeTruthy();
+  expect((await grant(memberData.user.id, "member", true)).ok()).toBeTruthy();
+  await request.post(base + "/career-sharing", {
+    headers: { Authorization: "Bearer " + memberData.token },
+    data: { enabled: true },
+  });
+  await page.reload();
+  await expect(page.locator(".crumb b")).toHaveText("My dashboard");
+  await go(page, "Recruiter dashboard");
+  await expect(page.getByText("Shared Student")).toBeVisible();
+  await go(page, "Faculty dashboard");
+  await expect(page.getByText("No topic aggregates available.")).toBeVisible();
+  await expect(page.getByText("Shared Student")).toHaveCount(0);
+  expect((await grant(staffId, "recruiter", false)).ok()).toBeTruthy();
+  const remaining = await request.get(base + "/staff/dashboard", {
+    headers: { Authorization: "Bearer " + staffToken },
+  });
+  expect(remaining.ok()).toBeTruthy();
+  const views = (await remaining.json()).views;
+  expect(views.every((v) => v.role === "faculty" && !v.shared_portfolios)).toBeTruthy();
+  expect((await grant(staffId, "faculty", false)).ok()).toBeTruthy();
+  expect((await request.get(base + "/staff/dashboard", {
+    headers: { Authorization: "Bearer " + staffToken },
+  })).status()).toBe(403);
+});
+
 test("other viewport sizes and request failures", async ({ page }, info) => {
   await account(page, info, "responsive");
   for (const width of info.project.name === "phone"

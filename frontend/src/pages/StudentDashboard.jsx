@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Alert, useLoad } from "../components/WorkspaceTools";
 import WorkspaceShortcuts from "../components/WorkspaceShortcuts";
+import PredictionNotice, { isSynthetic } from "../components/PredictionNotice";
 import {
   asPercent,
   completion,
@@ -71,7 +72,7 @@ export function StudentDashboard({ user, setPage }) {
             Start a placement check <ArrowRight size={16} />
           </button>
         </div>
-        <div className="hero-art">
+        <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-a" />
           <div className="orbit orbit-b" />
           <div className="hero-core">
@@ -115,13 +116,14 @@ export function StudentDashboard({ user, setPage }) {
           <ProgressBar value={estimate} label="Latest placement estimate" />
           <small>
             {latest
-              ? latest.demo_model || /synthetic/i.test(latest.data_source)
+              ? isSynthetic(latest)
                 ? "Synthetic demo · " + latest.prediction
                 : latest.data_source || "Source unknown"
               : checks.data
                 ? "Complete your first check"
                 : "Waiting for saved checks"}
           </small>
+          {latest && <PredictionNotice record={latest} compact />}
         </article>
         <article className="stat-card">
           <div className="stat-label">

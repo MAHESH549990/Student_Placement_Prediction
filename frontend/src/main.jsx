@@ -20,6 +20,7 @@ import "./workspace-design.css";
 import "./components/StudentMeters.css";
 import "./profile.css";
 import "./auth.css";
+import "./interface-polish.css";
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />

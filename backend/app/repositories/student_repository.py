@@ -64,6 +64,23 @@ class StudentRepository:
             rows = [r for r in rows if r.get("user_id") == user["id"]]
         return rows[:limit]
 
+    def report_page(self, offset, limit):
+        """Page minimal prediction metadata for an authorized administrative report."""
+        fields = ("created_at", "prediction", "probability", "model_version", "demo_model")
+        db = self._db()
+        if db is not None:
+            try:
+                projection = {"_id": 0, **{key: 1 for key in fields}}
+                total = db.students.count_documents({})
+                rows = list(db.students.find({}, projection).sort([("created_at", -1), ("_id", -1)])
+                            .skip(offset).limit(limit))
+            except PyMongoError as exc:
+                raise StorageUnavailable() from exc
+        else:
+            records = read_list(current_app.config["STUDENTS_PATH"])
+            total, rows = len(records), records[offset:offset + limit]
+        return [{key: row.get(key) for key in fields} for row in rows], total
+
     def dashboard_summary(self):
         db = self._db()
         if db is not None:

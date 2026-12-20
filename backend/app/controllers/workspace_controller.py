@@ -232,6 +232,9 @@ def training():
 @require_user()
 def notifications():
     owner = g.user["id"]
+    if g.user["role"] == "student":
+        from ..services.readiness_service import ReadinessService
+        ReadinessService().reminders(g.user)
     tasks = repo.list("training_tasks", owner) if g.user["role"] == "student" else []
     return jsonify({"notifications": repo.list("notifications", owner), "training": tasks})
 
