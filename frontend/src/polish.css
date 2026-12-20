@@ -69,11 +69,11 @@
   }
 }
 
-<<<<<<< HEAD
 :focus-visible {
   outline: 3px solid #55a87c;
   outline-offset: 3px;
-=======
+}
+
 .auth-page {
   width: min(1240px, calc(100% - 48px));
   min-height: min(780px, calc(100svh - 48px));
@@ -230,7 +230,6 @@
   .student-hero h2 { font-size: 31px; }
   .student-stats { grid-template-columns: 1fr; gap: 10px; }
   .student-stats .stat-card { min-height: 110px; }
->>>>>>> aee5763a5a027934411a3f3d4356134d226dcec9
 }
 
 @media (max-width: 560px) {
@@ -252,221 +251,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Sign-in is a focused card rather than a split promotional page. */
-.auth-page--signin {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  width: 100%;
-  min-height: 100svh;
-  margin: 0;
-  padding: 0 16px;
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background:
-    radial-gradient(ellipse at 50% 0%, #e9edff 0, transparent 38%),
-    #f5f7fb;
-  box-shadow: none;
-}
-
-.auth-page--signin .auth-side {
-  display: block;
-  width: min(390px, calc(100vw - 32px));
-  min-height: 0;
-  padding: 27px 24px 20px;
-  border: 1px solid #e4e9f2;
-  border-radius: 19px;
-  background: #fff;
-  box-shadow: 0 18px 46px #1c2a4912;
-}
-
-.auth-page--signin .auth-box {
-  width: 100%;
-}
-
-.auth-role-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 11px;
-  background: #f0f3f8;
-  margin-bottom: 22px;
-}
-
-.auth-role-switch button {
-  display: inline-flex;
-  min-width: 0;
-  min-height: 33px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 7px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: #536176;
-  font-size: 13px;
-  font-weight: 600;
-  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
-}
-
-.auth-role-switch button.active {
-  border-color: #e7eaf2;
-  background: #fff;
-  color: #4038c9;
-  box-shadow: 0 1px 3px #16234212;
-}
-
-.auth-role-switch button:last-child.active {
-  color: #087c5d;
-}
-
-.auth-page--signin .auth-box > h2 {
-  margin: 0 0 5px;
-  color: #111a2e;
-  font-size: 23px;
-  line-height: 1.2;
-  letter-spacing: -.55px;
-}
-
-.auth-page--signin .auth-sub {
-  margin: 0 0 17px;
-  color: #6b7890;
-  font-size: 12px !important;
-  line-height: 1.55;
-}
-
-.auth-access-card {
-  margin: 0 0 18px;
-  padding: 11px 12px 12px;
-  border: 1px solid #dfe5ff;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #f3f4ff, #f4f8ff);
-}
-
-.auth-access-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.auth-access-heading > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #4c49c5;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .7px;
-}
-
-.auth-access-heading small {
-  color: #717e98;
-  font-size: 9px;
-}
-
-.auth-access-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.auth-access-items span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 8px;
-  border: 1px solid #e5e9fb;
-  border-radius: 7px;
-  background: #ffffffbd;
-  color: #47546b;
-  font-size: 10px;
-}
-
-.auth-access-items svg {
-  color: #6861d6;
-}
-
-.auth-page--signin .auth-field {
-  gap: 6px;
-  margin: 10px 0;
-}
-
-.auth-page--signin .auth-field > span {
-  color: #28354c;
-  font-size: 11px !important;
-}
-
-.auth-page--signin .auth-field > div {
-  height: 42px;
-  min-height: 42px;
-  gap: 9px;
-  padding: 0 10px;
-  border-color: #dce4ef;
-  border-radius: 9px;
-  background: #f8fafc;
-  color: #8b9bb1;
-}
-
-.auth-page--signin .auth-field input {
-  height: 40px;
-  min-width: 0;
-  padding: 0;
-  color: #162239;
-  font-size: 12px;
-  background: transparent;
-}
-
-.auth-page--signin .auth-field > div:focus-within {
-  border-color: #7771e8;
-  background: #fff;
-  box-shadow: 0 0 0 3px #7771e81c;
-}
-
-.auth-page--signin .auth-submit {
-  min-height: 44px;
-  margin-top: 5px;
-  border-radius: 10px;
-  background: #111a2e;
-  box-shadow: 0 4px 9px #111a2e22;
-  font-size: 12px;
-}
-
-.auth-page--signin .auth-submit:hover {
-  background: #202c46;
-}
-
-.auth-page--signin .auth-submit:disabled {
-  cursor: wait;
-}
-
-.auth-page--signin .auth-switch {
-  margin-top: 17px;
-  color: #738097;
-  font-size: 10px !important;
-}
-
-.auth-page--signin .auth-switch button {
-  color: #4038c9;
-  font-size: 10px;
-}
-
-.auth-page--signin .auth-privacy {
-  margin-top: 17px;
-  padding-top: 12px;
-  color: #78859b;
-  font-size: 9px !important;
-}
-
-.auth-page--signin .auth-privacy svg {
-  color: #537f68;
 }
 
 /* Keep the student and officer dashboards cohesive and easy to scan. */

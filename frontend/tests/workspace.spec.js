@@ -62,6 +62,9 @@ async function checkHeader(page, info, admin = false) {
   await expect(page.locator(".sidebar")).not.toContainText("Notifications");
   await bell.click();
   await expect(dialog).toHaveAccessibleName("Notifications");
+  await expect(dialog).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(dialog).toHaveCSS("border-radius", "18px");
+  await expect(dialog).toHaveCSS("overflow", "hidden");
   if (!admin) await expect(dialog).toContainText("You're all caught up");
   await profile.click();
   await expect(dialog).toHaveAccessibleName("My profile");
@@ -79,6 +82,36 @@ async function checkHeader(page, info, admin = false) {
   await header.locator(".crumb").click();
   await expect(dialog).toHaveCount(0);
 }
+
+test("login and signup retain the branded layout", async ({ page }, info) => {
+  for (const width of [320, 390, 768, 1024, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    const layout = page.locator(".auth-page--split");
+    const art = layout.locator(".auth-art");
+    const form = layout.locator(".auth-side");
+    await expect(layout).toHaveCSS("display", "grid");
+    await expect(art).toBeVisible();
+    const [artBox, formBox] = await Promise.all([
+      art.boundingBox(),
+      form.boundingBox(),
+    ]);
+    if (width > 800) {
+      expect(formBox.x).toBeGreaterThan(artBox.x + artBox.width - 2);
+    } else {
+      expect(formBox.y).toBeGreaterThan(artBox.y + artBox.height - 2);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await button(page, "Create an account").click();
+    await expect(art).toBeVisible();
+    await expect(button(page, "Create account")).toBeVisible();
+    await expect(page.getByLabel("Full name")).toBeVisible();
+    if (width === 390 || width === 1366)
+      await capture(page, info, "signup-" + width);
+    await button(page, "Sign in").click();
+  }
+});
 
 test("responsive screens", async ({ page }, info) => {
   await expect(button(page, "Sign in as Student")).toBeVisible();
