@@ -14,17 +14,25 @@ export function useLoad(path) {
   const [state, set] = useState({ pending: true });
   const [attempt, retry] = useState(0);
   useEffect(() => {
+    if (!path) {
+      set({ data: null, path });
+      return;
+    }
     let current = true;
-    set((previous) => ({ ...previous, pending: true }));
+    set((previous) =>
+      previous.path === path
+        ? { ...previous, pending: true }
+        : { path, pending: true },
+    );
     api(path)
-      .then((data) => current && set({ data }))
-      .catch((e) => current && set({ error: e.message }));
+      .then((data) => current && set({ data, path }))
+      .catch((e) => current && set({ error: e.message, path }));
     return () => {
       current = false;
     };
   }, [path, attempt]);
   const reload = React.useCallback(() => retry((n) => n + 1), []);
-  return { ...state, reload };
+  return { ...(state.path === path ? state : { pending: true }), reload };
 }
 export function useAction() {
   const [busy, setBusy] = useState(false),

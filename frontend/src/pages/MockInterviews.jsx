@@ -16,7 +16,6 @@ import {
   when,
   focusResult,
 } from "../components/WorkspaceTools";
-import { ProgressBar } from "../components/StudentMeters";
 
 const types = { technical: "Technical", HR: "HR", project: "Project-based" };
 const roles = [
@@ -120,23 +119,13 @@ function Review({ session, back }) {
     <section className="panel tool-panel" tabIndex="-1" id="tool-result">
       <Title icon={CheckCircle2}>Interview complete</Title>
       <p>{description(session)}</p>
-      {Number.isFinite(session.summary) && (
-        <div className="summary-box">
-          <div className="tool-row">
-            <b>Keyword coverage</b>
-            <strong>{session.summary}%</strong>
-          </div>
-          <ProgressBar
-            value={session.summary}
-            label="Interview keyword coverage"
-            tone="purple"
-          />
-          <p>
-            This compares your answers with practice keywords. It cannot
-            determine whether your answers are correct or predict placement.
-          </p>
-        </div>
-      )}
+      <div className="summary-box">
+        <b>Practice feedback</b>
+        <p>
+          This is a text-matching heuristic. It cannot determine correctness,
+          detect all contradictions or predict placement.
+        </p>
+      </div>
       {session.answers.map((answer, index) => {
         const feedback = answer?.feedback;
         const reference = terms(feedback?.reference_points);
@@ -165,6 +154,33 @@ function Review({ session, back }) {
               <p>Detailed feedback is unavailable for this answer.</p>
             )}
             {text(feedback?.tip) && <p>{feedback.tip}</p>}
+            {text(feedback?.example_answer) && (
+              <details>
+                <summary>Example practice answer</summary>
+                <p>{feedback.example_answer}</p>
+              </details>
+            )}
+            {text(feedback?.method) && <p>Method · {feedback.method}</p>}
+            {feedback?.coverage == null && (
+              <p>Topic coverage withheld for this answer.</p>
+            )}
+            {Array.isArray(feedback?.review_flags) &&
+              feedback.review_flags.length > 0 && (
+                <div className="prediction-notice">
+                  <span>
+                    <b>Review flags</b>
+                    <ul>
+                      {feedback.review_flags.map((flag) => (
+                        <li key={flag}>{flag}</li>
+                      ))}
+                    </ul>
+                  </span>
+                </div>
+              )}
+            <p>
+              Text cues are limited and can miss contradictions or be influenced
+              by repeated keywords.
+            </p>
           </article>
         );
       })}

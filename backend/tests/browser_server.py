@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ.update(PYTHON_DOTENV_DISABLED="1", APP_ENV="development", MONGO_URI="",
+                  OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
                   JWT_SECRET=secrets.token_hex(32), RATELIMIT_STORAGE_URI="memory://")
 
 from app import create_app
@@ -33,14 +34,21 @@ if __name__ == "__main__":
 
         import logging
         import threading
-        from werkzeug.serving import make_server
+        from waitress import create_server
         logging.getLogger("werkzeug").setLevel(logging.ERROR)
-        server = make_server("127.0.0.1", 5057, app, threaded=True)
-        thread = threading.Thread(target=server.serve_forever)
+        server = create_server(app, host="127.0.0.1", port=5057, threads=4)
+        stopping = threading.Event()
+        def serve():
+            try:
+                while not stopping.is_set():
+                    server.asyncore.loop(timeout=0.1, count=1, map=server._map)
+            finally:
+                server.close()
+                server.task_dispatcher.shutdown()
+        thread = threading.Thread(target=serve, daemon=True)
         thread.start()
         try:
             sys.stdin.read()
         finally:
-            server.shutdown()
-            thread.join()
-            server.server_close()
+            stopping.set()
+            thread.join(timeout=5)

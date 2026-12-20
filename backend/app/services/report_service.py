@@ -19,13 +19,15 @@ def readiness_pdf(data):
             y += size + 7
 
     line("GradPath AI - Personal readiness report", 16)
-    line("Estimates support career planning. They do not guarantee placement.")
+    line("Estimates support career planning. Real-world placement accuracy is unverified.")
     line("Placement assessments", 13)
     for row in data["assessments"]:
-        line(f"{row.get('created_at', '')[:10]} | {row.get('prediction')} | {row.get('probability', 0)*100:.1f}%")
+        probability = row.get("probability")
+        estimate = f"{probability*100:.1f}%" if isinstance(probability, (float, int)) and 0 <= probability <= 1 else "Unavailable"
+        line(f"{row.get('created_at', '')[:10]} | {row.get('prediction')} | {estimate}")
         line(f"Model {row.get('model_version', 'legacy')} | {row.get('data_source', 'Unknown source')}")
         if row.get("demo_model") or "synthetic" in str(row.get("data_source", "")).lower():
-            line("Synthetic demo estimate")
+            line("Synthetic demo estimate. Not validated on real placement records.")
         for warning in row.get("warnings", []):
             line(warning)
     if not data["assessments"]:

@@ -14,7 +14,10 @@ from .json_store import read_list, write_list
 _lock = RLock()
 COLLECTIONS = {"career_plans", "interview_sessions", "assessment_attempts", "resume_reports",
                "portfolio_reports", "companies", "placement_drives", "applications", "notifications",
-               "training_tasks", "audit_logs", "question_bank", "learning_resources", "learning_completions"}
+               "training_tasks", "audit_logs", "question_bank", "learning_resources", "learning_completions",
+               "certificate_attempts", "certificates", "coding_attempts", "daily_challenges",
+               "interview_schedules", "staff_grants", "career_shares", "cohort_memberships",
+               "notification_preferences", "email_outbox", "portfolio_entries"}
 
 
 class WorkspaceRepository:
@@ -45,6 +48,32 @@ class WorkspaceRepository:
             if coll is not None:
                 return coll.find_one({"id": key, **({"user_id": owner} if owner else {})}, {"_id": 0})
             return next((r for r in self.list(name, owner) if r["id"] == key), None)
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+
+    def find_field(self, name, field, value):
+        """Look up a public random reference without exposing the internal key."""
+        try:
+            coll = self._collection(name)
+            if coll is not None:
+                coll.create_index(field, unique=True)
+                return coll.find_one({field: value}, {"_id": 0})
+            return next((r for r in self.list(name) if r.get(field) == value), None)
+        except PyMongoError as exc:
+            raise StorageUnavailable() from exc
+
+    def page(self, name, owner=None, offset=0, limit=25, exclude=()):
+        """Bounded, stable pagination for new administrative views."""
+        try:
+            coll = self._collection(name)
+            if coll is not None:
+                query = {"user_id": owner} if owner else {}
+                projection = {"_id": 0, **{key: 0 for key in exclude}}
+                total = coll.count_documents(query)
+                rows = list(coll.find(query, projection).sort([("created_at", -1), ("_id", -1)]).skip(offset).limit(limit))
+                return rows, total
+            rows = self.list(name, owner, exclude)
+            return rows[offset:offset + limit], len(rows)
         except PyMongoError as exc:
             raise StorageUnavailable() from exc
 

@@ -18,12 +18,22 @@ import {
   ShieldCheck,
   Users,
   X,
+  Award,
+  Code2,
+  CalendarDays,
+  FolderCheck,
+  Briefcase,
+  School,
+  Mail,
 } from "lucide-react";
 import HeaderActions from "./HeaderActions";
+import { useLoad } from "./WorkspaceTools";
 
 export default function AppLayout({ user, page, setPage, onLogout, children }) {
   const [open, setOpen] = React.useState(false);
   const admin = user.role === "admin";
+  const staffAccess = useLoad(admin ? null : "/staff/access");
+  const staffRoles = staffAccess.data?.roles || [];
   const nav = admin
     ? [
         ["Overview", ChartNoAxesCombined],
@@ -35,6 +45,8 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
         ["Learning resources", Compass],
         ["Model versions", ChartNoAxesCombined],
         ["Data & models", Settings2],
+        ["Staff access", School],
+        ["Readiness reports", FolderCheck],
       ]
     : [
         ["My dashboard", LayoutDashboard],
@@ -42,13 +54,31 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
         ["Career simulator", SlidersHorizontal],
         ["Career roadmap", Compass],
         ["Skill tests", ClipboardList],
+        ["Skill certificates", Award],
+        ["Coding practice", Code2],
+        ["Daily challenge", CalendarDays],
+        ["Career portfolio", FolderCheck],
         ["Learning library", BookOpen],
         ["Resume analyzer", FileCheck2],
         ["Mock interviews", Mic],
+        ["Interview schedule", CalendarDays],
         ["Placement drives", BriefcaseBusiness],
+        ["Job recommendations", Briefcase],
         ["My applications", NotebookTabs],
         ["Progress", ChartNoAxesCombined],
+        ["Email preferences", Mail],
       ];
+  const staff = admin
+    ? []
+    : [
+        ...(staffRoles.includes("recruiter")
+          ? [["Recruiter dashboard", Briefcase]]
+          : []),
+        ...(staffRoles.includes("faculty")
+          ? [["Faculty dashboard", School]]
+          : []),
+      ];
+  nav.push(...staff);
   React.useEffect(() => {
     const escape = (e) => {
       if (e.key === "Escape") {
@@ -60,6 +90,9 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
   }, []);
   return (
     <div className="shell">
+      <a className="skip-link" href="#workspace-content">
+        Skip to content
+      </a>
       {open && (
         <button
           className="nav-dismiss"
@@ -67,7 +100,10 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
           onClick={() => setOpen(false)}
         />
       )}
-      <aside className={`sidebar ${open ? "show" : ""}`}>
+      <aside
+        id="workspace-navigation"
+        className={`sidebar ${open ? "show" : ""}`}
+      >
         <div className="brand">
           <span className="brand-icon">
             <GraduationCap size={22} />
@@ -125,7 +161,7 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
             <b>{user.name}</b>
             <small>{user.email}</small>
           </div>
-          <button onClick={onLogout} title="Sign out">
+          <button onClick={onLogout} title="Sign out" aria-label="Sign out">
             <LogOut size={17} />
           </button>
         </div>
@@ -136,6 +172,7 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
             className="mobile-menu"
             aria-label="Open menu"
             aria-expanded={open}
+            aria-controls="workspace-navigation"
             onClick={() => setOpen(true)}
           >
             <Menu size={21} />
@@ -147,7 +184,7 @@ export default function AppLayout({ user, page, setPage, onLogout, children }) {
           </div>
           <HeaderActions user={user} setPage={setPage} onLogout={onLogout} />
         </header>
-        <div className="page-content">
+        <div className="page-content" id="workspace-content" tabIndex={-1}>
           {children}
           <footer className="footer">
             <span>GradPath · Placement intelligence</span>

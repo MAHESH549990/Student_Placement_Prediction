@@ -10,7 +10,9 @@ import {
   UserRound,
 } from "lucide-react";
 import { api, saveSession } from "../api";
+import PublicVerification from "../components/PublicVerification";
 export default function AuthPage({ onAuth }) {
+  const [verifying, setVerifying] = useState(false);
   const [mode, setMode] = useState("login"),
     [workspace, setWorkspace] = useState("student"),
     [form, setForm] = useState({
@@ -41,6 +43,7 @@ export default function AuthPage({ onAuth }) {
       setBusy(false);
     }
   }
+  if (verifying) return <PublicVerification onClose={() => setVerifying(false)} />;
   return (
     <main className="auth-page auth-page--split">
       <section className="auth-art" aria-label="About GradPath">
@@ -235,6 +238,7 @@ export default function AuthPage({ onAuth }) {
               Workspace access is verified securely at sign-in.
             </div>
           )}
+          <button type="button" className="text-action" onClick={() => setVerifying(true)}>Verify a certificate record</button>
         </div>
       </section>
     </main>

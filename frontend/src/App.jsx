@@ -8,6 +8,7 @@ import PlacementCheck from "./pages/PlacementCheck";
 import StudentProgress from "./pages/StudentProgress";
 import CareerPlan from "./pages/CareerPlan";
 import WorkspacePage, { Simulator } from "./pages/WorkspacePage";
+import ReadinessWorkspace, { READINESS_PAGES } from "./pages/ReadinessWorkspace";
 
 export default function App() {
   const [user, setUser] = useState(null),
@@ -60,7 +61,9 @@ export default function App() {
   }
   return (
     <AppLayout user={user} page={page} setPage={navigate} onLogout={logout}>
-      {admin ? (
+      {READINESS_PAGES.includes(page) ? (
+        <ReadinessWorkspace key={page + refresh} page={page} setPage={navigate} />
+      ) : admin ? (
         !page || ["Overview", "Students", "Data & models"].includes(page) ? (
           <React.Suspense fallback={<p>Loading dashboard…</p>}>
             <AdminDashboard page={page || "Overview"} setPage={setPage} />

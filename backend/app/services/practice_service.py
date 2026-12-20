@@ -30,6 +30,21 @@ QUESTIONS = [
     ("JavaScript", "Medium", "What does an async function always return?", ["A string", "A Promise", "An array", "A boolean"], 1, "An async function returns a Promise."),
 ]
 
+QUESTIONS += [
+    ("Quantitative", "Easy", "What is the median of 2, 5, 9?", ["2", "5", "6", "9"], 1, "The middle sorted value is 5."),
+    ("Quantitative", "Medium", "A price rises from 80 to 100. What is the percentage increase?", ["20%", "25%", "30%", "40%"], 1, "20 divided by 80 is 25%."),
+    ("Logical", "Easy", "What comes next: 1, 3, 5, 7?", ["8", "9", "10", "11"], 1, "Add two each time."),
+    ("Logical", "Medium", "If every A is B and no B is C, can an A be C?", ["Always", "No", "Sometimes", "Unknown"], 1, "A is a subset of B, which excludes C."),
+    ("Verbal", "Easy", "Which word is an antonym of scarce?", ["Rare", "Abundant", "Limited", "Few"], 1, "Abundant means plentiful."),
+    ("Verbal", "Medium", "Choose the correct sentence.", ["Each are ready", "Each is ready", "Each be ready", "Each were ready"], 1, "Each takes a singular verb here."),
+    ("Python", "Easy", "What does bool([]) return?", ["True", "False", "None", "Error"], 1, "An empty list is falsy."),
+    ("Python", "Medium", "What does a context manager's __exit__ handle?", ["Cleanup", "Compilation", "Imports", "Iteration only"], 0, "It handles leaving the context and cleanup."),
+    ("SQL", "Easy", "Which clause sorts query results?", ["GROUP BY", "ORDER BY", "WHERE", "HAVING"], 1, "ORDER BY sorts rows."),
+    ("SQL", "Medium", "Which predicate checks for a missing value?", ["= NULL", "IS NULL", "== NULL", "IN NULL"], 1, "Use IS NULL to test nulls."),
+    ("JavaScript", "Easy", "Which operator compares without coercion?", ["==", "===", "=", "!="], 1, "Strict equality compares without coercion."),
+    ("JavaScript", "Medium", "What does an async function return?", ["A number", "A Promise", "A string", "A callback"], 1, "An async function returns a promise."),
+]
+
 
 class PracticeService:
     def __init__(self):

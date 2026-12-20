@@ -147,7 +147,8 @@ export default function AdminDashboard({ page, setPage }) {
           <Sparkles size={16} />
           <span>
             <b>Demo model active.</b> Evaluation metrics are based on synthetic
-            data. Student counts below come only from actual saved predictions.
+            data and have no verified real-world predictive accuracy. Student
+            counts below come only from actual saved predictions.
           </span>
           {page !== "Data & models" && (
             <button onClick={() => setPage("Data & models")}>

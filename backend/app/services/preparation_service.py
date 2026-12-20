@@ -28,10 +28,61 @@ ROLE_QUESTIONS = {
     "ML engineer": ("How would you detect data leakage?", ["train", "test", "feature"]),
     "Full stack developer": ("How would you connect a React form to a secure API?", ["request", "validation", "response"]),
 }
+
+def interview_cues(answer, terms):
+    """Conservative text cues for practice. This does not assess correctness."""
+    words = re.findall(r"[a-z]+(?:'[a-z]+)?", answer.casefold())
+    normalized = [w.replace("n't", " not") for w in words]
+    tokens = " ".join(normalized).split()
+    negatives = {"no", "not", "never", "without", "cannot", "neither"}
+    found, negated = [], []
+    for term in terms:
+        needle = re.findall(r"[a-z]+", term.casefold())
+        hits = [i for i in range(len(tokens) - len(needle) + 1) if tokens[i:i+len(needle)] == needle]
+        def denied(i):
+            following = tokens[i + len(needle):i + len(needle) + 3]
+            direct_denial = (len(following) >= 2 and following[0] in
+                             {"is", "are", "was", "were", "does", "do", "can", "will"}
+                             and following[1] in negatives)
+            return bool(negatives.intersection(tokens[max(0, i-3):i])) or direct_denial
+        if any(denied(i) for i in hits):
+            negated.append(term)
+        elif hits:
+            found.append(term)
+    # Repetition and bare lists are common ways to inflate lexical coverage.
+    low_context = len(tokens) < 12 or len(set(tokens)) < 7 or (len(tokens) >= 15 and len(set(tokens))/len(tokens) < .45)
+    flagged = bool(negated or low_context)
+    return {"coverage": None if flagged else round(100*len(found)/len(terms)),
+            "missing_topics": [t for t in terms if t not in found],
+            "reference_points": terms, "review_flags": (["Possible negation or contradiction near a topic."] if negated else []) +
+                (["Add a fuller explanation and an example; a keyword list cannot be evaluated."] if low_context else []),
+            "method": "Lexical practice cues v2",
+            "tip": "Explain the reasoning and an example. These cues cannot establish correctness or detect every contradiction."}
 ADVANCED = {
     "technical": ("How would you diagnose a production regression?", ["metrics", "logs", "rollback"]),
     "HR": ("Describe how you resolved conflicting priorities.", ["stakeholder", "tradeoff", "result"]),
     "project": ("How would you evaluate the impact of a project?", ["baseline", "measure", "result"]),
+}
+
+# Curated practice examples are shown after the answer is submitted.
+EXAMPLE_ANSWERS = {
+    "Explain how an HTTP request reaches an application.": "A client sends an HTTP request to the server. A router selects a handler, which processes the request and returns an HTTP response.",
+    "How would you debug a slow database query?": "Inspect the query plan and timings, check indexes on filter and join columns, then measure the revised query on representative data.",
+    "Explain a test you would write for an API.": "Send a request with known input, assert the response status and body, and test an invalid input case as well.",
+    "Describe a challenge you resolved.": "Describe the situation, explain the action you took, and share the result and what you learned.",
+    "How do you handle feedback?": "Listen and clarify the feedback, agree on a concrete improvement, then give an example of how you applied it.",
+    "Describe a time you worked in a team.": "Describe the team goal, your contribution and how you coordinated with others. Explain the outcome.",
+    "Describe a project and your contribution.": "State the problem, describe your own contribution and explain how you evaluated the result.",
+    "What tradeoff did you make in your project?": "Describe the alternatives, the constraints and why you chose one. Explain what you would revisit.",
+    "How did you validate your project?": "Describe the test or user feedback, the result and one improvement you made afterward.",
+    "How would you make a form accessible?": "Associate each input with a visible label, support keyboard navigation and connect clear errors to the relevant fields.",
+    "How would you secure an API endpoint?": "Authenticate the caller, authorize access to the requested resource and validate input before processing it.",
+    "How would you investigate missing data?": "Measure missingness by feature and cohort, consider possible bias and compare appropriate imputation strategies using training data only.",
+    "How would you detect data leakage?": "Check when each feature becomes available and keep test data separate from training and preprocessing. Review unusually strong results.",
+    "How would you connect a React form to a secure API?": "Validate inputs in the form and on the server, send an authenticated request and handle success and error responses accessibly.",
+    "How would you diagnose a production regression?": "Compare current metrics to a baseline, inspect logs around the change and consider a rollback while investigating.",
+    "Describe how you resolved conflicting priorities.": "Explain the competing stakeholder needs, the tradeoff you agreed on and the result.",
+    "How would you evaluate the impact of a project?": "Define a baseline and a measurable outcome, collect comparable evidence and explain limitations of the comparison.",
 }
 
 
@@ -156,19 +207,12 @@ class PreparationService:
         if question_index is not None and (type(question_index) is not int or question_index != index):
             raise ValidationError("That question has changed. Return to setup and continue from interview history.", 409)
         terms = row["rubric_terms"][index]
-        found = [t for t in terms if t in answer.lower()]
-        feedback = {"coverage": round(100*len(found)/len(terms)), "missing_topics": [t for t in terms if t not in found],
-                    "reference_points": terms,
-                    "tip": "Use a clear example and explain the result. Keyword coverage is a practice aid."}
+        feedback = interview_cues(answer, terms)
+        feedback["example_answer"] = EXAMPLE_ANSWERS.get(row["questions"][index])
         answers = [*row["answers"], {"text": answer, "feedback": feedback}]
         status = "complete" if len(answers) == len(row["questions"]) else "active"
-        summary = None
-        if status == "complete":
-            scores = [a["feedback"].get("coverage") for a in answers
-                      if isinstance(a, dict) and isinstance(a.get("feedback"), dict)]
-            if len(scores) == len(answers) and all(isinstance(n, (int, float)) for n in scores):
-                summary = round(sum(scores) / len(scores))
-        result = self.repo.update("interview_sessions", key, {"answers": answers, "status": status, "summary": summary}, user["id"],
+        # No aggregate correctness score is inferred from lexical cues.
+        result = self.repo.update("interview_sessions", key, {"answers": answers, "status": status, "summary": None}, user["id"],
                                   {"status": "active", "answers": row["answers"]})
         if not result:
             raise ValidationError("Session changed. Refresh and retry.", 409)

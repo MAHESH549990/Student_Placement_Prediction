@@ -203,6 +203,7 @@ function ResourceEditor({ initial, onSave, onCancel, busy, roles }) {
 
 export default function LearningLibrary({ admin = false }) {
   const load = useLoad("/learning-resources"),
+    starters = useLoad(admin ? null : "/learning-starters"),
     roles = useLoad("/roles"),
     { run, busy, error, setError } = useAction();
   const [editing, setEditing] = useState(null),
@@ -459,6 +460,30 @@ export default function LearningLibrary({ admin = false }) {
           </>
         )}
       </section>
+      {!admin && (
+        <section className="panel library-panel">
+          <Title icon={BookOpen}>Study references</Title>
+          <p>Curated documentation to supplement your published lessons.</p>
+          <Alert message={starters.error} retry={starters.reload} />
+          {starters.pending ? (
+            <p role="status">Loading references…</p>
+          ) : (
+            <div className="workspace-actions">
+              {starters.data?.resources?.map((r) => (
+                <a
+                  key={r.topic}
+                  className="button-secondary"
+                  href={r.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Link size={16} /> {r.topic}
+                </a>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </>
   );
 }

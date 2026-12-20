@@ -131,7 +131,7 @@ const activities = [
     icon: Mic,
     page: "Mock interviews",
     action: "Practice an interview",
-    hint: "These bars show practice keyword coverage. Select a session to see topics to revisit.",
+    hint: "Select a session to review text cues and their limitations.",
   },
 ];
 
@@ -158,7 +158,7 @@ function PracticeRow({ type, row }) {
     ? row.total > 0 && Number.isFinite(row.score)
       ? Math.round((100 * row.score) / row.total)
       : null
-    : row.summary;
+    : null;
   return (
     <ScoreRow
       title={test ? row.category : row.role}
@@ -167,13 +167,13 @@ function PracticeRow({ type, row }) {
         row.difficulty,
         test
           ? `${row.score ?? "—"}/${row.total ?? "—"} correct`
-          : "Keyword coverage",
+          : "Practice feedback · Text cues",
       ]
         .filter(Boolean)
         .join(" · ")}
       value={score}
       tone={test ? "blue" : "purple"}
-      label={test ? "Test score" : "Interview keyword coverage"}
+      label={test ? "Test score" : "Interview practice"}
     >
       {test && row.profile_confirmed && <b>Added to profile</b>}
       {missed?.length ? (

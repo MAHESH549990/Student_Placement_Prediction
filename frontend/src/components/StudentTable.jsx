@@ -1,4 +1,6 @@
 import React from "react";
+import { asPercent } from "./StudentMeters";
+import { isSynthetic } from "./PredictionNotice";
 export default function StudentTable({ rows }) {
   if (!rows.length)
     return <div className="empty">No placement checks saved yet.</div>;
@@ -17,7 +19,7 @@ export default function StudentTable({ rows }) {
         <tbody>
           {rows.map((r) => (
             <tr key={r.id}>
-              <td>
+              <td data-label="Student">
                 <b>{r.name}</b>
                 <small>{r.degree || r.email || "Student"}</small>
               </td>
@@ -32,9 +34,10 @@ export default function StudentTable({ rows }) {
                   {r.prediction}
                 </span>
                 <small>
-                  {r.demo_model || /synthetic/i.test(r.data_source)
+                  {isSynthetic(r)
                     ? "Synthetic demo"
                     : r.data_source || "Source unknown"}
+                  {" · Real-world accuracy unverified"}
                 </small>
               </td>
               <td data-label="Likelihood">
@@ -42,11 +45,11 @@ export default function StudentTable({ rows }) {
                   <span>
                     <i
                       style={{
-                        width: `${Math.round((r.probability || 0) * 100)}%`,
+                        width: `${asPercent(r.probability) ?? 0}%`,
                       }}
                     />
                   </span>
-                  <b>{Math.round((r.probability || 0) * 100)}%</b>
+                  <b>{asPercent(r.probability) == null ? "—" : `${asPercent(r.probability)}%`}</b>
                 </div>
               </td>
             </tr>
